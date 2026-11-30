@@ -117,6 +117,19 @@ textarea{flex:1;min-height:220px}
 .sin input{flex:1;font:19px Newsreader,Georgia,serif;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .sin input:focus{outline:none;border-color:var(--ink)}
 .scount{color:var(--mut);font-size:14px;margin-top:6px;min-height:1.4em}
+.elision{font:400 19px/1.8 Newsreader,Georgia,serif;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);user-select:none}
+.elision .word{cursor:pointer;padding:2px 4px;border-radius:3px;transition:all .2s}
+.elision .word:hover{background:rgba(255,255,255,.08)}
+.elision .word.whited{opacity:.18;text-decoration:line-through;color:var(--mut)}
+.carved{margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--red)}
+.carved b{font:600 14px Archivo,sans-serif;display:block;color:var(--red);margin-bottom:6px}
+.carved p{font:400 19px/1.5 Newsreader,Georgia,serif;margin:0;font-style:italic}
+.attribution{margin-top:12px;font-size:15px;font-style:italic;text-align:right;opacity:.7}
+.gitem{padding:12px 0;border-top:1px solid var(--line)}
+.gitem:first-child{border-top:0}
+.gitem h3{font-size:15px;font-weight:600;margin:0 0 6px;color:var(--red)}
+.gitem p{font:18px/1.5 Newsreader,Georgia,serif;margin:0;font-style:italic}
+.gitem small{display:block;margin-top:6px;color:var(--mut);font-size:14px}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.wchip.hit,.bub.new{animation:none}}
 /* interlude */
@@ -175,6 +188,14 @@ textarea{flex:1;min-height:220px}
       <ol class="route" id="route"></ol>
     </div>
   </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="panel" id="galleryPanel" hidden>
+      <h2>Your gallery</h2>
+      <p>Exercises you've shared from past sessions.</p>
+      <div id="galleryItems"></div>
+      <button class="btn ghost" id="clearGallery" style="margin-top:12px">Clear gallery</button>
+    </div>
+  </div></section>
   <section class="band" style="padding-top:0"><div class="wrap"><p class="foot">Nothing you write leaves this device. No accounts, no chat, no connection between groups: the clock is the only thing you share.</p></div></section>
 </div>
 
@@ -195,7 +216,7 @@ textarea{flex:1;min-height:220px}
     </aside>
   </div>
   <div class="writezone" id="writezone"></div>
-  <footer class="sfoot"><span id="wc"></span><button class="btn red" id="modeBtn" hidden></button><button class="btn ghost" id="skip">Skip ahead</button><button class="btn ghost" id="leave">Leave</button></footer>
+  <footer class="sfoot"><span id="wc"></span><button class="btn red" id="modeBtn" hidden></button><button class="btn ghost" id="shareBtn" hidden>Add to gallery</button><button class="btn ghost" id="skip">Skip ahead</button><button class="btn ghost" id="leave">Leave</button></footer>
 </div>
 
 <div id="interlude" hidden><canvas id="cv"></canvas><div class="ibar"><i id="ibarFill"></i></div><button id="ileave" aria-label="Leave session">×</button></div>
@@ -252,11 +273,13 @@ function makeEx(d,r){
  const instr=fill(d.instruction);
  const canvasRefs=[d.items,d.words,d.frame].filter(x=>typeof x==='string');
  const shows=[].concat(d.show||[]).map(sp=>{const[type,ref]=sp.split(':'),v=getp(vals,ref);if(v==null)return{ref,html:''};const a=Array.isArray(v)?v:[v];
-  return{ref,html:type==='chips'?chips(a.map(esc)):type==='pre'?'<pre>'+esc(v)+'</pre>':UL(a)}});
+  return{ref,html:type==='chips'?chips(a.map(esc)):type==='pre'?'<pre>'+esc(v)+'</pre>':type==='elision'?v:UL(a)}});
  const ui=d.ui&&d.ui!=='text'?d.ui:undefined;
  return{t:d.title,ui,mode:d.mode||'above',ph:d.placeholder||'Next…',
   items:typeof d.items==='string'?getp(vals,d.items):d.items,
   words:d.words&&getp(vals,d.words),frame:d.frame&&getp(vals,d.frame),rv:d.reveal&&getp(vals,d.reveal),
+  attr:d.attribution&&getp(vals,d.attribution),shareable:d.shareable,
+  elisionText:d.ui==='elision'&&d.show?shows.find(s=>s.html)?.html:'',
   b:instr+shows.map(x=>x.html).join(''),
   lead:instr+shows.filter(x=>!ui||!canvasRefs.includes(x.ref)).map(x=>x.html).join('')};
 }
@@ -271,7 +294,14 @@ function buildProgram(seed,clsKey){
  const r=rng(hash(seed)),ex=[],banks=CFG.banks||{},prog=CFG.program||{};let t=0;
  const cls=(CFG.classes||{})[clsKey]||Object.values(CFG.classes||{})[0]||{};
  const add=(k,o,min,kind)=>{ex.push(Object.assign({},o,{id:k+ex.length,k,start:t,dur:Math.round(min*60),kind:kind||'write'}));t+=Math.round(min*60)};
- const choose=(blk,n)=>{const pin=(CFG.pinned||{})[seed],pool=poolFor(cls,blk,seed);return pin&&pin[blk]?pool.slice(0,n):pickN(r,pool,n)};
+ const choose=(blk,n)=>{
+  const pin=(CFG.pinned||{})[seed],pool=poolFor(cls,blk,seed);
+  if(pin&&pin[blk])return pool.slice(0,n);
+  const excl=(CFG._meta||{}).tag_exclusions||{},used=new Set(),res=[];
+  const avail=()=>pool.filter(e=>{if(!e.tags)return true;return!e.tags.some(tag=>{const ex=excl[tag];return ex&&ex.some(t=>used.has(t))})});
+  for(let i=0;i<n&&avail().length;i++){const p=avail(),c=pick(r,p);res.push(c);(c.tags||[]).forEach(t=>used.add(t))}
+  return res;
+ };
  add('arrive',{t:'Set an intention',b:'<p>Settle in. Get your coffee. In one or two lines: what are you bringing today? A project, a question, a feeling.</p>'},5);
  const wm=(prog.warmup&&prog.warmup.minutes)||[4,4,4],wl=choose('warmup',wm.length);
  wl.forEach((d,i)=>add('p1',makeEx(d,r),wm[i]));
@@ -327,6 +357,16 @@ function renderBoard(){
 }
 $('board').onclick=e=>{const b=e.target.closest('[data-join]');if(!b)return;const dep=deps().find(x=>x.label===b.dataset.dep);start({id:b.dataset.join,live:true,depSec:dep.sec,label:b.dataset.dep,cls:dep.cls})};
 $('practice').onclick=()=>{const sp=+$('speed').value;if(!CFG)return;start({id:'practice-'+Date.now(),live:false,t0:Date.now(),speed:sp,cls:$('pclass').value,label:'Practice'+(sp>1?` (${sp}×)`:'')})};
+function renderGallery(){
+ const gallery=store.get('wc:gallery')||[];
+ if(!gallery.length){$('galleryPanel').hidden=true;return}
+ $('galleryPanel').hidden=false;
+ $('galleryItems').innerHTML=gallery.slice(-20).reverse().map(item=>{
+  const d=new Date(item.ts),ts=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  return`<div class="gitem"><h3>${esc(item.t)}</h3><p>${esc(item.r)}</p><small>${ts}</small></div>`
+ }).join('');
+}
+$('clearGallery').onclick=()=>{if(confirm('Clear your entire gallery?')){store.del('wc:gallery');renderGallery()}};
 
 /* session */
 function getT(){if(!S)return 0;if(S.live){const d=dublin();return d.sec-S.depSec+(d.date+'-'+S.label===S.id?0:-86400)}return(Date.now()-S.t0)/1000*S.speed}
@@ -377,10 +417,19 @@ function renderStream(z,x){
  $('sinp').onkeydown=e=>{if(e.key==='Backspace'&&!$('sinp').value&&v.length){e.preventDefault();$('sinp').value=v.pop();save();counts();draw()}};
  draw();if(!opts.venue)setTimeout(()=>$('sinp').focus({preventScroll:true}),50);
 }
+function renderElision(z,x){
+ const text=x.elisionText||'';const words=text.split(/\s+/).filter(Boolean);const v=S.data[x.id]||{whited:[]};
+ const toggle=i=>{const w=v.whited||[];const idx=w.indexOf(i);if(idx>=0)w.splice(idx,1);else w.push(i);v.whited=w;S.data[x.id]=v;save();upd()};
+ const upd=()=>{z.querySelectorAll('.word').forEach((el,i)=>el.classList.toggle('whited',(v.whited||[]).includes(i)));
+  const carved=words.filter((_,i)=>!(v.whited||[]).includes(i)).join(' ');$('carved').textContent=carved};
+ z.innerHTML='<div class="elision" id="elisionText">'+words.map((w,i)=>`<span class="word" data-i="${i}">${esc(w)}</span>`).join(' ')+'</div><div class="carved"><b>Your carved sentence</b><p id="carved"></p></div>';
+ z.querySelectorAll('.word').forEach(el=>el.onclick=()=>toggle(+el.dataset.i));upd();
+}
 function renderEx(x){
  $('where').textContent=BLOCKS.find(b=>b.k===x.k).n;
  const inter=x.ui&&!opts.hand&&!opts.venue;
  $('exTitle').textContent=x.t;$('exBody').innerHTML=inter?x.lead:x.b;$('reveal').hidden=true;
+ $('shareBtn').hidden=!x.shareable;$('shareBtn').onclick=()=>shareToGallery(x.id);
  const z=$('writezone');z.className='writezone'+(x.ui?' canvas':'');
  if(opts.hand){z.innerHTML='<div class="hand">Write on paper for this one. The clock keeps time; you’ll log your counts at the end.</div>';return}
  if(x.kind==='grat'){z.innerHTML='<div class="gr">'+['Today','Last week','This year'].map((l,i)=>`<div><label for="g${i}">${l}</label><input class="gin" id="g${i}" autocomplete="off"></div>`).join('')+'</div>';
@@ -389,15 +438,25 @@ function renderEx(x){
  else if(x.ui==='words')renderWords(z,x);
  else if(x.ui==='poem')renderPoem(z,x);
  else if(x.ui==='stream')renderStream(z,x);
+ else if(x.ui==='elision')renderElision(z,x);
  else{z.innerHTML=`<textarea id="pad" aria-label="Your writing" placeholder="${x.k==='pair'?'Your next step, or notes from the conversation':'Start writing…'}"></textarea>`;
   const p=$('pad');p.value=typeof S.data[x.id]==='string'?S.data[x.id]:'';p.oninput=()=>{S.data[x.id]=p.value;save();counts()};if(!opts.venue)setTimeout(()=>p.focus({preventScroll:true}),50)}
  counts();
 }
 function exText(e,v){
- if(e.ui==='lines'||e.ui==='words'){const lab=e.ui==='words'?[...e.words.map(w=>'With “'+w+'”'),'All in one']:e.items;return lab.map((l,i)=>(v||[])[i]?`- ${l} ${e.mode==='inline'?'':'→ '}${v[i]}`:'').filter(Boolean).join('\n')}
+ if(e.ui==='lines'||e.ui==='words'){const lab=e.ui==='words'?[...e.words.map(w=>'With "'+w+'"'),'All in one']:e.items;return lab.map((l,i)=>(v||[])[i]?`- ${l} ${e.mode==='inline'?'':'→ '}${v[i]}`:'').filter(Boolean).join('\n')}
  if(e.ui==='poem'){let k=0;return e.frame.split('____').map((seg,j,a)=>seg+(j<a.length-1?((v||[])[k++]||'____'):'')).join('')}
  if(e.ui==='stream')return(v||[]).map(t=>'- '+t).join('\n');
+ if(e.ui==='elision'&&v&&v.whited){const words=(e.elisionText||'').split(/\s+/).filter(Boolean);return words.filter((_,i)=>!v.whited.includes(i)).join(' ')}
  return typeof v==='string'?v:'';
+}
+function shareToGallery(x){
+ const ex=S.ex.find(e=>e.id===x);if(!ex||!ex.shareable)return;
+ const result=exText(ex,S.data[ex.id]);if(!result||!result.trim()){alert('Write something first!');return}
+ const gallery=store.get('wc:gallery')||[];
+ gallery.push({t:ex.t,r:result,ts:Date.now(),sid:S.id});
+ store.set('wc:gallery',gallery);
+ alert('Added to your gallery!');
 }
 function modeBtn(){const b=$('modeBtn');b.hidden=!(opts.venue||opts.hand);b.textContent=opts.venue?'Venue screen is on · switch to writing':'Writing by hand · switch to typing'}
 $('modeBtn').onclick=()=>{opts.venue=false;opts.hand=false;store.set('wc:opts',opts);$('optHand').checked=$('optVenue').checked=false;document.body.classList.remove('venue');lastEx=null;tick()};
@@ -419,7 +478,7 @@ function tick(){
  $('exOf').textContent=inBlock.length>1?`exercise ${inBlock.indexOf(x)+1} of ${inBlock.length} · ${x.dur/60} min`:`${x.dur/60} min`;
  $('blockLeft').textContent=`${mmss(k.start+k.b.m*60-t)} left in ${k.b.n.toLowerCase()}`;
  $('railNow').textContent=k.b.n;
- if(x.rv&&left<120&&$('reveal').hidden){$('reveal').innerHTML='<b>The original</b>';$('reveal').append(x.rv);$('reveal').hidden=false}
+ if(x.rv&&left<120&&$('reveal').hidden){$('reveal').innerHTML='<b>The original</b><pre>'+esc(x.rv)+'</pre>'+(x.attr?'<p class="attribution">— '+esc(x.attr)+'</p>':'');$('reveal').hidden=false}
 }
 $('skip').onclick=()=>{if(!S||S.live)return;const t=getT(),x=S.ex.find(e=>t<e.start+e.dur);if(!x)return;S.t0-=(x.start+x.dur-t+.05)*1000/S.speed;tick()};
 $('leave').onclick=$('ileave').onclick=()=>{S=null;lastEx=null;show('lobby');renderBoard()};
@@ -480,11 +539,11 @@ function finish(){
  $('wipe').onclick=()=>{store.del('wc:s:'+s.id);$('copyNote').textContent='Deleted from this device.';$('wipe').disabled=true};
  $('wipe').disabled=false;
 }
-$('toLobby').onclick=()=>{show('lobby');renderBoard()};
+$('toLobby').onclick=()=>{show('lobby');renderBoard();renderGallery()};
 
 fetch('exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(c=>{CFG=c;
  $('pclass').innerHTML=Object.entries(CFG.classes||{}).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name||k)}</option>`).join('');
- renderBoard()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn’t load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
+ renderBoard();renderGallery()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn't load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
 setInterval(tick,250);
 }
 </script>

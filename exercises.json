@@ -1,4 +1,24 @@
 {
+  "_meta": {
+    "tag_exclusions": {
+      "freewriting": ["freewriting"],
+      "unstructured": ["unstructured"]
+    },
+    "tag_descriptions": {
+      "generative": "Creates new content from prompts",
+      "transformative": "Rewrites or reshapes existing text",
+      "editorial": "Cuts, refines, or curates text",
+      "analytical": "Examines and explains writing techniques",
+      "structured": "Has specific constraints or format",
+      "unstructured": "Open-ended writing space",
+      "freewriting": "Continuous, non-stop writing",
+      "creative": "Emphasizes imagination and invention",
+      "precision": "Focuses on exact word choice",
+      "constrained": "Limited vocabulary or form",
+      "emotional": "Explores feelings and relationships",
+      "revision": "Works with previously written text"
+    }
+  },
   "departures": [
     { "time": "10:00", "class": "circuit" },
     { "time": "14:00", "class": "circuit" }
@@ -35,8 +55,9 @@
       "block": "warmup",
       "title": "Word association",
       "ui": "stream",
+      "tags": ["generative", "unstructured", "freewriting"],
       "pick": { "seed": "seeds" },
-      "instruction": "<p>Your seed word is below. Type every word, image or memory it sets off, and press Enter after each one. Don’t stop to choose.</p>",
+      "instruction": "<p>Your seed word is below. Type every word, image or memory it sets off, and press Enter after each one. Don't stop to choose.</p>",
       "show": "chips:seed",
       "placeholder": "Next association…"
     },
@@ -45,6 +66,7 @@
       "block": "warmup",
       "title": "Finish the cliché",
       "ui": "lines",
+      "tags": ["generative", "structured", "creative"],
       "mode": "inline",
       "pick": { "starts": "cliche_starts:4" },
       "instruction": "<p>Finish each one in a way nobody would expect.</p>",
@@ -56,6 +78,7 @@
       "block": "warmup",
       "title": "Change the cliché",
       "ui": "lines",
+      "tags": ["transformative", "structured", "creative"],
       "mode": "above",
       "pick": { "cliches": "cliches:3" },
       "instruction": "<p>Twist each cliché into something fresh. Keep the shape, change the picture.</p>",
@@ -67,6 +90,7 @@
       "block": "warmup",
       "title": "Unexpected endings",
       "ui": "lines",
+      "tags": ["generative", "structured", "creative"],
       "mode": "inline",
       "pick": { "stems": "stems:4" },
       "instruction": "<p>Finish these sentences in surprising ways. Go for the third idea, not the first.</p>",
@@ -78,8 +102,9 @@
       "block": "warmup",
       "title": "Put these words in sentences",
       "ui": "words",
+      "tags": ["generative", "structured", "constrained"],
       "pick": { "words": "word_sets" },
-      "instruction": "<p>Write a sentence for each word. The word lights up when you’ve used it. Then try all of them in one sentence.</p>",
+      "instruction": "<p>Write a sentence for each word. The word lights up when you've used it. Then try all of them in one sentence.</p>",
       "show": "chips:words",
       "words": "words"
     },
@@ -88,6 +113,7 @@
       "block": "warmup",
       "title": "Change the verb",
       "ui": "lines",
+      "tags": ["transformative", "structured", "precision"],
       "mode": "above",
       "pick": { "sentences": "flat_sentences:3" },
       "instruction": "<p>Rewrite each sentence with a stronger, stranger or more exact verb.</p>",
@@ -100,6 +126,7 @@
       "block": "craft",
       "title": "Fill the gaps",
       "ui": "poem",
+      "tags": ["generative", "structured", "creative", "constrained"],
       "pick": { "poem": "poems" },
       "instruction": "<p>Write straight into the blanks. Then read it back and change one word so it surprises you.</p>",
       "show": "pre:poem",
@@ -110,13 +137,15 @@
       "block": "craft",
       "title": "Curate and edit",
       "ui": "text",
-      "instruction": "<p>Go back to what you wrote in Part 1. Pick the three strongest lines. Cut every word that isn’t pulling its weight, then rebuild them into one tight paragraph.</p>"
+      "tags": ["editorial", "unstructured", "revision", "freewriting"],
+      "instruction": "<p>Go back to what you wrote in Part 1. Pick the three strongest lines. Cut every word that isn't pulling its weight, then rebuild them into one tight paragraph.</p>"
     },
     {
       "id": "ways-to-say",
       "block": "craft",
       "title": "Ways to say I like you",
       "ui": "stream",
+      "tags": ["generative", "unstructured", "emotional", "freewriting"],
       "pick": { "person": "people" },
       "instruction": "<p>Write as many ways as you can to tell {person} that you like them. Choose warm, specific words. Notice how it feels to write them.</p>",
       "placeholder": "Another way to say it…"
@@ -126,6 +155,7 @@
       "block": "craft",
       "title": "Rebuild the sentence",
       "ui": "lines",
+      "tags": ["transformative", "structured", "precision"],
       "mode": "above",
       "pick": { "pair": "reverse_pairs" },
       "instruction": "<p>These bullets came from one well-made sentence. Write the sentence back, three different ways.</p>",
@@ -138,6 +168,7 @@
       "block": "craft",
       "title": "Bullets to prose",
       "ui": "text",
+      "tags": ["transformative", "structured", "precision"],
       "pick": { "notes": "bullet_sets" },
       "instruction": "<p>Turn these notes into one clear, warm paragraph that a curious friend would enjoy reading.</p>",
       "show": "list:notes"
@@ -147,6 +178,7 @@
       "block": "craft",
       "title": "Where does voice come from?",
       "ui": "text",
+      "tags": ["analytical", "structured", "transformative"],
       "pick": { "pair": "style_pairs" },
       "instruction": "<p>Same content, two voices.</p><pre>A: {pair.a}\n\nB: {pair.b}</pre><p>What makes B sound like a person? Name three things. Then rewrite something of yours in that voice.</p>"
     },
@@ -155,8 +187,62 @@
       "block": "craft",
       "title": "Scientific voice",
       "ui": "text",
+      "tags": ["transformative", "structured", "precision"],
       "pick": { "stiff": "stiff_sentences" },
       "instruction": "<p>Rewrite this the way Feynman might say it: plain words, exact meaning, no false objectivity, a little warmth.</p><pre>{stiff}</pre><p>Then do the same for one sentence from your own work.</p>"
+    },
+
+    {
+      "id": "poem-restore",
+      "block": "craft",
+      "title": "Restore the poem",
+      "ui": "poem",
+      "tags": ["generative", "structured", "creative", "constrained"],
+      "pick": { "poem_data": "real_poems" },
+      "instruction": "<p>Fill in the blanks with your own words. When you're done, you'll see what the poet originally wrote.</p>",
+      "show": "pre:poem_data.blanked",
+      "frame": "poem_data.blanked",
+      "reveal": "poem_data.original",
+      "attribution": "poem_data.attribution",
+      "shareable": true
+    },
+    {
+      "id": "opening-lines",
+      "block": "craft",
+      "title": "Opening lines",
+      "ui": "lines",
+      "tags": ["transformative", "structured", "creative"],
+      "mode": "above",
+      "pick": { "opening": "novel_openings" },
+      "instruction": "<p>These words came from a famous opening line. Write your version, then see the original.</p>",
+      "show": "chips:opening.bullets",
+      "items": ["Your opening line"],
+      "reveal": "opening.original",
+      "attribution": "opening.attribution",
+      "shareable": true
+    },
+    {
+      "id": "elision-sentence",
+      "block": "craft",
+      "title": "Cut to the bone",
+      "ui": "lines",
+      "tags": ["editorial", "structured", "precision"],
+      "mode": "above",
+      "pick": { "wordy": "elision_sentences" },
+      "instruction": "<p>Remove every unnecessary word. Keep the meaning, lose the padding.</p>",
+      "show": "pre:wordy.original",
+      "items": ["Your lean version"]
+    },
+    {
+      "id": "elision-carve",
+      "block": "craft",
+      "title": "Carve a new sentence",
+      "ui": "elision",
+      "tags": ["editorial", "structured", "creative"],
+      "pick": { "paragraph": "elision_paragraphs" },
+      "instruction": "<p>Click words to white them out. Carve a new sentence or unexpected meaning from what remains.</p>",
+      "show": "elision:paragraph.original",
+      "shareable": true
     }
   ],
 
@@ -186,6 +272,31 @@
       {"a":"The meeting was long. Several issues were discussed. A decision was postponed.","b":"We talked for two hours, circled the same three problems, and agreed to decide next week. Nobody looked surprised."},
       {"a":"The results indicate that the intervention was effective for some participants.","b":"It worked, but not for everyone. For about a third of people, nothing changed at all, and that is the interesting part."}
     ],
-    "stiff_sentences": ["It has been demonstrated in prior work that a statistically significant association exists between sleep duration and self-reported mood.","The utilisation of mobile sensing methodologies has been increasingly observed across the literature.","It was found that participants exhibited a reduction in engagement over the course of the intervention period.","A paucity of research exists with regard to the longitudinal effects of financial stress on wellbeing."]
+    "stiff_sentences": ["It has been demonstrated in prior work that a statistically significant association exists between sleep duration and self-reported mood.","The utilisation of mobile sensing methodologies has been increasingly observed across the literature.","It was found that participants exhibited a reduction in engagement over the course of the intervention period.","A paucity of research exists with regard to the longitudinal effects of financial stress on wellbeing."],
+    "real_poems": [
+      {"blanked":"I ____ at the ____ diverged in a ____,\nAnd ____ I could not ____ both\nAnd be one ____,","original":"I looked at the roads diverged in a wood,\nAnd sorry I could not travel both\nAnd be one traveler,","attribution":"Robert Frost, 'The Road Not Taken' (1916)"},
+      {"blanked":"I ____ nobody! Who are ____?\nAre you ____ too?\nThen there's a ____ of us!","original":"I'm nobody! Who are you?\nAre you nobody too?\nThen there's a pair of us!","attribution":"Emily Dickinson, 'I'm Nobody! Who are you?' (c. 1861)"},
+      {"blanked":"The fog ____\non ____ cat ____.\n\nIt ____ looking over ____\nand ____ on ____ ____,","original":"The fog comes\non little cat feet.\n\nIt sits looking over\nharbour and city\non silent haunches,","attribution":"Carl Sandburg, 'Fog' (1916)"},
+      {"blanked":"Do not go ____ into that ____ ____,\n____ age should ____ and ____ at close of ____;","original":"Do not go gentle into that good night,\nOld age should burn and rave at close of day;","attribution":"Dylan Thomas, 'Do not go gentle into that good night' (1951)"},
+      {"blanked":"I ____ a ____ of ____:\nTen ____ ____ in a ____.","original":"I wandered lonely as a cloud\nThat floats on high o'er vales and hills,","attribution":"William Wordsworth, 'I Wandered Lonely as a Cloud' (1807)"}
+    ],
+    "novel_openings": [
+      {"bullets":["woman","understood","single man","in possession","good fortune","must be","in want","of a wife"],"original":"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.","attribution":"Jane Austen, Pride and Prejudice (1813)"},
+      {"bullets":["happy families","all alike","every unhappy family","unhappy","in its own way"],"original":"All happy families are alike; each unhappy family is unhappy in its own way.","attribution":"Leo Tolstoy, Anna Karenina (1878)"},
+      {"bullets":["best of times","worst of times","age of wisdom","age of foolishness"],"original":"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.","attribution":"Charles Dickens, A Tale of Two Cities (1859)"},
+      {"bullets":["older man","loved","before","everything else"],"original":"He was an old man who fished alone in a skiff in the Gulf Stream and he had gone eighty-four days now without taking a fish.","attribution":"Ernest Hemingway, The Old Man and the Sea (1952)"},
+      {"bullets":["call me","by a name"],"original":"Call me Ishmael.","attribution":"Herman Melville, Moby-Dick (1851)"}
+    ],
+    "elision_sentences": [
+      {"original":"It is my personal belief and opinion that we should probably consider the possibility of potentially implementing this new feature at some point in the relatively near future, depending on available resources and stakeholder buy-in."},
+      {"original":"The data, which was collected over a period of approximately six months from various different sources, clearly demonstrates and shows that there is a strong correlation between the two variables that we have been examining and studying."},
+      {"original":"In order to be able to successfully complete this project in a timely manner, it will be absolutely necessary and essential for all team members to actively participate and contribute their fair share of effort and work."},
+      {"original":"What I'm trying to say is that the main point that I want to make here is that good writing requires you to cut out all the extra unnecessary words that don't add value or meaning to what you're trying to communicate to your readers."}
+    ],
+    "elision_paragraphs": [
+      {"original":"In the modern digital age of today, it has become increasingly apparent and clear to many observers and commentators that the proliferation and widespread adoption of social media platforms and technologies has fundamentally and profoundly transformed the basic nature and character of human communication and interpersonal interaction in ways that are both significant and meaningful, though the long-term implications and consequences of these changes remain uncertain and unclear."},
+      {"original":"The purpose of this study was to investigate and examine whether there exists a relationship or connection between sleep quality and academic performance among college students. Previous research has suggested and indicated that students who get adequate amounts of sleep tend to perform better on tests and exams. Our findings seem to support and confirm this hypothesis."},
+      {"original":"It is important to note and remember that writing is not simply or merely about putting words on a page or screen. Rather, it is about communicating ideas and thoughts in a clear and precise manner that your readers and audience can easily understand and comprehend without confusion or ambiguity."}
+    ]
   }
 }
