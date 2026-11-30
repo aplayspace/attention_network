@@ -1,0 +1,191 @@
+{
+  "departures": [
+    { "time": "10:00", "class": "circuit" },
+    { "time": "14:00", "class": "circuit" }
+  ],
+
+  "classes": {
+    "circuit": {
+      "name": "The Writing Circuit",
+      "warmup": "*",
+      "craft": "*"
+    },
+    "scientific": {
+      "name": "Scientific Voice",
+      "warmup": ["unexpected-endings", "change-verb", "words-in-sentences"],
+      "craft": ["rebuild-sentence", "bullets-to-prose", "scientific-voice", "voice"]
+    }
+  },
+
+  "program": {
+    "warmup": { "minutes": [4, 4, 4] },
+    "craft": { "minutes": [8, 8, 9] }
+  },
+
+  "pinned": {
+    "_example_2026-12-01-10:00": {
+      "warmup": ["word-association", "finish-cliche", "change-verb"],
+      "craft": ["fill-gaps", "curate", "ways-to-say"]
+    }
+  },
+
+  "exercises": [
+    {
+      "id": "word-association",
+      "block": "warmup",
+      "title": "Word association",
+      "ui": "stream",
+      "pick": { "seed": "seeds" },
+      "instruction": "<p>Your seed word is below. Type every word, image or memory it sets off, and press Enter after each one. Don’t stop to choose.</p>",
+      "show": "chips:seed",
+      "placeholder": "Next association…"
+    },
+    {
+      "id": "finish-cliche",
+      "block": "warmup",
+      "title": "Finish the cliché",
+      "ui": "lines",
+      "mode": "inline",
+      "pick": { "starts": "cliche_starts:4" },
+      "instruction": "<p>Finish each one in a way nobody would expect.</p>",
+      "show": "list:starts",
+      "items": "starts"
+    },
+    {
+      "id": "change-cliche",
+      "block": "warmup",
+      "title": "Change the cliché",
+      "ui": "lines",
+      "mode": "above",
+      "pick": { "cliches": "cliches:3" },
+      "instruction": "<p>Twist each cliché into something fresh. Keep the shape, change the picture.</p>",
+      "show": "list:cliches",
+      "items": "cliches"
+    },
+    {
+      "id": "unexpected-endings",
+      "block": "warmup",
+      "title": "Unexpected endings",
+      "ui": "lines",
+      "mode": "inline",
+      "pick": { "stems": "stems:4" },
+      "instruction": "<p>Finish these sentences in surprising ways. Go for the third idea, not the first.</p>",
+      "show": "list:stems",
+      "items": "stems"
+    },
+    {
+      "id": "words-in-sentences",
+      "block": "warmup",
+      "title": "Put these words in sentences",
+      "ui": "words",
+      "pick": { "words": "word_sets" },
+      "instruction": "<p>Write a sentence for each word. The word lights up when you’ve used it. Then try all of them in one sentence.</p>",
+      "show": "chips:words",
+      "words": "words"
+    },
+    {
+      "id": "change-verb",
+      "block": "warmup",
+      "title": "Change the verb",
+      "ui": "lines",
+      "mode": "above",
+      "pick": { "sentences": "flat_sentences:3" },
+      "instruction": "<p>Rewrite each sentence with a stronger, stranger or more exact verb.</p>",
+      "show": "list:sentences",
+      "items": "sentences"
+    },
+
+    {
+      "id": "fill-gaps",
+      "block": "craft",
+      "title": "Fill the gaps",
+      "ui": "poem",
+      "pick": { "poem": "poems" },
+      "instruction": "<p>Write straight into the blanks. Then read it back and change one word so it surprises you.</p>",
+      "show": "pre:poem",
+      "frame": "poem"
+    },
+    {
+      "id": "curate",
+      "block": "craft",
+      "title": "Curate and edit",
+      "ui": "text",
+      "instruction": "<p>Go back to what you wrote in Part 1. Pick the three strongest lines. Cut every word that isn’t pulling its weight, then rebuild them into one tight paragraph.</p>"
+    },
+    {
+      "id": "ways-to-say",
+      "block": "craft",
+      "title": "Ways to say I like you",
+      "ui": "stream",
+      "pick": { "person": "people" },
+      "instruction": "<p>Write as many ways as you can to tell {person} that you like them. Choose warm, specific words. Notice how it feels to write them.</p>",
+      "placeholder": "Another way to say it…"
+    },
+    {
+      "id": "rebuild-sentence",
+      "block": "craft",
+      "title": "Rebuild the sentence",
+      "ui": "lines",
+      "mode": "above",
+      "pick": { "pair": "reverse_pairs" },
+      "instruction": "<p>These bullets came from one well-made sentence. Write the sentence back, three different ways.</p>",
+      "show": "list:pair.bullets",
+      "items": ["Version 1", "Version 2", "Version 3"],
+      "reveal": "pair.original"
+    },
+    {
+      "id": "bullets-to-prose",
+      "block": "craft",
+      "title": "Bullets to prose",
+      "ui": "text",
+      "pick": { "notes": "bullet_sets" },
+      "instruction": "<p>Turn these notes into one clear, warm paragraph that a curious friend would enjoy reading.</p>",
+      "show": "list:notes"
+    },
+    {
+      "id": "voice",
+      "block": "craft",
+      "title": "Where does voice come from?",
+      "ui": "text",
+      "pick": { "pair": "style_pairs" },
+      "instruction": "<p>Same content, two voices.</p><pre>A: {pair.a}\n\nB: {pair.b}</pre><p>What makes B sound like a person? Name three things. Then rewrite something of yours in that voice.</p>"
+    },
+    {
+      "id": "scientific-voice",
+      "block": "craft",
+      "title": "Scientific voice",
+      "ui": "text",
+      "pick": { "stiff": "stiff_sentences" },
+      "instruction": "<p>Rewrite this the way Feynman might say it: plain words, exact meaning, no false objectivity, a little warmth.</p><pre>{stiff}</pre><p>Then do the same for one sentence from your own work.</p>"
+    }
+  ],
+
+  "banks": {
+    "seeds": ["harbour","lantern","threshold","salt","orbit","signal","moss","ledger","echo","kite","furnace","tide","compass","static","honey","glacier","needle","archive","fever","meadow","engine","window","pulse","orchard"],
+    "angles": ["Start with what excites you about it.","Start with the problem it solves.","Start with one person who will use it, read it or hear it.","Start with the moment you first thought of it.","Start with the part you are avoiding.","Start with what you would say if a child asked what it is."],
+    "cliche_starts": ["Every cloud has a…","The early bird…","Don’t count your chickens…","A picture is worth…","When in Rome…","Actions speak…","The grass is always…","Curiosity killed…","You can’t judge a book…","Better late than…","It’s not rocket…","Time flies when…","Too many cooks…","Where there’s smoke…"],
+    "cliches": ["Every cloud has a silver lining","The early bird catches the worm","Don’t put all your eggs in one basket","Barking up the wrong tree","The calm before the storm","Light at the end of the tunnel","A needle in a haystack","Break the ice","Burn the midnight oil","Back to the drawing board","Let the cat out of the bag","Bite off more than you can chew"],
+    "stems": ["The data was clean until…","She opened the drawer and found…","Nobody in the lab expected…","On Tuesdays, the river…","The best idea I had this year arrived…","If the experiment fails,…","The coffee machine knows…","Someone once told me…","The map was wrong about…","By the time the bus came,…","The last line of the email said…","Under the floorboards there was…"],
+    "word_sets": [["copper","whisper","algorithm"],["bridge","forgive","decimal"],["velvet","deadline","owl"],["spreadsheet","thunder","grandmother"],["lighthouse","error","marmalade"],["protein","ballroom","apology"],["satellite","moth","receipt"],["glacier","gossip","variable"]],
+    "flat_sentences": ["The results showed a clear pattern.","The wind went through the trees.","She said she would come back.","The model got better over time.","He put the cup on the table.","The team made a decision.","The crowd moved toward the gate.","The light came into the room."],
+    "poems": ["In the morning I am ____,\nby noon a ____ of ____.\nWhat I carry is ____;\nwhat I leave behind is ____.","This city is a ____\nthat ____ when it rains.\nIts people ____ like ____,\nand nobody ____.","I keep a ____ in my pocket\nfor days when ____.\nIt smells of ____\nand sounds like ____.","The question was ____.\nThe answer was ____.\nBetween them, a ____\nwhere I ____."],
+    "people": ["a colleague who helped you this year","a friend you haven’t seen in years","a stranger who was kind to you","your younger self","someone who taught you something","a neighbour"],
+    "reverse_pairs": [
+      {"bullets":["sleep is not idle time","the brain works differently","it sorts the day","keeps what matters","quietly drops the rest"],"original":"Sleep is not the absence of work but a different kind of work: the brain sorts the day, keeps what matters and quietly lets the rest go."},
+      {"bullets":["a good experiment","a carefully asked question","nature can answer only one way"],"original":"A good experiment is a question asked so carefully that nature has only one way to answer."},
+      {"bullets":["the city wakes in stages","bakers first","then buses","then everyone else","who pretend they were up already"],"original":"The city wakes in layers: first the bakers, then the buses, then everyone pretending they were up all along."},
+      {"bullets":["money is a shared story","it only works","while people keep telling it"],"original":"Money is a story we agree to tell together, and it works only for as long as we keep telling it."},
+      {"bullets":["most bugs","are not mysteries","they are assumptions","we forgot making"],"original":"Most bugs are not mysteries; they are assumptions we forgot we made."}
+    ],
+    "bullet_sets": [
+      ["40 participants","phones logged movement for six weeks","people moved less on low-mood days","the effect was strongest in the evening","small sample, so it needs replicating"],
+      ["new café opened on the corner","owner is a retired engineer","built the espresso machine himself","queue every morning by 8","closes when the milk runs out"],
+      ["bees navigate using the sun","they correct for its movement across the day","even on cloudy days","by reading polarised light","a built-in compass and clock"]
+    ],
+    "style_pairs": [
+      {"a":"The meeting was long. Several issues were discussed. A decision was postponed.","b":"We talked for two hours, circled the same three problems, and agreed to decide next week. Nobody looked surprised."},
+      {"a":"The results indicate that the intervention was effective for some participants.","b":"It worked, but not for everyone. For about a third of people, nothing changed at all, and that is the interesting part."}
+    ],
+    "stiff_sentences": ["It has been demonstrated in prior work that a statistically significant association exists between sleep duration and self-reported mood.","The utilisation of mobile sensing methodologies has been increasingly observed across the literature.","It was found that participants exhibited a reduction in engagement over the course of the intervention period.","A paucity of research exists with regard to the longitudinal effects of financial stress on wellbeing."]
+  }
+}
