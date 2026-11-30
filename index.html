@@ -311,7 +311,7 @@ function buildProgram(seed,clsKey){
  p2l.forEach((d,i)=>add('p2',makeEx(d,r),p2m[i]));
  if(!p2l.length)add('p2',{t:'Free writing',b:'<p>Write freely. Follow your project, your thoughts, whatever wants to come out. No stopping, no fixing.</p>'},25);
  add('i2',{t:'Break',b:''},2,'interlude');
- add('close',{t:'Three gratitudes',b:'<p>Close with three things you're grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
+ add('close',{t:'Three gratitudes',b:'<p>Close with three things you\'re grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
  return ex;
 }
 const deps=()=>((CFG&&CFG.departures)||[]).map(d=>{const[h,m]=d.time.split(':').map(Number);return{label:d.time,sec:h*3600+m*60,cls:d.class,name:((CFG.classes||{})[d.class]||{}).name||'The Writing Circuit'}}).sort((a,b)=>a.sec-b.sec);
@@ -559,7 +559,7 @@ $('toLobby').onclick=()=>{show('lobby');renderBoard();renderGallery()};
 
 fetch('exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(c=>{CFG=c;
  $('pclass').innerHTML=Object.entries(CFG.classes||{}).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name||k)}</option>`).join('');
- renderBoard();renderGallery()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn't load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
+ renderBoard();renderGallery()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn\'t load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
 setInterval(tick,250);
 }
 </script>
