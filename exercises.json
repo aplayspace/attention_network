@@ -33,7 +33,7 @@
     "scientific": {
       "name": "Scientific Writing",
       "warmup": ["unexpected-endings", "change-verb", "words-in-sentences", "elision-sentence"],
-      "craft": ["rebuild-sentence", "bullets-to-prose", "scientific-voice", "voice", "curate"]
+      "craft": ["rebuild-sentence", "bullets-to-prose", "scientific-voice", "voice"]
     },
     "creative": {
       "name": "Creative Writing",
@@ -48,7 +48,7 @@
     "therapeutic": {
       "name": "Therapeutic Writing",
       "warmup": ["word-association", "unexpected-endings"],
-      "craft": ["ways-to-say", "curate"]
+      "craft": ["ways-to-say"]
     }
   },
 
@@ -60,7 +60,7 @@
   "pinned": {
     "_example_2026-12-01-10:00": {
       "warmup": ["word-association", "finish-cliche", "change-verb"],
-      "craft": ["fill-gaps", "curate", "ways-to-say"]
+      "craft": ["fill-gaps", "ways-to-say"]
     }
   },
 
@@ -146,14 +146,6 @@
       "instruction": "<p>Write straight into the blanks. Then read it back and change one word so it surprises you.</p>",
       "show": "pre:poem",
       "frame": "poem"
-    },
-    {
-      "id": "curate",
-      "block": "craft",
-      "title": "Curate and edit",
-      "ui": "text",
-      "tags": ["editorial", "unstructured", "revision", "freewriting"],
-      "instruction": "<p>Go back to what you wrote in Part 1. Pick the three strongest lines. Cut every word that isn't pulling its weight, then rebuild them into one tight paragraph.</p>"
     },
     {
       "id": "ways-to-say",
