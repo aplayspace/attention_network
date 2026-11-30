@@ -167,7 +167,7 @@ textarea{flex:1;min-height:220px}
 <div id="lobby">
   <section class="band"><div class="wrap">
     <h1>The Writing Circuit</h1>
-    <p class="lede">A 90-minute writing class that departs at 10:00 and 14:00, Irish time. Step on wherever it is. Everyone on the same departure gets the same prompts at the same moment, wherever they are sitting.</p>
+    <p class="lede">A 60-minute writing class that departs at 10:00 and 14:00, Irish time. Step on wherever it is. Everyone on the same departure gets the same prompts at the same moment, wherever they are sitting.</p>
     <div class="board" id="board" aria-live="polite"></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap grid3">
@@ -247,8 +247,8 @@ textarea{flex:1;min-height:220px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const BLOCKS=[{k:'arrive',n:'Arrive',m:5},{k:'p1',n:'Part 1: warm-up',m:25},{k:'i1',n:'Interlude',m:5,i:1},{k:'p2',n:'Part 2: craft',m:25},{k:'i2',n:'Interlude',m:5,i:1},{k:'pair',n:'Pair work',m:20},{k:'close',n:'Three gratitudes',m:5}];
-const TOTAL=5400;
+const BLOCKS=[{k:'arrive',n:'Set intention',m:5},{k:'p1',n:'Part 1: structured exercises',m:20},{k:'i1',n:'Break',m:5,i:1},{k:'p2',n:'Part 2: unstructured writing',m:25},{k:'i2',n:'Break',m:2,i:1},{k:'close',n:'Close with gratitudes',m:3}];
+const TOTAL=3600;
 
 /* storage, kept on this device only */
 const mem={};
@@ -294,8 +294,9 @@ function buildProgram(seed,clsKey){
  const r=rng(hash(seed)),ex=[],banks=CFG.banks||{},prog=CFG.program||{};let t=0;
  const cls=(CFG.classes||{})[clsKey]||Object.values(CFG.classes||{})[0]||{};
  const add=(k,o,min,kind)=>{ex.push(Object.assign({},o,{id:k+ex.length,k,start:t,dur:Math.round(min*60),kind:kind||'write'}));t+=Math.round(min*60)};
- const choose=(blk,n)=>{
-  const pin=(CFG.pinned||{})[seed],pool=poolFor(cls,blk,seed);
+ const choose=(blk,n,tagFilter)=>{
+  const pin=(CFG.pinned||{})[seed];let pool=poolFor(cls,blk,seed);
+  if(tagFilter)pool=pool.filter(e=>e.tags&&e.tags.includes(tagFilter));
   if(pin&&pin[blk])return pool.slice(0,n);
   const excl=(CFG._meta||{}).tag_exclusions||{},used=new Set(),res=[];
   const avail=()=>pool.filter(e=>{if(!e.tags)return true;return!e.tags.some(tag=>{const ex=excl[tag];return ex&&ex.some(t=>used.has(t))})});
@@ -303,20 +304,14 @@ function buildProgram(seed,clsKey){
   return res;
  };
  add('arrive',{t:'Set an intention',b:'<p>Settle in. Get your coffee. In one or two lines: what are you bringing today? A project, a question, a feeling.</p>'},5);
- const wm=(prog.warmup&&prog.warmup.minutes)||[4,4,4],wl=choose('warmup',wm.length);
- wl.forEach((d,i)=>add('p1',makeEx(d,r),wm[i]));
- const wsum=wm.slice(0,wl.length).reduce((a,b)=>a+b,0);
- add('p1',{t:'Write without stopping',b:`<p>Five minutes. Don’t stop, don’t fix spelling, don’t worry about punctuation or mistakes. If you get stuck, write the last word again. Begin with “${esc(pick(r,banks.seeds||['now']))}”. Starting now.</p>`},5);
- add('p1',{t:'Outdraft your project',b:`<p>Pick a project or topic: a scientific idea, a song, a fragment, anything. Write about it for the rest of this block. ${esc(pick(r,banks.angles||['']))}</p>`},Math.max(1,20-wsum));
- add('i1',{t:'Interlude',b:''},5,'interlude');
- const cm=(prog.craft&&prog.craft.minutes)||[8,8,9],cl=choose('craft',cm.length);
- const csum=cm.slice(0,cl.length).reduce((a,b)=>a+b,0);
- cl.forEach((d,i)=>add('p2',makeEx(d,r),cm[i]+(i===cl.length-1?25-csum:0)));
- if(!cl.length)add('p2',{t:'Free writing',b:'<p>Keep going with your project.</p>'},25);
- add('i2',{t:'Interlude',b:''},5,'interlude');
- add('pair',{t:'Pair work: partner A',b:'<p>Find a partner. Partner A talks about their project for ten minutes: what it is, what’s working, where it’s stuck. Partner B listens, asks one good question, and helps decide one next step.</p><p>On your own? Talk it through on the page.</p>'},10);
- add('pair',{t:'Pair work: switch',b:'<p>Switch. Partner B talks, partner A listens. Finish by saying your next step out loud, and write it here.</p>'},10);
- add('close',{t:'Three gratitudes',b:'<p>Close with three things you’re grateful for: one from today, one from last week, one from this year.</p>'},5,'grat');
+ const p1m=(prog.p1&&prog.p1.minutes)||[8,8,9],p1l=choose('warmup',p1m.length,'structured');
+ p1l.forEach((d,i)=>add('p1',makeEx(d,r),p1m[i]));
+ add('i1',{t:'Break',b:''},5,'interlude');
+ const p2m=(prog.p2&&prog.p2.minutes)||[25],p2l=choose('craft',p2m.length,'unstructured');
+ p2l.forEach((d,i)=>add('p2',makeEx(d,r),p2m[i]));
+ if(!p2l.length)add('p2',{t:'Free writing',b:'<p>Write freely. Follow your project, your thoughts, whatever wants to come out. No stopping, no fixing.</p>'},25);
+ add('i2',{t:'Break',b:''},2,'interlude');
+ add('close',{t:'Three gratitudes',b:'<p>Close with three things you're grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
  return ex;
 }
 const deps=()=>((CFG&&CFG.departures)||[]).map(d=>{const[h,m]=d.time.split(':').map(Number);return{label:d.time,sec:h*3600+m*60,cls:d.class,name:((CFG.classes||{})[d.class]||{}).name||'The Writing Circuit'}}).sort((a,b)=>a.sec-b.sec);
@@ -348,11 +343,11 @@ let lastBoard='';
 function renderBoard(){
  const html=boardRows().map(r=>{
   let cls='',st,act='';
-  if(r.t>=TOTAL){cls='gone';st='Departed · arrived '+(r.label==='10:00'?'11:30':'15:30')}
+  if(r.t>=TOTAL){cls='gone';st='Departed · arrived '+(r.label==='10:00'?'11:00':'15:00')}
   else if(r.t>=0){const k=blockAt(r.t);cls='live';st=`Running now · ${k.b.n} · ${mmss(k.start+k.b.m*60-r.t)} left in block`;act=`<button class="btn red" data-join="${r.id}" data-dep="${r.label}">Step on</button>`}
   else if(r.t>-900){st='Boarding · departs in '+mmss(-r.t);act=`<button class="btn" data-join="${r.id}" data-dep="${r.label}">Wait on platform</button>`}
   else st='Departs in '+hm(-r.t);
-  return`<div class="row ${cls}"><div class="time">${r.label}</div><div class="dest"><b>${r.day} · ${esc(r.name)}</b><span>${st}</span></div><div class="act">${act||'<span class="tag">90 min</span>'}</div></div>`}).join('');
+  return`<div class="row ${cls}"><div class="time">${r.label}</div><div class="dest"><b>${r.day} · ${esc(r.name)}</b><span>${st}</span></div><div class="act">${act||'<span class="tag">60 min</span>'}</div></div>`}).join('');
  if(html!==lastBoard){lastBoard=html;$('board').innerHTML=html}
 }
 $('board').onclick=e=>{const b=e.target.closest('[data-join]');if(!b)return;const dep=deps().find(x=>x.label===b.dataset.dep);start({id:b.dataset.join,live:true,depSec:dep.sec,label:b.dataset.dep,cls:dep.cls})};

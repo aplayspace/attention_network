@@ -31,15 +31,30 @@
       "craft": "*"
     },
     "scientific": {
-      "name": "Scientific Voice",
-      "warmup": ["unexpected-endings", "change-verb", "words-in-sentences"],
-      "craft": ["rebuild-sentence", "bullets-to-prose", "scientific-voice", "voice"]
+      "name": "Scientific Writing",
+      "warmup": ["unexpected-endings", "change-verb", "words-in-sentences", "elision-sentence"],
+      "craft": ["rebuild-sentence", "bullets-to-prose", "scientific-voice", "voice", "curate"]
+    },
+    "creative": {
+      "name": "Creative Writing",
+      "warmup": ["finish-cliche", "change-cliche", "unexpected-endings", "words-in-sentences"],
+      "craft": ["poem-restore", "opening-lines", "fill-gaps", "elision-carve", "ways-to-say"]
+    },
+    "pair": {
+      "name": "Pair Work Session",
+      "warmup": "*",
+      "craft": "*"
+    },
+    "therapeutic": {
+      "name": "Therapeutic Writing",
+      "warmup": ["word-association", "unexpected-endings"],
+      "craft": ["ways-to-say", "curate"]
     }
   },
 
   "program": {
-    "warmup": { "minutes": [4, 4, 4] },
-    "craft": { "minutes": [8, 8, 9] }
+    "p1": { "minutes": [6, 7, 7] },
+    "p2": { "minutes": [25] }
   },
 
   "pinned": {

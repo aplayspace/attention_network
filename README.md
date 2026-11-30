@@ -2,6 +2,24 @@
 
 A timetabled writing class that runs in the browser. Sessions depart at 10:00 and 14:00 Irish time. Everyone on the same departure gets the same prompts at the same moment. Writing is saved only in the browser on the device (localStorage). There is no server, no accounts and nothing is sent anywhere.
 
+## Session Structure (60 minutes)
+
+1. **Set intention** (5 min) - What are you bringing today?
+2. **Part 1: Structured exercises** (20 min) - 3 focused writing exercises from the bank
+3. **Break** (5 min) - Animated natural scene
+4. **Part 2: Unstructured writing** (25 min) - Free writing, follow your project
+5. **Break** (2 min) - Quick pause
+6. **Close with gratitudes** (3 min) - Three things you're grateful for
+
+## Class Variants
+
+The core "Writing Circuit" class selects from all exercises. Specialized classes are available:
+
+- **Scientific Writing** - Precision, clarity, and voice for research writing
+- **Creative Writing** - Poetry, fiction, and imaginative exercises
+- **Pair Work Session** - Designed for partnered discussion and reflection
+- **Therapeutic Writing** - Introspective and emotionally-focused prompts
+
 ## Files
 
 - `index.html`: the app (HTML, CSS and JavaScript in one file)
@@ -43,8 +61,8 @@ All content lives in `exercises.json`. You edit it without touching any code. Co
 | Section | What it does |
 | --- | --- |
 | `departures` | Each departure time and the class it runs, e.g. `{ "time": "14:00", "class": "scientific" }` |
-| `classes` | Named class types. `"warmup": "*"` allows every warm-up; a list of ids restricts it |
-| `program` | Minutes for each warm-up and craft exercise. Warm-ups should total about 12 (the outdraft fills the rest of the 25-minute block); craft is stretched to fill 25 |
+| `classes` | Named class types. `"warmup": "*"` allows every exercise; a list of ids restricts it |
+| `program` | Minutes for Part 1 (structured) and Part 2 (unstructured) exercises. Part 1 gets 3 exercises totaling 20 min; Part 2 gets 25 min of free writing |
 | `pinned` | Fix the exact exercises for one departure: key is `YYYY-MM-DD-HH:MM`, e.g. `"2026-12-01-10:00"` |
 | `exercises` | The templates (below) |
 | `banks` | Lists of content that templates draw from: seed words, clichés, poems… |
