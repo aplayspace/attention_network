@@ -201,7 +201,7 @@ textarea{flex:1;min-height:220px}
 
 <div id="session" hidden>
   <div class="rail" id="rail"></div>
-  <div class="raillab"><span id="railNow"></span><span id="railSid"></span></div>
+  <div class="raillab"><span id="railNow"></span><span id="railSid"></span><span id="railCount"></span></div>
   <div class="stage">
     <div>
       <p class="where" id="where"></p>
@@ -363,16 +363,34 @@ function renderGallery(){
 }
 $('clearGallery').onclick=()=>{if(confirm('Clear your entire gallery?')){store.del('wc:gallery');renderGallery()}};
 
+/* participant tracking (local only) */
+function pingSession(){
+ if(!S||!S.live)return;
+ const pings=store.get('wc:pings')||{};
+ pings[S.id]=(pings[S.id]||[]).filter(t=>Date.now()-t<180000);
+ const myId='u'+Math.random().toString(36).slice(2);
+ pings[S.id].push(Date.now());
+ store.set('wc:pings',pings);
+ return pings[S.id].length;
+}
+function getParticipants(){
+ if(!S||!S.live)return 0;
+ const pings=store.get('wc:pings')||{};
+ const active=(pings[S.id]||[]).filter(t=>Date.now()-t<180000);
+ return Math.max(1,active.length);
+}
+
 /* session */
 function getT(){if(!S)return 0;if(S.live){const d=dublin();return d.sec-S.depSec+(d.date+'-'+S.label===S.id?0:-86400)}return(Date.now()-S.t0)/1000*S.speed}
 function chime(){if(!ac)return;try{const n=ac.currentTime;[[660,.18],[990,.07]].forEach(([f,g])=>{const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(g,n+.03);v.gain.exponentialRampToValueAtTime(.0001,n+2.2);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+2.3)})}catch(e){}}
 function start(s){
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){ac=null}
- S=s;S.ex=buildProgram(s.id,s.cls);S.data=store.get('wc:s:'+s.id)||{};lastEx=null;
+ S=s;S.ex=buildProgram(s.id,s.cls);S.data=store.get('wc:s:'+s.id)||{};lastEx=null;lastPing=0;
  document.body.classList.toggle('venue',opts.venue);
  $('rail').innerHTML=BLOCKS.map(b=>`<div class="seg${b.i?' int':''}" style="flex:${b.m}"><i></i></div>`).join('');
  $('railSid').textContent=s.live?`${s.label} departure · Irish time`:s.label;
  $('skip').hidden=s.live;
+ if(s.live)pingSession();
  show('session');
 }
 function show(v){['lobby','session','summary'].forEach(x=>$(x).hidden=x!==v);if(v!=='session')hideInterlude();window.scrollTo(0,0)}
@@ -456,14 +474,16 @@ function shareToGallery(x){
 function modeBtn(){const b=$('modeBtn');b.hidden=!(opts.venue||opts.hand);b.textContent=opts.venue?'Venue screen is on · switch to writing':'Writing by hand · switch to typing'}
 $('modeBtn').onclick=()=>{opts.venue=false;opts.hand=false;store.set('wc:opts',opts);$('optHand').checked=$('optVenue').checked=false;document.body.classList.remove('venue');lastEx=null;tick()};
 function counts(){if(!S)return;modeBtn();let w=0;for(const k in S.data)if(!/-\d$/.test(k))w+=words(S.data[k]);$('wc').textContent=opts.hand?'Writing by hand':`${w} words this session · saved on this device`}
+let lastPing=0;
 function tick(){
  if(!S){if(!$('lobby').hidden&&CFG)renderBoard();return}
  const t=getT();
  if(t>=TOTAL){finish();return}
+ if(S.live&&Date.now()-lastPing>30000){pingSession();lastPing=Date.now()}
  const segs=$('rail').children;let a=0;
  BLOCKS.forEach((b,i)=>{const f=Math.min(1,Math.max(0,(t-a)/(b.m*60)));segs[i].firstChild.style.transform=`scaleX(${f})`;segs[i].classList.toggle('on',f>0&&f<1);a+=b.m*60});
  if(t<0){hideInterlude();if(lastEx!=='platform'){lastEx='platform';$('where').textContent='On the platform';$('exTitle').textContent='Departing soon';$('exBody').innerHTML='<p>Find a seat, get a coffee, open a notebook. The first prompt arrives on the minute.</p>';$('writezone').innerHTML='';$('reveal').hidden=true}
-  $('exLeft').textContent=mmss(-t);$('exOf').textContent='until departure';$('blockLeft').textContent='';$('railNow').textContent='Boarding';return}
+  $('exLeft').textContent=mmss(-t);$('exOf').textContent='until departure';$('blockLeft').textContent='';$('railNow').textContent='Boarding';$('railCount').textContent='';return}
  const x=S.ex.find(e=>t<e.start+e.dur);const k=blockAt(t);
  if(x.id!==lastEx){if(lastEx)chime();lastEx=x.id;if(x.kind==='interlude')showInterlude(x);else{hideInterlude();renderEx(x)}}
  const left=x.start+x.dur-t;
@@ -473,6 +493,7 @@ function tick(){
  $('exOf').textContent=inBlock.length>1?`exercise ${inBlock.indexOf(x)+1} of ${inBlock.length} · ${x.dur/60} min`:`${x.dur/60} min`;
  $('blockLeft').textContent=`${mmss(k.start+k.b.m*60-t)} left in ${k.b.n.toLowerCase()}`;
  $('railNow').textContent=k.b.n;
+ if(S.live){const pc=getParticipants();$('railCount').textContent=pc===1?'1 active session':''+pc+' active sessions'}else{$('railCount').textContent=''}
  if(x.rv&&left<120&&$('reveal').hidden){$('reveal').innerHTML='<b>The original</b><pre>'+esc(x.rv)+'</pre>'+(x.attr?'<p class="attribution">— '+esc(x.attr)+'</p>':'');$('reveal').hidden=false}
 }
 $('skip').onclick=()=>{if(!S||S.live)return;const t=getT(),x=S.ex.find(e=>t<e.start+e.dur);if(!x)return;S.t0-=(x.start+x.dur-t+.05)*1000/S.speed;tick()};
