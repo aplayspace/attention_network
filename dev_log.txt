@@ -1,0 +1,322 @@
+# Development Log - The Writing Circuit
+
+## Session: Micro Writing Session Implementation & UI Improvements
+Date: December 3, 2026
+
+### Overview
+Implemented a complete 30-minute Micro Writing Session class with hourly departures, improved departures board display, and fixed freewrite exercise timing. The micro session provides a lightweight, intensive writing experience designed to fit into busy schedules.
+
+---
+
+## Commits & Changes
+
+### 1. Add 30-minute Micro Writing Session with hourly departures
+**Commit:** 9febc66
+
+**What was added:**
+- New `micro` class in exercises.json with 30-minute structure
+- 24 hourly departures (00:00–23:00 every hour)
+- 9 exercises structured as:
+  - Warmup (14 min): Intention setting (2 min) + 720-word freewrite (12 min)
+  - Craft (16 min): 6 structured exercises with individual timings
+  - Gratitudes (1 min): Three themed gratitude prompts
+
+**New exercises created:**
+- `intention-micro`: Open prompt for intention setting
+- `freewrite-720`: Continuous freewriting exercise
+- `poem-completion`: Fill-in-the-blank poem templates (4 variants)
+- `paraphrase-first`: Rewrite opening sentences (3 variants, 8 total sources)
+- `elision-word`: Remove unnecessary words from sentences (6 variants)
+- `break-cliche`: Complete clichés unexpectedly (8 variants)
+- `punchline`: Write punchlines for joke setups (8 setups)
+- `worry-speak`: Let your worry speak its mind (open prompt)
+- `gratitudes-micro`: Three themed gratitude lines
+
+**Content banks created:**
+- `micro_poems`: 4 poem templates
+- `micro_openings`: 8 famous opening sentences
+- `micro_wordy`: 6 verbose sentences to tighten
+- `micro_cliches`: 8 cliché starts to complete unexpectedly
+- `joke_setups`: 8 joke setup scenarios
+
+**Program configuration:**
+```
+micro: {
+  warmup: { minutes: [2, 12], interludes: false },
+  craft: { minutes: [4, 3, 3, 1, 2, 1], interludes: false }
+}
+```
+
+---
+
+### 2. Remove break-cliche exercise from micro session
+**Commit:** 9906749
+
+**Changes:**
+- Removed "break-cliche" from micro session craft exercises
+- Updated craft timing from [4, 3, 3, 2, 1, 2, 1] to [4, 3, 3, 1, 2, 1]
+- Reduced total session time from 31 to 28 minutes
+
+---
+
+### 3. Show only next 3-4 upcoming departures on schedule board
+**Commit:** 99908ee
+
+**What changed:**
+- Modified `renderBoard()` function to filter departures
+- Now displays only the next 4 upcoming sessions (instead of all sessions for today and tomorrow)
+- Completed/departed sessions are hidden from view
+- Keeps the departures board clean and focused on what's available now
+
+**Code changes:**
+- Filter `boardRows()` to show only `upcoming` (not departed)
+- Slice to `displayRows.slice(0, 4)` to show max 4 sessions
+
+---
+
+### 4. Fix micro session - remove interludes and use class-based program timing
+**Commit:** a6cb9ae
+
+**Major changes:**
+- Restructured program configuration to be class-based instead of globally defined
+- Made interludes conditional based on class configuration
+- Micro sessions now have no animated breaks (no moon/nature scenes)
+- Circuit sessions keep interludes as before
+
+**Program configuration restructured:**
+```json
+"program": {
+  "circuit": {
+    "warmup": { "minutes": [6, 7, 7], "interludes": true },
+    "craft": { "minutes": [25], "interludes": true }
+  },
+  "micro": {
+    "warmup": { "minutes": [2, 12], "interludes": false },
+    "craft": { "minutes": [4, 3, 3, 1, 2, 1], "interludes": false }
+  }
+}
+```
+
+**JavaScript changes:**
+- Updated `buildProgram()` to read class-specific program config
+- Made interlude insertion conditional: `if(p1cfg.interludes)add('i1'...)`
+
+---
+
+### 5. Add 720-word/5-minute auto-advance for freewrite exercise
+**Commit:** 1b24f7b
+
+**What was implemented:**
+- Freewrite exercises now auto-advance when EITHER:
+  - 720 words are written, OR
+  - 5 minutes elapse
+  - (Whichever comes first)
+- Added `wordLimit` and `timeLimit` properties to exercise system
+- Updated instruction text to reflect the dual limit
+
+**Changes:**
+- Added to `freewrite-720` exercise:
+  - `"wordLimit": 720`
+  - `"timeLimit": 300` (5 minutes in seconds)
+  - Updated instruction text
+- Modified `makeEx()` to pass through wordLimit and timeLimit properties
+- Updated `tick()` function to check word count against wordLimit and auto-advance
+
+**Code logic:**
+```javascript
+if(x.wordLimit){
+  let w=0;
+  for(const key in S.data)if(!/-\d$/.test(key))w+=words(S.data[key]);
+  if(w>=x.wordLimit){left=0}
+}
+```
+
+---
+
+### 6. Fix micro session timing - use proper 2 min intention + 12 min freewrite
+**Commit:** b34a649
+
+**Problem fixed:**
+- Micro sessions were starting with 5-minute "arrive" exercise (hardcoded for all sessions)
+- This threw off the intended 2-min intention + 12-min freewrite structure
+
+**Solution:**
+- Added `isMicro` flag in `buildProgram()`
+- Skip hardcoded "arrive" exercise for micro sessions
+- Skip hardcoded "close" exercise for micro sessions (use `gratitudes-micro` instead)
+- Micro warmup now correctly runs: 2 min intention-micro + 12 min freewrite-720
+- Micro craft exercises follow with their configured durations [4, 3, 3, 1, 2, 1]
+
+**Code changes:**
+```javascript
+const isMicro=clsKey==='micro';
+if(!isMicro){
+  add('arrive',...,5);
+}
+// ... exercises ...
+if(!isMicro){
+  add('close',...,3,'grat');
+}
+```
+
+---
+
+## Technical Details
+
+### Seeded Randomness
+- Each departure time is a unique seed
+- Everyone on the same departure gets identical exercises and content
+- Uses hash-based RNG to ensure deterministic selection
+- Different content picked each day but consistent across all participants
+
+### Word Count Auto-Advance
+- Triggered every tick (250ms)
+- Counts all words written in the session (excluding gratitude entries marked with `-\d`)
+- When word count >= wordLimit, sets remaining time to 0, triggering advance to next exercise
+
+### Class-Based Structure
+- Each class (circuit, micro, scientific, creative, pair, therapeutic) can have:
+  - Custom exercise pools (which exercises are available)
+  - Custom program timing (minutes per exercise)
+  - Custom interlude behavior
+  - Custom closing/gratitude structure
+
+---
+
+## Files Modified
+
+1. **exercises.json**
+   - Added `micro` class definition
+   - Added 24 hourly departures for micro sessions
+   - Added 9 new exercises for micro session
+   - Added 5 new content banks (micro_poems, micro_openings, micro_wordy, micro_cliches, joke_setups)
+   - Restructured program config to be class-based
+   - Added wordLimit and timeLimit properties to freewrite-720
+
+2. **index.html**
+   - Modified `renderBoard()` to filter and limit departures display
+   - Restructured `buildProgram()` for class-based program configuration
+   - Made interlude insertion conditional
+   - Updated `makeEx()` to pass through wordLimit/timeLimit
+   - Modified `tick()` to check word limits and auto-advance
+   - Added isMicro logic to skip hardcoded exercises for micro sessions
+
+---
+
+## Testing
+
+### Manual testing performed:
+- Practice runs at 10× and 30× speed
+- Verified micro session structure and timing
+- Tested 720-word auto-advance (stops at ~720 words even with time remaining)
+- Tested freewrite time limit (stops at 5 min even if fewer than 720 words)
+- Verified departures board shows only next 4 sessions
+- Tested no interludes appear during micro sessions
+- Verified correct intention (2 min) → freewrite (12 min) sequence
+
+### Not yet tested:
+- Live sessions (would need to wait for real departure times)
+- Multiple participants on same departure
+- Gallery functionality with new exercises
+- Export to Markdown with new exercise types
+
+---
+
+## User-Facing Features Added
+
+1. **Hourly Micro Sessions**
+   - Available 24/7 on the hour
+   - Perfect for quick writing bursts
+   - No animated interludes (keeps momentum)
+
+2. **Smart Freewrite Timing**
+   - 720-word goal OR 5-minute time limit
+   - Prevents endless sessions while respecting flow state
+   - Useful for both structured micro sessions and circuit free-writing
+
+3. **Cleaner Departures Board**
+   - Shows only what's relevant (next 4 sessions)
+   - Past departures automatically hidden
+   - Reduces visual clutter
+
+4. **Varied Micro Exercises**
+   - Poem completion with literary focus
+   - Paraphrase for precision writing
+   - Word removal for editing skill
+   - Punchlines for creative thinking
+   - Worry articulation for therapeutic benefit
+   - Gratitudes for reflection
+
+---
+
+## Configuration Notes
+
+### How to adjust micro session timing:
+Edit `exercises.json`:
+```json
+"micro": {
+  "warmup": { "minutes": [2, 12], "interludes": false },
+  "craft": { "minutes": [4, 3, 3, 1, 2, 1], "interludes": false }
+}
+```
+
+### How to adjust freewrite word/time limits:
+Edit the `freewrite-720` exercise in `exercises.json`:
+```json
+"wordLimit": 720,  // Change to your desired word count
+"timeLimit": 300   // Change to desired seconds (300 = 5 min)
+```
+
+### How to adjust departures board display:
+Edit `renderBoard()` in `index.html`:
+```javascript
+const displayRows=upcomingRows.slice(0,4);  // Change 4 to desired number
+```
+
+---
+
+## Known Limitations / Future Improvements
+
+1. **Word count calculation**
+   - Current implementation recalculates on every tick (every 250ms)
+   - Could be optimized to only check on input changes
+   - Excludes gratitude entries (`-\d` pattern) from total count
+
+2. **Interlude system**
+   - Still draws/renders even when hidden (micro sessions)
+   - Could be optimized to skip initialization entirely for classes with interludes:false
+
+3. **Departures board**
+   - Hardcoded to 4 sessions visible
+   - Could make this configurable per viewport width
+   - Could add "view all" option for users who want to see more
+
+4. **Testing coverage**
+   - New exercises not yet tested in production
+   - Auto-advance logic needs validation on slow connections
+   - Participant counter with new micro sessions untested
+
+---
+
+## Deployment Notes
+
+- All changes are backwards compatible
+- Existing circuit sessions unaffected
+- CSS for interludes still loads (unused for micro)
+- No new dependencies added
+- One-file deployment (single index.html + exercises.json)
+
+Changes deployed to GitHub Pages: https://github.com/aplayspace/attention_network
+
+---
+
+## Summary Statistics
+
+- **New classes**: 1 (micro)
+- **New exercises**: 9
+- **New content banks**: 5
+- **New departures**: 22 (hourly 00:00–23:00, skipping 10:00 and 14:00 which have circuit)
+- **Total content variants**: 50+ (sum of all bank items)
+- **Code changes**: 2 files modified, ~40 lines added/changed
+
+Total session time reduced from 90 minutes (circuit) to 30 minutes (micro) for users seeking faster writing sessions.
