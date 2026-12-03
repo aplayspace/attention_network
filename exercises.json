@@ -80,10 +80,14 @@
   },
 
   "program": {
-    "p1": { "minutes": [6, 7, 7] },
-    "p2": { "minutes": [25] },
-    "micro_p1": { "minutes": [2, 12] },
-    "micro_p2": { "minutes": [4, 3, 3, 1, 2, 1] }
+    "circuit": {
+      "warmup": { "minutes": [6, 7, 7], "interludes": true },
+      "craft": { "minutes": [25], "interludes": true }
+    },
+    "micro": {
+      "warmup": { "minutes": [2, 12], "interludes": false },
+      "craft": { "minutes": [4, 3, 3, 1, 2, 1], "interludes": false }
+    }
   },
 
   "pinned": {

@@ -293,6 +293,7 @@ function poolFor(cls,blk,seed){
 function buildProgram(seed,clsKey){
  const r=rng(hash(seed)),ex=[],banks=CFG.banks||{},prog=CFG.program||{};let t=0;
  const cls=(CFG.classes||{})[clsKey]||Object.values(CFG.classes||{})[0]||{};
+ const progCfg=prog[clsKey]||prog.circuit||{};
  const add=(k,o,min,kind)=>{ex.push(Object.assign({},o,{id:k+ex.length,k,start:t,dur:Math.round(min*60),kind:kind||'write'}));t+=Math.round(min*60)};
  const choose=(blk,n,tagFilter)=>{
   const pin=(CFG.pinned||{})[seed];let pool=poolFor(cls,blk,seed);
@@ -304,13 +305,13 @@ function buildProgram(seed,clsKey){
   return res;
  };
  add('arrive',{t:'Set an intention',b:'<p>Settle in. Get your coffee. In one or two lines: what are you bringing today? A project, a question, a feeling.</p>'},5);
- const p1m=(prog.p1&&prog.p1.minutes)||(prog.warmup&&prog.warmup.minutes)||[6,7,7],p1l=choose('warmup',p1m.length,'structured');
+ const p1cfg=progCfg.warmup||{},p1m=p1cfg.minutes||[6,7,7],p1l=choose('warmup',p1m.length,'structured');
  p1l.forEach((d,i)=>add('p1',makeEx(d,r),p1m[i]));
- add('i1',{t:'Break',b:''},5,'interlude');
- const p2m=(prog.p2&&prog.p2.minutes)||(prog.craft&&prog.craft.minutes)||[25],p2l=choose('craft',p2m.length,'unstructured');
+ if(p1cfg.interludes)add('i1',{t:'Break',b:''},5,'interlude');
+ const p2cfg=progCfg.craft||{},p2m=p2cfg.minutes||[25],p2l=choose('craft',p2m.length,'unstructured');
  p2l.forEach((d,i)=>add('p2',makeEx(d,r),p2m[i]));
  if(!p2l.length)add('p2',{t:'Free writing',b:'<p>Write freely. Follow your project, your thoughts, whatever wants to come out. No stopping, no fixing.</p>'},25);
- add('i2',{t:'Break',b:''},2,'interlude');
+ if(p2cfg.interludes)add('i2',{t:'Break',b:''},2,'interlude');
  add('close',{t:'Three gratitudes',b:'<p>Close with three things you\'re grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
  return ex;
 }
