@@ -75,7 +75,7 @@
     "micro": {
       "name": "Micro Writing Session",
       "warmup": ["intention-micro", "freewrite-720"],
-      "craft": ["poem-completion", "paraphrase-first", "elision-word", "break-cliche", "punchline", "worry-speak", "gratitudes-micro"]
+      "craft": ["poem-completion", "paraphrase-first", "elision-word", "punchline", "worry-speak", "gratitudes-micro"]
     }
   },
 
@@ -83,7 +83,7 @@
     "p1": { "minutes": [6, 7, 7] },
     "p2": { "minutes": [25] },
     "micro_p1": { "minutes": [2, 12] },
-    "micro_p2": { "minutes": [4, 3, 3, 2, 1, 2, 1] }
+    "micro_p2": { "minutes": [4, 3, 3, 1, 2, 1] }
   },
 
   "pinned": {
