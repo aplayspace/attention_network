@@ -305,7 +305,10 @@ function buildProgram(seed,clsKey){
   for(let i=0;i<n&&avail().length;i++){const p=avail(),c=pick(r,p);res.push(c);(c.tags||[]).forEach(t=>used.add(t))}
   return res;
  };
- add('arrive',{t:'Set an intention',b:'<p>Settle in. Get your coffee. In one or two lines: what are you bringing today? A project, a question, a feeling.</p>'},5);
+ const isMicro=clsKey==='micro';
+ if(!isMicro){
+  add('arrive',{t:'Set an intention',b:'<p>Settle in. Get your coffee. In one or two lines: what are you bringing today? A project, a question, a feeling.</p>'},5);
+ }
  const p1cfg=progCfg.warmup||{},p1m=p1cfg.minutes||[6,7,7],p1l=choose('warmup',p1m.length,'structured');
  p1l.forEach((d,i)=>add('p1',makeEx(d,r),p1m[i]));
  if(p1cfg.interludes)add('i1',{t:'Break',b:''},5,'interlude');
@@ -313,7 +316,9 @@ function buildProgram(seed,clsKey){
  p2l.forEach((d,i)=>add('p2',makeEx(d,r),p2m[i]));
  if(!p2l.length)add('p2',{t:'Free writing',b:'<p>Write freely. Follow your project, your thoughts, whatever wants to come out. No stopping, no fixing.</p>'},25);
  if(p2cfg.interludes)add('i2',{t:'Break',b:''},2,'interlude');
- add('close',{t:'Three gratitudes',b:'<p>Close with three things you\'re grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
+ if(!isMicro){
+  add('close',{t:'Three gratitudes',b:'<p>Close with three things you\'re grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
+ }
  return ex;
 }
 const deps=()=>((CFG&&CFG.departures)||[]).map(d=>{const[h,m]=d.time.split(':').map(Number);return{label:d.time,sec:h*3600+m*60,cls:d.class,name:((CFG.classes||{})[d.class]||{}).name||'The Writing Circuit'}}).sort((a,b)=>a.sec-b.sec);
