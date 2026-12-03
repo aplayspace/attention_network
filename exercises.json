@@ -21,7 +21,29 @@
   },
   "departures": [
     { "time": "10:00", "class": "circuit" },
-    { "time": "14:00", "class": "circuit" }
+    { "time": "14:00", "class": "circuit" },
+    { "time": "00:00", "class": "micro" },
+    { "time": "01:00", "class": "micro" },
+    { "time": "02:00", "class": "micro" },
+    { "time": "03:00", "class": "micro" },
+    { "time": "04:00", "class": "micro" },
+    { "time": "05:00", "class": "micro" },
+    { "time": "06:00", "class": "micro" },
+    { "time": "07:00", "class": "micro" },
+    { "time": "08:00", "class": "micro" },
+    { "time": "09:00", "class": "micro" },
+    { "time": "11:00", "class": "micro" },
+    { "time": "12:00", "class": "micro" },
+    { "time": "13:00", "class": "micro" },
+    { "time": "15:00", "class": "micro" },
+    { "time": "16:00", "class": "micro" },
+    { "time": "17:00", "class": "micro" },
+    { "time": "18:00", "class": "micro" },
+    { "time": "19:00", "class": "micro" },
+    { "time": "20:00", "class": "micro" },
+    { "time": "21:00", "class": "micro" },
+    { "time": "22:00", "class": "micro" },
+    { "time": "23:00", "class": "micro" }
   ],
 
   "classes": {
@@ -49,12 +71,19 @@
       "name": "Therapeutic Writing",
       "warmup": ["word-association", "unexpected-endings"],
       "craft": ["ways-to-say"]
+    },
+    "micro": {
+      "name": "Micro Writing Session",
+      "warmup": ["intention-micro", "freewrite-720"],
+      "craft": ["poem-completion", "paraphrase-first", "elision-word", "break-cliche", "punchline", "worry-speak", "gratitudes-micro"]
     }
   },
 
   "program": {
     "p1": { "minutes": [6, 7, 7] },
-    "p2": { "minutes": [25] }
+    "p2": { "minutes": [25] },
+    "micro_p1": { "minutes": [2, 12] },
+    "micro_p2": { "minutes": [4, 3, 3, 2, 1, 2, 1] }
   },
 
   "pinned": {
@@ -250,6 +279,111 @@
       "instruction": "<p>Click words to white them out. Carve a new sentence or unexpected meaning from what remains.</p>",
       "show": "elision:paragraph.original",
       "shareable": true
+    },
+
+    {
+      "id": "intention-micro",
+      "block": "warmup",
+      "title": "Set your intention",
+      "ui": "text",
+      "tags": ["generative", "unstructured", "emotional"],
+      "instruction": "<p>What do you want from these 30 minutes? Write one sentence that captures it.</p>",
+      "placeholder": "My intention is…"
+    },
+
+    {
+      "id": "freewrite-720",
+      "block": "warmup",
+      "title": "720-word outdraft",
+      "ui": "text",
+      "tags": ["unstructured", "freewriting", "generative"],
+      "instruction": "<p>Write continuously for 12 minutes. 720 words to the page. Don't stop, don't edit, don't go back. What wants to come out?</p>",
+      "placeholder": "Keep going…"
+    },
+
+    {
+      "id": "poem-completion",
+      "block": "craft",
+      "title": "Complete the poem",
+      "ui": "poem",
+      "tags": ["generative", "structured", "creative", "constrained"],
+      "pick": { "poem": "micro_poems" },
+      "instruction": "<p>Fill in the blanks with your own words. Work fast, trust your instincts.</p>",
+      "show": "pre:poem",
+      "frame": "poem"
+    },
+
+    {
+      "id": "paraphrase-first",
+      "block": "craft",
+      "title": "Paraphrase the opening",
+      "ui": "lines",
+      "tags": ["transformative", "structured", "precision"],
+      "mode": "above",
+      "pick": { "opening": "micro_openings:3" },
+      "instruction": "<p>These are strong opening sentences. Rewrite each one in your own words, keeping the core idea but changing everything else.</p>",
+      "show": "list:opening",
+      "items": ["Your version"]
+    },
+
+    {
+      "id": "elision-word",
+      "block": "craft",
+      "title": "Remove words, keep meaning",
+      "ui": "lines",
+      "tags": ["editorial", "structured", "precision"],
+      "mode": "above",
+      "pick": { "wordy": "micro_wordy:2" },
+      "instruction": "<p>Remove every unnecessary word from each sentence. Keep the exact meaning. Make it tighter.</p>",
+      "show": "pre:wordy",
+      "items": ["Stripped down"]
+    },
+
+    {
+      "id": "break-cliche",
+      "block": "craft",
+      "title": "Break the cliché",
+      "ui": "lines",
+      "tags": ["generative", "structured", "creative"],
+      "mode": "inline",
+      "pick": { "cliches": "micro_cliches:3" },
+      "instruction": "<p>Finish each cliché in a way nobody would expect. Go for surprise.</p>",
+      "show": "list:cliches",
+      "items": "cliches"
+    },
+
+    {
+      "id": "punchline",
+      "block": "craft",
+      "title": "Write the punchline",
+      "ui": "lines",
+      "tags": ["generative", "structured", "creative"],
+      "mode": "inline",
+      "pick": { "setups": "joke_setups:4" },
+      "instruction": "<p>Write a punchline for each setup. Aim for surprise, wit, or absurdity.</p>",
+      "show": "list:setups",
+      "items": "setups"
+    },
+
+    {
+      "id": "worry-speak",
+      "block": "craft",
+      "title": "If your worry could speak",
+      "ui": "text",
+      "tags": ["emotional", "analytical", "generative"],
+      "instruction": "<p>If your worry could speak right now, what would it say? Let it speak in its own voice.</p>",
+      "placeholder": "My worry says…"
+    },
+
+    {
+      "id": "gratitudes-micro",
+      "block": "craft",
+      "title": "Three gratitudes",
+      "ui": "lines",
+      "tags": ["emotional", "structured", "generative"],
+      "mode": "inline",
+      "instruction": "<p>Three things you're grateful for:</p>",
+      "items": ["For today", "For this year", "For your life"]
     }
   ],
 
@@ -304,6 +438,55 @@
       {"original":"In the modern digital age of today, it has become increasingly apparent and clear to many observers and commentators that the proliferation and widespread adoption of social media platforms and technologies has fundamentally and profoundly transformed the basic nature and character of human communication and interpersonal interaction in ways that are both significant and meaningful, though the long-term implications and consequences of these changes remain uncertain and unclear."},
       {"original":"The purpose of this study was to investigate and examine whether there exists a relationship or connection between sleep quality and academic performance among college students. Previous research has suggested and indicated that students who get adequate amounts of sleep tend to perform better on tests and exams. Our findings seem to support and confirm this hypothesis."},
       {"original":"It is important to note and remember that writing is not simply or merely about putting words on a page or screen. Rather, it is about communicating ideas and thoughts in a clear and precise manner that your readers and audience can easily understand and comprehend without confusion or ambiguity."}
+    ],
+
+    "micro_poems": [
+      "The day began ____,\nturned ____ by noon,\nand ended ____.\nI kept ____ the whole time.",
+      "If I had one word\nto describe this moment,\nit would be ____.\nBut what I really mean is ____.",
+      "The thing nobody tells you\nabout ____ is that it's also ____.\nI learned this when ____.",
+      "____ is what happens\nwhen you stop looking for ____\nand start paying attention to ____."
+    ],
+
+    "micro_openings": [
+      "The only way to do great work is to love what you do.",
+      "We are what we repeatedly do; excellence is not an act but a habit.",
+      "The secret to getting ahead is getting started.",
+      "You don't have to see the whole staircase, just take the first step.",
+      "The best time to plant a tree was 20 years ago; the second best time is now.",
+      "Everything you want is on the other side of fear.",
+      "The mind is everything; what you think, you become.",
+      "Do not wait to strike till the iron is hot, but make it hot by striking."
+    ],
+
+    "micro_wordy": [
+      "In my own personal opinion, I believe that the implementation of new technologies in our educational systems would perhaps be beneficial and advantageous to students who are trying to improve their learning outcomes.",
+      "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
+      "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
+      "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
+      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
+      "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead of us."
+    ],
+
+    "micro_cliches": [
+      "Silence is golden, but only when…",
+      "The calm before the storm always…",
+      "When all is said and done, what actually…",
+      "No pain, no gain, unless…",
+      "What doesn't kill you makes you…",
+      "The light at the end of the tunnel turns out to be…",
+      "Better late than never, but sometimes…",
+      "What goes up must come down, though occasionally…"
+    ],
+
+    "joke_setups": [
+      "A writer walks into a coffee shop and orders a latte. The barista asks, 'What's the story with that order?' The writer says,",
+      "A person gets into an Uber and the driver asks, 'Where are you headed?' They answer,",
+      "An alarm goes off at 6 AM and the person who set it thinks,",
+      "Someone opens their email and sees 47 unread messages. They turn to their screen and say,",
+      "A book falls off a shelf in the library. The librarian looks at it and sighs,",
+      "A stranger sits down next to you on the train. You look at them and think,",
+      "The doctor says, 'I have good news and bad news.' The patient says,",
+      "Someone asks, 'What's the secret to happiness?' You laugh and say,"
     ]
   }
 }
