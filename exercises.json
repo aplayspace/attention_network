@@ -301,8 +301,10 @@
       "title": "720-word outdraft",
       "ui": "text",
       "tags": ["unstructured", "freewriting", "generative"],
-      "instruction": "<p>Write continuously for 12 minutes. 720 words to the page. Don't stop, don't edit, don't go back. What wants to come out?</p>",
-      "placeholder": "Keep going…"
+      "instruction": "<p>Write continuously for up to 12 minutes. 720 words to the page, or whichever comes first. Don't stop, don't edit, don't go back. What wants to come out?</p>",
+      "placeholder": "Keep going…",
+      "wordLimit": 720,
+      "timeLimit": 300
     },
 
     {

@@ -279,6 +279,7 @@ function makeEx(d,r){
   items:typeof d.items==='string'?getp(vals,d.items):d.items,
   words:d.words&&getp(vals,d.words),frame:d.frame&&getp(vals,d.frame),rv:d.reveal&&getp(vals,d.reveal),
   attr:d.attribution&&getp(vals,d.attribution),shareable:d.shareable,
+  wordLimit:d.wordLimit,timeLimit:d.timeLimit,
   elisionText:d.ui==='elision'&&d.show?shows.find(s=>s.html)?.html:'',
   b:instr+shows.map(x=>x.html).join(''),
   lead:instr+shows.filter(x=>!ui||!canvasRefs.includes(x.ref)).map(x=>x.html).join('')};
@@ -492,7 +493,9 @@ function tick(){
   $('exLeft').textContent=mmss(-t);$('exOf').textContent='until departure';$('blockLeft').textContent='';$('railNow').textContent='Boarding';$('railCount').textContent='';return}
  const x=S.ex.find(e=>t<e.start+e.dur);const k=blockAt(t);
  if(x.id!==lastEx){if(lastEx)chime();lastEx=x.id;if(x.kind==='interlude')showInterlude(x);else{hideInterlude();renderEx(x)}}
- const left=x.start+x.dur-t;
+ let left=x.start+x.dur-t;
+ // Check for word limit on freewrite exercises
+ if(x.wordLimit){let w=0;for(const key in S.data)if(!/-\d$/.test(key))w+=words(S.data[key]);if(w>=x.wordLimit){left=0}}
  if(x.kind==='interlude'){$('ibarFill').style.width=((t-x.start)/x.dur*100)+'%';$('interlude').classList.toggle('soon',left<30);return}
  $('exLeft').textContent=mmss(left);$('exLeft').classList.toggle('soon',left<30);
  const inBlock=S.ex.filter(e=>e.k===x.k);
