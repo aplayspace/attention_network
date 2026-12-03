@@ -341,7 +341,12 @@ function boardRows(){
 }
 let lastBoard='';
 function renderBoard(){
- const html=boardRows().map(r=>{
+ const allRows=boardRows();
+ // Filter to show only upcoming and current sessions (hide departed ones)
+ // Then show next 3-4 sessions
+ const upcomingRows=allRows.filter(r=>r.t<TOTAL);
+ const displayRows=upcomingRows.slice(0,4);
+ const html=displayRows.map(r=>{
   let cls='',st,act='';
   if(r.t>=TOTAL){cls='gone';st='Departed · arrived '+(r.label==='10:00'?'11:00':'15:00')}
   else if(r.t>=0){const k=blockAt(r.t);cls='live';st=`Running now · ${k.b.n} · ${mmss(k.start+k.b.m*60-r.t)} left in block`;act=`<button class="btn red" data-join="${r.id}" data-dep="${r.label}">Step on</button>`}
