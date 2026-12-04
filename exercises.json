@@ -326,10 +326,10 @@
       "title": "Complete the poem",
       "ui": "poem",
       "tags": ["generative", "structured", "creative", "constrained"],
-      "pick": { "poem": "micro_poems" },
-      "instruction": "<p>Fill in the blanks with your own words. Work fast, trust your instincts.</p>",
-      "show": "pre:poem",
-      "frame": "poem"
+      "pick": { "poems": "micro_poems:2" },
+      "instruction": "<p>Fill in the blanks with your own words. Work fast, trust your instincts. You'll get two poems this session.</p>",
+      "show": "list:poems",
+      "items": "poems"
     },
 
     {
@@ -338,11 +338,12 @@
       "title": "Paraphrase the opening",
       "ui": "lines",
       "tags": ["transformative", "structured", "precision"],
-      "mode": "above",
-      "pick": { "opening": "micro_openings:3" },
-      "instruction": "<p>These are strong opening sentences. Rewrite each one in your own words, keeping the core idea but changing everything else.</p>",
-      "show": "list:opening",
-      "items": ["Your version"]
+      "mode": "inline",
+      "pick": { "openings": "micro_openings:2" },
+      "instruction": "<p>Here are two strong opening sentences. Rewrite each one in your own words, keeping the core idea but changing everything else. Then you'll see the original.</p>",
+      "show": "list:openings",
+      "items": "openings",
+      "reveal": "openings"
     },
 
     {
@@ -351,11 +352,12 @@
       "title": "Remove words, keep meaning",
       "ui": "lines",
       "tags": ["editorial", "structured", "precision"],
-      "mode": "above",
-      "pick": { "wordy": "micro_wordy:2" },
-      "instruction": "<p>Remove every unnecessary word from each sentence. Keep the exact meaning. Make it tighter.</p>",
-      "show": "pre:wordy",
-      "items": ["Stripped down"]
+      "mode": "inline",
+      "pick": { "sentence": "micro_wordy_pairs:1" },
+      "instruction": "<p>Remove every unnecessary word from this sentence. Keep the exact meaning. Make it as tight as possible.</p>",
+      "show": "pre:sentence.original",
+      "items": ["Your streamlined version"],
+      "reveal": "sentence.streamlined"
     },
 
     {
@@ -484,6 +486,29 @@
       "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
       "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
       "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead of us."
+    ],
+
+    "micro_wordy_pairs": [
+      {
+        "original": "In my own personal opinion, I believe that the implementation of new technologies in our educational systems would perhaps be beneficial and advantageous to students who are trying to improve their learning outcomes.",
+        "streamlined": "New technologies in education improve student learning outcomes."
+      },
+      {
+        "original": "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
+        "streamlined": "Regular exercise improves mental health."
+      },
+      {
+        "original": "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
+        "streamlined": "Consistent routines help us reach our potential."
+      },
+      {
+        "original": "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
+        "streamlined": "Unexpected circumstances delayed the project."
+      },
+      {
+        "original": "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
+        "streamlined": "Good writing cuts unnecessary words."
+      }
     ],
 
     "micro_cliches": [
