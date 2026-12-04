@@ -585,6 +585,7 @@ $('toLobby').onclick=()=>{show('lobby');renderBoard();renderGallery()};
 
 fetch('exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(c=>{CFG=c;
  $('pclass').innerHTML=Object.entries(CFG.classes||{}).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name||k)}</option>`).join('');
+ $('pclass').value='micro';
  renderBoard();renderGallery()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn\'t load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
 setInterval(tick,250);
 }
