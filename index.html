@@ -316,7 +316,18 @@ function buildProgram(seed,clsKey){
  p2l.forEach((d,i)=>add('p2',makeEx(d,r),p2m[i]));
  if(!p2l.length)add('p2',{t:'Free writing',b:'<p>Write freely. Follow your project, your thoughts, whatever wants to come out. No stopping, no fixing.</p>'},25);
  if(p2cfg.interludes)add('i2',{t:'Break',b:''},2,'interlude');
- if(!isMicro){
+ // Handle gratitudes: use class-specific gratitude exercise if defined, otherwise use default
+ const gratCfg=progCfg.gratitudes||{};
+ if(gratCfg.minutes){
+  const gratExId=cls.gratitudes;
+  if(gratExId){
+   const gratEx=(CFG.exercises||[]).find(e=>e.id===gratExId);
+   if(gratEx){
+    const gratM=gratCfg.minutes[0]||2;
+    add('close',makeEx(gratEx,r),gratM,'grat');
+   }
+  }
+ } else if(!isMicro){
   add('close',{t:'Three gratitudes',b:'<p>Close with three things you\'re grateful for: one from today, one from last week, one from this year.</p>'},3,'grat');
  }
  return ex;

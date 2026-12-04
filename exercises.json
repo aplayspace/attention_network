@@ -74,8 +74,9 @@
     },
     "micro": {
       "name": "Micro Writing Session",
-      "warmup": ["intention-micro", "freewrite-720"],
-      "craft": ["poem-completion", "paraphrase-first", "elision-word", "punchline", "worry-speak", "gratitudes-micro"]
+      "warmup": ["intention-micro", "freewrite-5"],
+      "craft": ["poem-completion", "paraphrase-first", "elision-word", "punchline", "worry-speak"],
+      "gratitudes": "gratitudes-micro"
     }
   },
 
@@ -85,8 +86,9 @@
       "craft": { "minutes": [25], "interludes": true }
     },
     "micro": {
-      "warmup": { "minutes": [2, 12], "interludes": false },
-      "craft": { "minutes": [4, 3, 3, 1, 2, 1], "interludes": false }
+      "warmup": { "minutes": [2, 5], "interludes": false },
+      "craft": { "minutes": [4, 3, 3, 1, 2], "interludes": false },
+      "gratitudes": { "minutes": [2] }
     }
   },
 
@@ -293,6 +295,17 @@
       "tags": ["generative", "unstructured", "emotional"],
       "instruction": "<p>What do you want from these 30 minutes? Write one sentence that captures it.</p>",
       "placeholder": "My intention is…"
+    },
+
+    {
+      "id": "freewrite-5",
+      "block": "warmup",
+      "title": "5-minute outdraft",
+      "ui": "text",
+      "tags": ["unstructured", "freewriting", "generative"],
+      "instruction": "<p>Write continuously for 5 minutes. Don't stop, don't edit, don't go back. What wants to come out?</p>",
+      "placeholder": "Keep going…",
+      "timeLimit": 300
     },
 
     {
