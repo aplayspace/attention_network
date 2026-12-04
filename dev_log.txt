@@ -320,3 +320,170 @@ Changes deployed to GitHub Pages: https://github.com/aplayspace/attention_networ
 - **Code changes**: 2 files modified, ~40 lines added/changed
 
 Total session time reduced from 90 minutes (circuit) to 30 minutes (micro) for users seeking faster writing sessions.
+
+---
+
+## Session: Micro Session Refinement & Exercise Fixes
+Date: December 4, 2026
+
+### Overview
+Restructured the micro session from 28-30 minutes down to 22 minutes with clearer exercise flow. Fixed exercise UI rendering issues, improved timer display, and set micro as the default session type.
+
+### Key Changes
+
+**1. Restructured Micro Session Timing**
+**Commits:** ded9f4e, bd0a9b3
+
+**Before:**
+- 2 min intention + 12 min freewrite (720-word auto-advance)
+- Craft: [4, 3, 3, 1, 2, 1] = 14 min
+- Gratitudes: in craft exercises
+- Total: 28-30 minutes
+
+**After:**
+- 2 min intention + 5 min freewrite outdraft
+- Craft: [4, 3, 3, 1, 2] = 13 min
+- Gratitudes: separate 2 min section
+- Total: 22 minutes
+
+**Changes:**
+- Created new `freewrite-5` exercise (5-minute time-limited outdraft)
+- Moved `gratitudes-micro` from craft to class-level gratitudes property
+- Updated program config: `warmup: [2, 5]`, `craft: [4, 3, 3, 1, 2]`, `gratitudes: [2]`
+- Fixed tag filtering to allow unstructured exercises (freewrite) in micro selection
+- Updated `buildProgram()` to handle class-specific gratitude exercises
+
+**Result:** Faster, more focused micro sessions that fit into 22 minutes
+
+---
+
+**2. Exercise UI Fixes & Enhancements**
+**Commit:** 9863874
+
+**Before:**
+- poem-completion: picked 1 poem, showed as list
+- paraphrase-first: picked 3 openings, no reveal structure
+- elision-word: picked 2 sentences, complex object handling
+
+**After:**
+- poem-completion: picks 1 poem per session, displays with blanks to fill in
+- paraphrase-first: picks 2 famous openings, user rewrites each, then reveals originals
+- elision-word: picks 3 wordy sentences, user streamlines each one
+
+**New content bank:**
+- `micro_wordy_pairs`: 5 original/streamlined sentence pairs (examples of aggressive editing)
+
+---
+
+**3. Timer & Display Improvements**
+**Commits:** 649e9fc, 00dca84
+
+**Problem:** Micro sessions showed confusing dual timers and unwanted animated breaks
+
+**Solutions:**
+- Hidden block timer for micro sessions (shows only exercise timer for focus)
+- Added explicit safety checks to prevent interludes from being added to micro
+- Updated freewrite-5 instruction: "**5 minutes:** Write continuously..."
+
+**Result:** Clean, distraction-free timer display for rapid micro exercises
+
+---
+
+**4. Set Micro as Default**
+**Commit:** af539bf
+
+- Micro Writing Session now pre-selected in practice run dropdown
+- Users see micro session by default when starting practice runs
+
+---
+
+### Final Micro Session Structure (22 minutes)
+
+1. **2 min** - Set your intention (intention-micro)
+2. **5 min** - 5-minute freewrite outdraft (freewrite-5)
+3. **4 min** - Complete the poem (poem-completion)
+4. **3 min** - Paraphrase 2 famous openings (paraphrase-first)
+5. **3 min** - Remove words from 3 sentences (elision-word)
+6. **1 min** - Write punchlines (punchline)
+7. **2 min** - Worry articulation (worry-speak)
+8. **2 min** - Three gratitudes (gratitudes-micro)
+
+---
+
+### Technical Details
+
+**Code Changes:**
+- `exercises.json`: Restructured program config, updated exercises, added content banks
+- `index.html`:
+  - Modified `buildProgram()` for class-specific gratitudes
+  - Added micro session checks to disable tag filtering and prevent interludes
+  - Hidden block timer for micro sessions
+  - Set default practice class to 'micro'
+
+**Files Modified:**
+- exercises.json
+- index.html
+
+**Lines Added/Changed:** ~70 lines
+
+---
+
+### Session Statistics
+
+- **New exercises created**: 1 (freewrite-5)
+- **Exercises restructured**: 3 (poem-completion, paraphrase-first, elision-word)
+- **Content banks updated**: Added micro_wordy_pairs (5 pairs)
+- **Code improvements**: Timer display, tag filtering, interlude prevention
+- **Total session time**: Reduced from 28-30 min to 22 min
+- **Default session**: Now micro (from circuit)
+
+---
+
+### User-Facing Improvements
+
+1. **Faster Sessions** - 22 minutes vs 28-30 minutes
+2. **Clearer Exercises** - Each with specific purpose (poem, paraphrase, edit, punchline, worry, gratitude)
+3. **Better Focus** - Removed animated breaks, simplified timer display
+4. **Easier Access** - Micro is now the default practice session
+5. **More Content Variety** - Each departure gets different exercises due to seeded randomness
+
+---
+
+### Testing Performed
+
+- Practice runs at 30× speed with skip ahead
+- Verified exercise structure and timing
+- Confirmed no interludes appear in micro sessions
+- Checked timer display for both micro and circuit sessions
+- Tested poem UI with blank filling
+- Verified paraphrase reveal functionality
+- Confirmed word removal with 3 sentences
+- Tested default session selection
+
+---
+
+### Known Limitations / Future Work
+
+1. Multiple poems per session could be added if longer time slot available
+2. Word removal "reveal" currently shown in separate panel (not inline)
+3. Gratitude UI fixed to 3 items - could be customized per class
+4. Micro session timing very rigid - could add flexibility for different pacing
+
+---
+
+### Deployment Notes
+
+- All changes backward compatible
+- Existing circuit sessions unchanged
+- No new dependencies added
+- One-file deployment (single index.html + exercises.json)
+- Changes live on GitHub Pages within 1-2 minutes of push
+
+Commits deployed:
+- ded9f4e: Fix micro session timing
+- bd0a9b3: Fix exercise selection
+- 9863874: Enhance exercises
+- 649e9fc: Hide block timer
+- 00dca84: Prevent interludes
+- 9e6c2a0: Fix exercise rendering
+- af539bf: Set micro as default
