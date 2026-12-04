@@ -300,10 +300,10 @@
     {
       "id": "freewrite-5",
       "block": "warmup",
-      "title": "5-minute outdraft",
+      "title": "5-minute freewrite",
       "ui": "text",
       "tags": ["unstructured", "freewriting", "generative"],
-      "instruction": "<p>Write continuously for 5 minutes. Don't stop, don't edit, don't go back. What wants to come out?</p>",
+      "instruction": "<p><strong>5 minutes:</strong> Write continuously. Don't stop, don't edit, don't go back. What wants to come out?</p>",
       "placeholder": "Keep going…",
       "timeLimit": 300
     },
@@ -326,10 +326,10 @@
       "title": "Complete the poem",
       "ui": "poem",
       "tags": ["generative", "structured", "creative", "constrained"],
-      "pick": { "poems": "micro_poems:2" },
-      "instruction": "<p>Fill in the blanks with your own words. Work fast, trust your instincts. You'll get two poems this session.</p>",
-      "show": "list:poems",
-      "items": "poems"
+      "pick": { "poem": "micro_poems" },
+      "instruction": "<p>Fill in the blanks with your own words. Work fast, trust your instincts.</p>",
+      "show": "pre:poem",
+      "frame": "poem"
     },
 
     {
@@ -352,12 +352,11 @@
       "title": "Remove words, keep meaning",
       "ui": "lines",
       "tags": ["editorial", "structured", "precision"],
-      "mode": "inline",
-      "pick": { "sentence": "micro_wordy_pairs:1" },
-      "instruction": "<p>Remove every unnecessary word from this sentence. Keep the exact meaning. Make it as tight as possible.</p>",
-      "show": "pre:sentence.original",
-      "items": ["Your streamlined version"],
-      "reveal": "sentence.streamlined"
+      "mode": "above",
+      "pick": { "wordy": "micro_wordy:3" },
+      "instruction": "<p>Remove every unnecessary word from each sentence. Keep the exact meaning. Make it as tight as possible.</p>",
+      "show": "list:wordy",
+      "items": "wordy"
     },
 
     {
