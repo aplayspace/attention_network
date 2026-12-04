@@ -516,7 +516,8 @@ function tick(){
  $('exLeft').textContent=mmss(left);$('exLeft').classList.toggle('soon',left<30);
  const inBlock=S.ex.filter(e=>e.k===x.k);
  $('exOf').textContent=inBlock.length>1?`exercise ${inBlock.indexOf(x)+1} of ${inBlock.length} · ${x.dur/60} min`:`${x.dur/60} min`;
- $('blockLeft').textContent=`${mmss(k.start+k.b.m*60-t)} left in ${k.b.n.toLowerCase()}`;
+ // For micro sessions, hide the block timer to avoid distraction
+ $('blockLeft').textContent=S.cls==='micro'?'':`${mmss(k.start+k.b.m*60-t)} left in ${k.b.n.toLowerCase()}`;
  $('railNow').textContent=k.b.n;
  if(S.live){const pc=getParticipants();$('railCount').textContent=pc===1?'1 active session':''+pc+' active sessions'}else{$('railCount').textContent=''}
  if(x.rv&&left<120&&$('reveal').hidden){$('reveal').innerHTML='<b>The original</b><pre>'+esc(x.rv)+'</pre>'+(x.attr?'<p class="attribution">— '+esc(x.attr)+'</p>':'');$('reveal').hidden=false}
