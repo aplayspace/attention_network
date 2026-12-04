@@ -311,11 +311,11 @@ function buildProgram(seed,clsKey){
  }
  const p1cfg=progCfg.warmup||{},p1m=p1cfg.minutes||[6,7,7],p1l=choose('warmup',p1m.length,isMicro?null:'structured');
  p1l.forEach((d,i)=>add('p1',makeEx(d,r),p1m[i]));
- if(p1cfg.interludes)add('i1',{t:'Break',b:''},5,'interlude');
+ if(!isMicro&&p1cfg.interludes)add('i1',{t:'Break',b:''},5,'interlude');
  const p2cfg=progCfg.craft||{},p2m=p2cfg.minutes||[25],p2l=choose('craft',p2m.length,isMicro?null:'unstructured');
  p2l.forEach((d,i)=>add('p2',makeEx(d,r),p2m[i]));
  if(!p2l.length)add('p2',{t:'Free writing',b:'<p>Write freely. Follow your project, your thoughts, whatever wants to come out. No stopping, no fixing.</p>'},25);
- if(p2cfg.interludes)add('i2',{t:'Break',b:''},2,'interlude');
+ if(!isMicro&&p2cfg.interludes)add('i2',{t:'Break',b:''},2,'interlude');
  // Handle gratitudes: use class-specific gratitude exercise if defined, otherwise use default
  const gratCfg=progCfg.gratitudes||{};
  if(gratCfg.minutes){
