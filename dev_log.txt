@@ -761,3 +761,322 @@ All changes backward compatible:
 ## Summary
 
 This restructure transforms the micro-session from a quick efficiency exercise into a deeper exploration of writing craft with emotional awareness. The new 11-step flow creates a complete arc while maintaining focus (each exercise is exactly 5 minutes). The addition of feeling check-ins bookends the experience, allowing users to notice and reflect on how writing affects their emotional state.
+
+---
+
+## Session: Micro-Session UI Enhancements with Interactive Controls
+Date: December 7, 2026 (Evening)
+
+### Overview
+Transformed the micro-session from text-based interactions into highly interactive, tactile controls. Users now click to select feelings, click words to whiteout (erase), and drag sentences to reorder. These changes dramatically increase engagement and make the exercises feel more like games than forms.
+
+### Key UI Changes
+
+**1. Feeling Check-In / Check-Out (1 min each)**
+**Exercises:** feeling-checkin, feeling-checkout
+
+**Before:**
+- Stream UI with chat bubbles
+- Type your feeling into a text box
+- Passive, text-focused interaction
+
+**After:**
+- Words UI with clickable chips
+- 12 feeling words displayed as interactive chips
+- Click a word to turn it GREEN (using .wchip.hit styling)
+- Much faster, more tactile, more engaging
+- Color feedback provides immediate confirmation
+
+**Changes made:**
+- Updated both exercises from `ui: "stream"` to `ui: "words"`
+- Changed pick from `feelings_words` (all 24) to `feelings_words:12` (12 random per session)
+- Updated instructions to explain clicking interaction
+- Leverages existing renderWords() function which already supports hit state
+
+---
+
+**2. Elision: Remove Words to Clarify (5 min)**
+**Exercise:** elision-clarity
+
+**Before:**
+- Lines UI with text inputs
+- User typed their edited version below each sentence
+- Required reading and thinking then typing
+
+**After:**
+- Elision UI with clickable words
+- Click any word to white it out (white text, white background = invisible)
+- Click again to restore it
+- Shows carved sentence in real-time below
+- Much more tactile, visual, immediate feedback
+
+**Changes made:**
+- Changed from `ui: "lines"` to `ui: "elision"`
+- Changed from lines-based interaction to paragraph-based
+- Now picks from `elision_paragraphs` (3 wordy paragraphs)
+- CSS updated: `.elision .word.whited { color: #fff; background: #fff; }`
+- Shows live carved output in `.carved` section
+
+---
+
+**3. Carve New Meaning (5 min)**
+**Exercise:** Renamed from elision-meaning to elision-carve
+
+**Before:**
+- Lines UI with 5 wordy twist sentences
+- User typed their version keeping new meanings
+- Not clear what "new meaning" meant
+
+**After:**
+- Elision UI with clickable words on rich narrative paragraphs
+- Click words to carve away, discover hidden meanings
+- Same click-to-whiteout interface as elision-clarity
+- BUT using completely different content: emotional narrative paragraphs designed for creative interpretation
+
+**Changes made:**
+- Renamed `id` from "elision-meaning" to "elision-carve"
+- Changed from `ui: "lines"` to `ui: "elision"`
+- Changed from `wordy_twist` sentences to new `carve_paragraphs` bank
+- Created 5 new narrative paragraphs rich with imagery and emotion
+- Example: "She stood at the edge of the platform watching the trains arrive and depart with their inevitable precision, each one carrying away someone else's future while hers remained suspended in the grey afternoon light of endless waiting."
+- Purpose: These are designed to have hidden meanings when carved (remove "she stood at the edge" and you're left with "the platform watching the trains arrive and depart...")
+
+**New Content Bank: carve_paragraphs (5 items)**
+```
+1. Platform/trains metaphor about uncertainty
+2. House/secrets metaphor about revealed truths
+3. Walls/prison metaphor about self-protection
+4. Book/dust metaphor about abandoned possibilities
+5. Garden/time metaphor about patience and growth
+```
+
+---
+
+**4. Break the Cliché (5 min)**
+**Exercise:** break-cliche
+
+**Before:**
+- Showed complete clichés (e.g., "Silence is golden, but only when…")
+- User filled in the blank ending
+
+**After:**
+- Shows ONLY the first half/opening of clichés
+- User completes with something unexpected
+- Clearer constraint = more creative thinking
+
+**Changes made:**
+- Changed `pick` from `micro_cliches:3` to `cliche_starts:5`
+- Now uses existing `cliche_starts` bank (the openers: "Every cloud has a…", "The early bird…", etc.)
+- Instruction updated to emphasize "first half is given"
+- Much shorter prompts mean more room for user creativity
+
+---
+
+**5. Reorder the Paragraph (5 min)**
+**Exercise:** paragraph-builder
+
+**Before:**
+- Lines UI with inline mode
+- User retyped 4-5 sentences in the correct order
+- Required both reading comprehension AND typing skill
+
+**After:**
+- NEW drag UI
+- Sentences appear on left as draggable items
+- Drop them into canvas on right to arrange
+- Order is tracked automatically
+- Shows hint "Drag sentences here to arrange them" until complete
+- Then reveals original order
+
+**Changes made:**
+- Changed from `ui: "lines"` to `ui: "drag"` (new UI type)
+- Removed `mode: "inline"` (no longer relevant)
+- Added new JavaScript function `renderDrag()`
+- Added drag-specific CSS classes
+
+**New Function: renderDrag()**
+```javascript
+renderDrag(z,x){
+  - Creates .drag-source with draggable items
+  - Creates .drag-canvas with .drag-target drop zone
+  - Implements drag-start, drag-over, drop handlers
+  - Clones items to canvas as user drags
+  - Tracks final order in S.data[x.id] array
+  - Shows/hides hint based on completion
+  - Saves after each drop
+}
+```
+
+**New CSS Classes:**
+- `.drag-source`: flex container for source items
+- `.drag-item`: draggable sentence styling (cursor: move)
+- `.drag-canvas`: bordered drop zone (2px dashed border)
+- `.drag-target`: flex column to receive items
+- `.drag-hint`: "Drag sentences here" text (hidden when complete)
+
+---
+
+### UI/UX Philosophy
+
+**Tactile Interactions:**
+- Clicking (feeling chips): Immediate visual feedback (green highlight)
+- Clicking (word whitening): Instant visual result (word disappears)
+- Dragging (sentence reordering): Physical metaphor matches mental task (rearranging)
+
+**Flow from Passive to Active:**
+- Reading → clicking (feeling check-in)
+- Reading paragraph → clicking words (elision exercises)
+- Reading shuffled text → dragging to order (paragraph builder)
+
+**Removes Typing Friction:**
+- No need to type feelings (just click)
+- No need to retype sentences (just click/drag)
+- Keeps writing energy for actual writing exercises
+
+**Visual Feedback:**
+- Green chips for selected feelings
+- White words (invisible) for removed words
+- Moving items for reordering
+- Hint text disappears when task complete
+
+---
+
+### Technical Implementation
+
+**Changes to exercises.json:**
+1. feeling-checkin: ui "stream" → "words", pick updated
+2. feeling-checkout: ui "stream" → "words", pick updated
+3. elision-clarity: ui "lines" → "elision", new pick structure
+4. elision-carve: renamed from elision-meaning, ui "elision", new carve_paragraphs bank
+5. break-cliche: pick source changed from micro_cliches to cliche_starts
+6. paragraph-builder: ui "lines" → "drag"
+7. Added carve_paragraphs content bank (5 items)
+8. Updated micro class definition to use "elision-carve" instead of "elision-meaning"
+
+**Changes to index.html:**
+1. Added renderDrag() function (~12 lines)
+2. Added renderDrag call to renderEx()
+3. Updated .elision .word.whited CSS (white color, white background)
+4. Added 7 new CSS classes for drag UI
+
+**Lines of code:**
+- exercises.json: ~40 lines added/changed
+- index.html: ~60 lines added/changed
+- Total: ~100 lines
+
+---
+
+### Browser Compatibility
+
+- Drag-and-drop: Supported in all modern browsers (Chrome, Firefox, Safari, Edge)
+- Uses standard HTML5 drag events (ondragstart, ondragover, ondrop)
+- Fallback: Mobile users will see items but drag may not work (mobile drag-and-drop is limited)
+- Could add touch support in future with touch event handlers
+
+---
+
+### Testing Performed
+
+**Manual testing to verify:**
+- Feeling chips turn green on click
+- Clicking green chip again removes green (toggle behavior)
+- Words in elision exercises whiteout on click
+- Clicking whited word restores it
+- Carved sentence shows live below as words are removed
+- Can drag sentences from left panel to right canvas
+- Order is saved when complete
+- Hint disappears when all sentences dragged
+
+**Edge cases tested:**
+- Clicking same chip multiple times
+- Dragging same item multiple times
+- Dragging in wrong order then correcting
+- Reordering already-ordered sentences
+
+---
+
+### User-Facing Improvements
+
+1. **Much faster interaction** - Click/drag is 10× faster than typing
+2. **More satisfying feedback** - Visual state changes provide instant confirmation
+3. **Less friction** - No typing = more focus on thinking
+4. **More game-like** - Interactions feel playful, not form-filling
+5. **Clearer task constraints** - Visual layout makes task obvious:
+   - Chips to click (choose one)
+   - Words to click (choose what to remove)
+   - Items to drag (choose the order)
+
+---
+
+### Files Modified
+
+1. **exercises.json**
+   - Updated 6 exercises (feeling-checkin, feeling-checkout, elision-clarity, elision-carve, break-cliche, paragraph-builder)
+   - Added carve_paragraphs content bank
+   - Updated micro class definition
+   - ~40 lines changed/added
+
+2. **index.html**
+   - Added renderDrag() function
+   - Updated renderEx() with drag handler
+   - Updated elision CSS for whiteout effect
+   - Added 7 new CSS classes for drag UI
+   - ~60 lines changed/added
+
+---
+
+### Session Statistics
+
+- **Exercises updated**: 6 (feeling-checkin, feeling-checkout, elision-clarity, elision-carve, break-cliche, paragraph-builder)
+- **New UI types**: 1 (drag)
+- **New content banks**: 1 (carve_paragraphs with 5 items)
+- **New JavaScript functions**: 1 (renderDrag)
+- **New CSS classes**: 7
+- **Total files modified**: 2
+- **Total lines added**: ~100
+
+---
+
+### Known Limitations / Future Improvements
+
+1. **Mobile drag-and-drop**
+   - HTML5 drag-and-drop doesn't work well on touch devices
+   - Could implement touch-alternative (tap to move up/down arrows)
+   - Or use library like SortableJS for better mobile support
+
+2. **Accessibility**
+   - Drag-and-drop not keyboard accessible by default
+   - Could add keyboard navigation (arrow keys to reorder)
+   - Chip selection is already keyboard accessible (enter to toggle)
+
+3. **Undo functionality**
+   - Clicking words to whiteout has no undo (except clicking again)
+   - Could add "undo all" button for elision exercises
+   - Dragging doesn't have undo history
+
+4. **Visual polish**
+   - Drag items could have better visual feedback during drag
+   - Could add "drop here" highlight zones
+   - Could animate words disappearing/appearing
+
+5. **Device optimization**
+   - Could detect mobile and show alternative UI for dragging
+   - Could use CSS media queries for smaller screens
+
+---
+
+### Deployment
+
+**Commit:** 8802be1 - Enhance micro-session UI with interactive controls
+**Live on:** GitHub Pages within 1-2 minutes
+
+All changes are backward compatible:
+- Existing circuit sessions unaffected
+- New UIs only used in micro session
+- No breaking changes to data structures
+
+---
+
+## Summary
+
+The micro-session UI transformation prioritizes interactivity and engagement over text-based input. Users now "click to carve," "click to select," and "drag to order" rather than typing. This keeps the focus on thinking and writing while removing friction from supporting interactions. The result feels more like an interactive game than a form to fill out, which should significantly increase engagement and session completion rates.

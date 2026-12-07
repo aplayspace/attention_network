@@ -19,19 +19,19 @@ Departures: **Every hour** (00:00–23:00 Irish time)
 
 **Warmup** (7 minutes):
 1. **Set intention** (1 min) - What do you want from this session?
-2. **How do you feel?** (1 min) - Pick a word to describe your current state
+2. **How do you feel?** (1 min) - Click words to turn them green. Pick the one that describes you now.
 3. **5-minute freewrite** (5 min) - Write continuously without stopping
 
 **Craft exercises** (22 minutes):
-4. **Remove words to clarify** (5 min) - Cut unnecessary words while keeping exact meaning
-5. **Remove words, create new meaning** (5 min) - Cut words to discover unexpected meanings
+4. **Remove words to clarify** (5 min) - Click words to whiteout them. Carve away everything unnecessary, leaving only the core meaning.
+5. **Carve new meaning** (5 min) - Click words to whiteout them. Discover or create unexpected meanings hidden in the text.
 6. **Fill in the gaps** (5 min) - Complete sentences with your own words
 7. **Complete the poem** (5 min) - Fill blanks in poetic text
-8. **Break the cliché** (5 min) - Finish clichés in surprising ways
-9. **Reorder the paragraph** (5 min) - Put shuffled sentences in the right order, then see the original
+8. **Break the cliché** (5 min) - Finish the first half of a cliché in a way nobody would expect
+9. **Reorder the paragraph** (5 min) - Drag shuffled sentences to arrange them in order, then see the original
 
 **Closing** (4 minutes):
-10. **How do you feel now?** (1 min) - Pick a word to describe your state after writing
+10. **How do you feel now?** (1 min) - Click words to turn them green. Notice if it's different from the start.
 11. **Three gratitudes** (3 min) - Things you're grateful for
 
 ### Other Specialized Classes
@@ -137,20 +137,30 @@ The intro text on the lobby page also names the departure times, so update it if
 
 ## Recent Developments (December 2026)
 
-### Micro Writing Session Restructure (December 7, 2026)
-Completely redesigned the micro session with a focus on emotional awareness and varied writing techniques:
-- **Mirrored feeling check-ins**: Begin and end with an emotional check-in (1 min each)
-- **5 distinct exercise types**: Two elision variations (clarity vs. meaning), addition, poetry, cliché-breaking, and paragraph reordering
-- **Rich content banks**: 24 feeling words, 25 wordy sentences, 5 gap prompts, 5 shuffled famous paragraphs
-- **Total time**: 32-33 minutes (up from 22 minutes in previous version)
-- **Purpose**: Deeper exploration of writing techniques with a holistic arc (intention → freewrite → exercises → reflection → gratitude)
+### Micro Writing Session UI Enhancements (December 7, 2026 - Evening)
+Transformed the micro session from text-based interactions into highly interactive, tactile controls:
+- **Click to select**: Feeling check-ins now use clickable word chips that turn green
+- **Click to carve**: Elision exercises use click-to-whiteout (words disappear when clicked)
+- **Drag to order**: Paragraph reordering now uses drag-and-drop interface
+- **Much faster interactions**: No typing needed for supporting exercises; focus stays on writing
+- **Game-like feel**: Interactive controls make the session feel playful, not form-filling
+- **Instant feedback**: Visual state changes (green chips, whited words, moving items) provide immediate confirmation
 
-New exercises added:
-- `feeling-checkin` / `feeling-checkout`: Emotional anchors at start and end
-- `elision-clarity`: Remove words to improve clarity (5 sentences)
-- `elision-meaning`: Remove words to create unexpected meanings (5 sentences)
-- `addition-gaps`: Fill in blanks to complete sentences (5 prompts)
-- `paragraph-builder`: Reorder shuffled sentences from famous texts (5 paragraphs)
+Enhanced exercises:
+- `feeling-checkin`: Clickable word chips (choose from 12 per session) instead of text input
+- `feeling-checkout`: Same clickable interface for end-of-session reflection
+- `elision-clarity`: Click words to whiteout and reveal carved sentence in real-time
+- `elision-carve`: Click words on rich narrative paragraphs to discover hidden meanings
+- `break-cliche`: Now shows first half only (cliché openings) for more creative completion
+- `paragraph-builder`: Drag sentences from left panel to right canvas to reorder
+
+### Earlier Developments: Micro Session Structure (December 7, 2026 - Afternoon)
+Completely redesigned the micro session structure with emotional awareness and varied writing techniques:
+- **Mirrored feeling check-ins**: Begin and end with an emotional check-in (1 min each)
+- **5 distinct exercise types**: Two elision variations (clarity vs. meaning-making), addition, poetry, cliché-breaking, and paragraph reordering
+- **Rich content banks**: 24 feeling words, emotionally-focused paragraphs for carving, gap sentences, shuffled paragraphs from famous texts
+- **Total time**: 32-33 minutes designed for deeper exploration
+- **Purpose**: Complete arc from intention → freewrite → exercises → reflection → gratitude
 
 ### Previous Features (Still Active)
 **Cleaner Departures Board**
