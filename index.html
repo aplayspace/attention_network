@@ -263,6 +263,8 @@ textarea{flex:1;min-height:220px}
 const $=id=>document.getElementById(id);
 const BLOCKS=[{k:'arrive',n:'Set intention',m:5},{k:'p1',n:'Part 1: structured exercises',m:20},{k:'i1',n:'Break',m:5,i:1},{k:'p2',n:'Part 2: unstructured writing',m:25},{k:'i2',n:'Break',m:2,i:1},{k:'close',n:'Close with gratitudes',m:3}];
 const TOTAL=3600;
+const MICRO_BLOCKS=[{k:'arrive',n:'Set intention',m:1},{k:'p1',n:'Warmup: freewrite',m:6},{k:'p2',n:'Craft: elision & carving',m:18},{k:'close',n:'Close with gratitudes',m:2}];
+const MICRO_TOTAL=1680;
 
 /* storage, kept on this device only */
 const mem={};
@@ -478,9 +480,9 @@ function renderElision(z,x){
 function renderElisionLines(z,x){
  const v=S.data[x.id]||{};
  let html='<div class="elision-lines">';
- (x.items||[]).forEach((sent,idx)=>{const words=sent.split(/\s+/).filter(Boolean);const whited=v[idx]||{whited:[]};html+='<div class="elision-line">'+words.map((w,wi)=>`<span class="word" data-idx="${idx}" data-wi="${wi}" ${whited.whited&&whited.whited.includes(wi)?'data-whited="1"':''}>${esc(w)}</span>`).join(' ')+'<div class="carved-result" data-idx="'+idx+'"></div></div>'});
+ (x.items||[]).forEach((sent,idx)=>{const words=sent.split(/\s+/).filter(Boolean);const whited=v[idx]||{whited:[]};html+='<div class="elision-line">'+words.map((w,wi)=>`<span class="word" data-idx="${idx}" data-wi="${wi}" ${whited.whited&&whited.whited.includes(wi)?'data-whited="1"':''}>${esc(w)}</span>`).join(' ')+'<div class="carved-result" data-carveidx="'+idx+'"></div></div>'});
  html+='</div>';z.innerHTML=html;
- z.querySelectorAll('.word').forEach(el=>{const toggle=()=>{const idx=+el.dataset.idx,wi=+el.dataset.wi;if(!v[idx])v[idx]={whited:[]};const w=v[idx].whited||[];const pidx=w.indexOf(wi);if(pidx>=0)w.splice(pidx,1);else w.push(wi);v[idx].whited=w;S.data[x.id]=v;save();el.classList.toggle('whited');const sent=x.items[idx].split(/\s+/).filter(Boolean);const carved=sent.filter((_,i)=>!w.includes(i)).join(' ');z.querySelector(`[data-idx="${idx}"]`).textContent=carved};el.onclick=toggle;if(el.dataset.whited)el.classList.add('whited')});
+ z.querySelectorAll('.word').forEach(el=>{const toggle=()=>{const idx=+el.dataset.idx,wi=+el.dataset.wi;if(!v[idx])v[idx]={whited:[]};const w=v[idx].whited||[];const pidx=w.indexOf(wi);if(pidx>=0)w.splice(pidx,1);else w.push(wi);v[idx].whited=w;S.data[x.id]=v;save();el.classList.toggle('whited');const sent=x.items[idx].split(/\s+/).filter(Boolean);const carved=sent.filter((_,i)=>!w.includes(i)).join(' ');z.querySelector(`[data-carveidx="${idx}"]`).textContent=carved};el.onclick=toggle;if(el.dataset.whited)el.classList.add('whited')});
 }
 function renderDrag(z,x){
  const v=arr(x);

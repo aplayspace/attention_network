@@ -412,7 +412,7 @@
       "title": "Pick your mood",
       "ui": "words",
       "tags": ["emotional", "structured", "generative"],
-      "pick": { "moods": "panas_words" },
+      "pick": { "moods": "panas_words:12" },
       "instruction": "<p>Click a word below to turn it green and anchor your mood. Or type your own mood in the input box. What describes how you feel right now?</p>",
       "show": "chips:moods",
       "words": "moods"
@@ -437,7 +437,7 @@
       "tags": ["editorial", "structured", "creative"],
       "pick": { "para": "carve_paragraphs" },
       "instruction": "<p>Click on words to white them out. Carve away words to discover or create a surprising new meaning hidden inside the text.</p>",
-      "show": ""
+      "show": "elision:para.original"
     },
 
     {
@@ -471,7 +471,7 @@
       "title": "Pick your mood now",
       "ui": "words",
       "tags": ["emotional", "structured", "generative"],
-      "pick": { "moods": "panas_words" },
+      "pick": { "moods": "panas_words:12" },
       "instruction": "<p>Click a word below to turn it green. What mood describes how you feel now? Notice if it's different from when you started.</p>",
       "show": "chips:moods",
       "words": "moods"
