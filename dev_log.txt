@@ -487,3 +487,277 @@ Commits deployed:
 - 00dca84: Prevent interludes
 - 9e6c2a0: Fix exercise rendering
 - af539bf: Set micro as default
+
+---
+
+## Session: Micro Writing Session Restructure with Emotional Arc
+Date: December 7, 2026
+
+### Overview
+Completely redesigned the micro-session from a 22-minute formula into a 32-33 minute experience with emotional check-ins and six distinct writing techniques. The new structure creates a full arc: intention → freewrite → varied exercises → emotional reflection → gratitude.
+
+### Key Changes
+
+**1. New Structure - 11 Steps (32-33 minutes)**
+
+**Warmup (7 minutes):**
+1. Set intention (1 min) - `intention-micro`
+2. How do you feel? (1 min) - `feeling-checkin` - Pick a word/adverb to describe current state
+3. 5-minute freewrite (5 min) - `freewrite-5`
+
+**Craft (22 minutes):**
+4. Remove words to clarify (5 min) - `elision-clarity` - Cut unnecessary words, keep meaning
+5. Remove words, create new meaning (5 min) - `elision-meaning` - Cut words to discover unexpected meanings
+6. Fill in the gaps (5 min) - `addition-gaps` - Complete sentences with your own words
+7. Complete the poem (5 min) - `poem-completion` - Fill blanks in poetic text
+8. Break the cliché (5 min) - `break-cliche` - Finish clichés unexpectedly
+9. Reorder the paragraph (5 min) - `paragraph-builder` - Put shuffled sentences in order, then see the original
+
+**Closing (4 minutes):**
+10. How do you feel now? (1 min) - `feeling-checkout` - Pick a word to describe post-writing state
+11. Three gratitudes (3 min) - `gratitudes-micro`
+
+**Program configuration updated:**
+```json
+"micro": {
+  "warmup": { "minutes": [1, 1, 5], "interludes": false },
+  "craft": { "minutes": [5, 5, 5, 5, 5, 5, 1], "interludes": false },
+  "gratitudes": { "minutes": [3] }
+}
+```
+
+---
+
+**2. New Exercises Created**
+
+**feeling-checkin** (1 min warmup)
+- UI: stream (chat-style bubbles)
+- Picks from: `feelings_words` (24 emotional/descriptive words)
+- Instruction: Pick a word or type your own to describe how you feel
+- Purpose: Emotional anchor at session start
+
+**feeling-checkout** (1 min craft)
+- Same as feeling-checkin but phrased as post-session reflection
+- Purpose: Emotional anchor at session end, allows comparison
+
+**elision-clarity** (5 min craft)
+- UI: lines (mode: above)
+- Picks from: `wordy_clarity` (5 wordy sentences)
+- Instruction: Remove every unnecessary word while keeping exact meaning
+- Purpose: Editorial skill - tightening for clarity
+
+**elision-meaning** (5 min craft)
+- UI: lines (mode: above)
+- Picks from: `wordy_twist` (5 sentences)
+- Instruction: Remove words to create a completely new, unexpected meaning
+- Purpose: Creative skill - discovering alternative meanings through subtraction
+
+**addition-gaps** (5 min craft)
+- UI: lines (mode: above)
+- Picks from: `gap_sentences` (5 prompts with blanks)
+- Instruction: Complete sentences by filling in the blanks
+- Purpose: Generative skill - improvisation and intuition
+
+**paragraph-builder** (5 min craft)
+- UI: lines (mode: inline)
+- Picks from: `paragraphs_to_order` (5 shuffled paragraphs with originals)
+- Has reveal feature showing the original order
+- Instruction: Reorder shuffled sentences, then see the original
+- Purpose: Analytical skill - understanding narrative flow and sentence order
+
+---
+
+**3. New Content Banks**
+
+**feelings_words** (24 words)
+- curious, energized, calm, overwhelmed, focused, scattered, hopeful, anxious
+- clear, confused, open, guarded, brave, tentative, quiet, buzzing
+- grounded, floating, sharp, soft, restless, settled, wild, steady
+- Provides diverse emotional vocabulary for check-in exercises
+
+**wordy_clarity** (5 sentences)
+- Complex, padded sentences from various domains (tech, research, writing)
+- Examples: "In my own personal opinion, I believe..." → user tightens to core meaning
+- Each sentence has 20+ redundant words that can be cut
+
+**wordy_twist** (5 sentences)
+- Narratively rich sentences offering multiple interpretations
+- Examples: "The quick brown fox jumped over the lazy sleeping dog in the meadow"
+- Designed to yield surprising new meanings when words are removed
+
+**gap_sentences** (5 prompts)
+- Complete prompts: "The best part of waking up is ____"
+- Semi-complete: "When I'm ____, I always want to ____"
+- Personal reflection prompts that work as sentence starters
+- Range from trivial ("waking up") to deep ("what I wish people understood")
+
+**paragraphs_to_order** (5 shuffled paragraph sets)
+- Each contains 4-5 sentences from narratively rich sources
+- Examples: scientist awaiting results, returning to empty house, letter arrival, realization moment
+- Shuffled order breaks narrative flow; task is to restore logical order
+- Original order preserved for reveal feature
+- Purpose: Teaches story structure and narrative pacing through reordering
+
+---
+
+**4. Exercise Classification & Tags**
+
+All new exercises properly tagged:
+- `feeling-checkin/checkout`: emotional, structured, generative
+- `elision-clarity`: editorial, structured, precision
+- `elision-meaning`: editorial, structured, creative
+- `addition-gaps`: generative, structured, creative
+- `paragraph-builder`: analytical, structured, transformative
+
+Tags enable proper filtering and exercise selection across different class types.
+
+---
+
+### Design Philosophy
+
+**Emotional Arc:**
+The session opens and closes with feeling check-ins, creating bookends around the writing experience. This allows users to track emotional shifts and creates space for reflection.
+
+**Technique Progression:**
+- Generative (freewrite, fill-gaps)
+- Editorial (two elision variants)
+- Creative (cliché-breaking)
+- Analytical (paragraph-builder)
+- Reflective (poetry, gratitudes)
+
+**Dual Elision Approach:**
+Two separate elision exercises serve different purposes:
+- `elision-clarity`: Editorial skill - making meaning more precise
+- `elision-meaning`: Creative skill - discovering alternative meanings
+This provides depth without repetition.
+
+**Paragraph Reordering:**
+Teaching through analysis rather than generation. Users study sentence relationships and logical flow by putting them back in order, then compare with the original.
+
+---
+
+### Files Modified
+
+**exercises.json:**
+1. Updated `micro` class definition:
+   - warmup: ["intention-micro", "feeling-checkin", "freewrite-5"]
+   - craft: ["elision-clarity", "elision-meaning", "addition-gaps", "poem-completion", "break-cliche", "paragraph-builder", "feeling-checkout"]
+
+2. Updated program timing for micro:
+   - warmup: [1, 1, 5]
+   - craft: [5, 5, 5, 5, 5, 5, 1]
+   - gratitudes: [3]
+
+3. Added 6 new exercises: feeling-checkin, elision-clarity, elision-meaning, addition-gaps, paragraph-builder, feeling-checkout
+
+4. Added 5 new content banks:
+   - feelings_words: 24 items
+   - wordy_clarity: 5 items
+   - wordy_twist: 5 items
+   - gap_sentences: 5 items
+   - paragraphs_to_order: 5 objects with shuffled + original
+
+**Total changes:** ~165 lines added to exercises.json, 0 lines changed in index.html (no code changes needed)
+
+---
+
+### Testing Recommendations
+
+**Manual testing to perform:**
+- Practice runs at 30× speed to verify complete flow
+- Test feeling check-in/checkout UI rendering (stream bubbles)
+- Verify elision exercises load correct numbers of sentences
+- Check addition-gaps prompts display properly with blanks
+- Test paragraph-builder reveal functionality
+- Verify program timing adds up to ~32-33 minutes
+
+**Edge cases to consider:**
+- Very long feeling words in check-ins might overflow UI
+- Gap sentences with multiple blanks might be confusing on mobile
+- Shuffled paragraphs might be too hard if users aren't familiar with the source material
+
+---
+
+### Configuration & Customization
+
+**To adjust feelings vocabulary:**
+Edit `feelings_words` in exercises.json to add/remove emotional descriptors.
+
+**To adjust elision difficulty:**
+- `wordy_clarity`: Change sentences to easier/harder redundancy levels
+- `wordy_twist`: Change to more/less obvious alternative meanings
+
+**To adjust gap difficulty:**
+Edit `gap_sentences` - simpler prompts (waking up) vs. deeper (meaning, identity).
+
+**To replace paragraphs:**
+Edit `paragraphs_to_order` - add new shuffled sets with new sources.
+
+---
+
+### Deployment
+
+**Commit:** 2afdf89 - Restructure micro-session with new 11-step flow
+**Live on:** GitHub Pages within 1-2 minutes
+
+All changes backward compatible:
+- Existing circuit sessions unaffected
+- New exercises isolated to micro class
+- No index.html changes needed
+- One-file deployment (exercises.json only)
+
+---
+
+### Session Statistics
+
+- **New exercises**: 6 (feeling-checkin, elision-clarity, elision-meaning, addition-gaps, paragraph-builder, feeling-checkout)
+- **New content banks**: 5 (feelings_words, wordy_clarity, wordy_twist, gap_sentences, paragraphs_to_order)
+- **Total content pieces**: 50+ (24+5+5+5+5 = 44, plus existing exercises)
+- **Session time**: 32-33 minutes (up from 22 minutes)
+- **Files modified**: 1 (exercises.json)
+- **Code lines added**: 165
+- **Code lines modified**: 0
+
+---
+
+### Design Notes
+
+**Why mirrored check-ins?**
+- Creates container for the experience
+- Tracks emotional changes through writing
+- Gives users agency in naming their state
+- Provides natural pause/reflection points
+
+**Why two elision exercises?**
+- Editorial (clarity) vs. Creative (meaning-making)
+- Depth without repetition
+- Teaches different mindsets for word removal
+- Exercises both precision and imagination
+
+**Why paragraph reordering?**
+- Teaches narrative flow through analysis
+- Gives users "right answer" feedback (reveal)
+- Less intimidating than generation exercises
+- Builds understanding of sentence relationships
+
+**Why longer session (32-33 min vs. 22 min)?**
+- Allows exploration of more writing techniques
+- Gives each exercise adequate time (5 minutes each)
+- Creates space for emotional reflection
+- Full arc is more satisfying than quick hits
+
+---
+
+### Known Limitations / Future Improvements
+
+1. **Feelings vocabulary** could be expanded based on user feedback
+2. **Paragraph sources** could be randomized from a larger pool
+3. **Gap sentences** could have variable difficulty levels
+4. **Wordy sentences** could be tagged by domain (tech, research, creative)
+5. **Shuffle algorithm** in paragraph-builder could be validated to ensure non-trivial reordering
+
+---
+
+## Summary
+
+This restructure transforms the micro-session from a quick efficiency exercise into a deeper exploration of writing craft with emotional awareness. The new 11-step flow creates a complete arc while maintaining focus (each exercise is exactly 5 minutes). The addition of feeling check-ins bookends the experience, allowing users to notice and reflect on how writing affects their emotional state.

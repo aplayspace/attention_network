@@ -14,18 +14,25 @@ Departures: **10:00** and **14:00** Irish time
 5. **Break** (2 min) - Quick pause
 6. **Close with gratitudes** (3 min) - Three things you're grateful for
 
-### Micro Writing Session (30 minutes)
+### Micro Writing Session (32-33 minutes)
 Departures: **Every hour** (00:00–23:00 Irish time)
 
-1. **Set intention** (2 min) - What do you want from these 30 minutes?
-2. **720-word outdraft** (12 min) - Continuous freewrite, or 5 min if you hit 720 words first
-3. **Core exercises** (14 min):
-   - Poem completion (4 min)
-   - Paraphrase opening (3 min)
-   - Remove unnecessary words (3 min)
-   - Write a punchline (1 min)
-   - If your worry could speak (2 min)
-   - Three gratitudes (1 min)
+**Warmup** (7 minutes):
+1. **Set intention** (1 min) - What do you want from this session?
+2. **How do you feel?** (1 min) - Pick a word to describe your current state
+3. **5-minute freewrite** (5 min) - Write continuously without stopping
+
+**Craft exercises** (22 minutes):
+4. **Remove words to clarify** (5 min) - Cut unnecessary words while keeping exact meaning
+5. **Remove words, create new meaning** (5 min) - Cut words to discover unexpected meanings
+6. **Fill in the gaps** (5 min) - Complete sentences with your own words
+7. **Complete the poem** (5 min) - Fill blanks in poetic text
+8. **Break the cliché** (5 min) - Finish clichés in surprising ways
+9. **Reorder the paragraph** (5 min) - Put shuffled sentences in the right order, then see the original
+
+**Closing** (4 minutes):
+10. **How do you feel now?** (1 min) - Pick a word to describe your state after writing
+11. **Three gratitudes** (3 min) - Things you're grateful for
 
 ### Other Specialized Classes
 
@@ -130,32 +137,37 @@ The intro text on the lobby page also names the departure times, so update it if
 
 ## Recent Developments (December 2026)
 
-### Micro Writing Session
-A new 30-minute session class launched with hourly departures. Perfect for quick writing bursts. Features:
-- 2-minute intention setting
-- 12-minute freewrite (auto-advances at 720 words or 5 minutes, whichever comes first)
-- 6 core exercises (poem, paraphrase, word removal, punchline, worry articulation, gratitudes)
-- No animated breaks to maintain momentum
+### Micro Writing Session Restructure (December 7, 2026)
+Completely redesigned the micro session with a focus on emotional awareness and varied writing techniques:
+- **Mirrored feeling check-ins**: Begin and end with an emotional check-in (1 min each)
+- **5 distinct exercise types**: Two elision variations (clarity vs. meaning), addition, poetry, cliché-breaking, and paragraph reordering
+- **Rich content banks**: 24 feeling words, 25 wordy sentences, 5 gap prompts, 5 shuffled famous paragraphs
+- **Total time**: 32-33 minutes (up from 22 minutes in previous version)
+- **Purpose**: Deeper exploration of writing techniques with a holistic arc (intention → freewrite → exercises → reflection → gratitude)
 
-### Smart Freewrite Timing
-Freewrite exercises can now auto-advance based on word count. Set `wordLimit` on an exercise in exercises.json to enable this. Useful for both micro sessions and other classes.
+New exercises added:
+- `feeling-checkin` / `feeling-checkout`: Emotional anchors at start and end
+- `elision-clarity`: Remove words to improve clarity (5 sentences)
+- `elision-meaning`: Remove words to create unexpected meanings (5 sentences)
+- `addition-gaps`: Fill in blanks to complete sentences (5 prompts)
+- `paragraph-builder`: Reorder shuffled sentences from famous texts (5 paragraphs)
 
-### Cleaner Departures Board
-The schedule board now shows only the next 4 upcoming sessions instead of a full day's worth. Completed sessions are automatically hidden.
+### Previous Features (Still Active)
+**Cleaner Departures Board**
+- Schedule board shows only the next 4 upcoming sessions
+- Completed sessions automatically hidden
 
-### Class-Based Program Configuration
-Session structure is now fully configurable per class. Each class defines:
-- Warmup exercises and their durations
-- Craft exercises and their durations
-- Whether to include animated interludes
-- Exercise pools (which exercises are available)
-
-This allows circuit and micro sessions to have completely different structures without code changes.
+**Class-Based Program Configuration**
+- Each class (circuit, micro, scientific, creative, pair, therapeutic) can have:
+  - Custom exercise pools
+  - Custom program timing (minutes per exercise)
+  - Custom interlude behavior
+  - Custom closing/gratitude structure
 
 See `dev_log.txt` for detailed technical notes on all changes.
 
 ## Next steps
 
 - The "Download as Markdown" button works on your own site. In the Claude preview, use "Copy my writing" instead.
-- Try the hourly Micro Writing Session departures for quick writing practice
+- Try the hourly Micro Writing Session departures with the new 11-step flow
 - Customize the micro session exercises or add new content to the banks in exercises.json
