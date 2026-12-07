@@ -74,8 +74,8 @@
     },
     "micro": {
       "name": "Micro Writing Session",
-      "warmup": ["intention-micro", "freewrite-5"],
-      "craft": ["poem-completion", "paraphrase-first", "elision-word", "punchline", "worry-speak"],
+      "warmup": ["intention-micro", "feeling-checkin", "freewrite-5"],
+      "craft": ["elision-clarity", "elision-meaning", "addition-gaps", "poem-completion", "break-cliche", "paragraph-builder", "feeling-checkout"],
       "gratitudes": "gratitudes-micro"
     }
   },
@@ -86,9 +86,9 @@
       "craft": { "minutes": [25], "interludes": true }
     },
     "micro": {
-      "warmup": { "minutes": [2, 5], "interludes": false },
-      "craft": { "minutes": [4, 3, 3, 1, 2], "interludes": false },
-      "gratitudes": { "minutes": [2] }
+      "warmup": { "minutes": [1, 1, 5], "interludes": false },
+      "craft": { "minutes": [5, 5, 5, 5, 5, 5, 1], "interludes": false },
+      "gratitudes": { "minutes": [3] }
     }
   },
 
@@ -404,6 +404,83 @@
       "mode": "inline",
       "instruction": "<p>Three things you're grateful for:</p>",
       "items": ["For today", "For this year", "For your life"]
+    },
+
+    {
+      "id": "feeling-checkin",
+      "block": "warmup",
+      "title": "How do you feel?",
+      "ui": "stream",
+      "tags": ["emotional", "structured", "generative"],
+      "pick": { "feelings": "feelings_words" },
+      "instruction": "<p>Pick one word or adverb from the list below (or write your own) that describes how you feel right now. Then start writing.</p>",
+      "show": "chips:feelings",
+      "placeholder": "Or type your own feeling…"
+    },
+
+    {
+      "id": "elision-clarity",
+      "block": "craft",
+      "title": "Remove words to clarify",
+      "ui": "lines",
+      "tags": ["editorial", "structured", "precision"],
+      "mode": "above",
+      "pick": { "wordy": "wordy_clarity:5" },
+      "instruction": "<p>Remove every unnecessary word from each sentence. Keep the exact meaning. Make it as tight and clear as possible.</p>",
+      "show": "list:wordy",
+      "items": "wordy"
+    },
+
+    {
+      "id": "elision-meaning",
+      "block": "craft",
+      "title": "Remove words to create new meaning",
+      "ui": "lines",
+      "tags": ["editorial", "structured", "creative"],
+      "mode": "above",
+      "pick": { "sentences": "wordy_twist:5" },
+      "instruction": "<p>Remove words from each sentence to create a completely new, unexpected meaning. Keep what surprises you.</p>",
+      "show": "list:sentences",
+      "items": "sentences"
+    },
+
+    {
+      "id": "addition-gaps",
+      "block": "craft",
+      "title": "Fill in the gaps",
+      "ui": "lines",
+      "tags": ["generative", "structured", "creative"],
+      "mode": "above",
+      "pick": { "sentences": "gap_sentences:5" },
+      "instruction": "<p>Complete each sentence by filling in the blanks. Work fast and trust your instincts.</p>",
+      "show": "list:sentences",
+      "items": "sentences"
+    },
+
+    {
+      "id": "paragraph-builder",
+      "block": "craft",
+      "title": "Reorder the paragraph",
+      "ui": "lines",
+      "tags": ["analytical", "structured", "transformative"],
+      "mode": "inline",
+      "pick": { "para": "paragraphs_to_order" },
+      "instruction": "<p>These 4-5 sentences are from a famous book or article, but they're in the wrong order. Rewrite them in the order you think they should go. Then you'll see the original.</p>",
+      "show": "list:para.shuffled",
+      "items": "para.shuffled",
+      "reveal": "para.original"
+    },
+
+    {
+      "id": "feeling-checkout",
+      "block": "craft",
+      "title": "How do you feel now?",
+      "ui": "stream",
+      "tags": ["emotional", "structured", "generative"],
+      "pick": { "feelings": "feelings_words" },
+      "instruction": "<p>Pick one word or adverb from the list below (or write your own) that describes how you feel right now, after this session.</p>",
+      "show": "chips:feelings",
+      "placeholder": "Or type your own feeling…"
     }
   ],
 
@@ -530,6 +607,89 @@
       "A stranger sits down next to you on the train. You look at them and think,",
       "The doctor says, 'I have good news and bad news.' The patient says,",
       "Someone asks, 'What's the secret to happiness?' You laugh and say,"
+    ],
+
+    "feelings_words": [
+      "curious", "energized", "calm", "overwhelmed", "focused", "scattered", "hopeful", "anxious",
+      "clear", "confused", "open", "guarded", "brave", "tentative", "quiet", "buzzing",
+      "grounded", "floating", "sharp", "soft", "restless", "settled", "wild", "steady"
+    ],
+
+    "wordy_clarity": [
+      "In my own personal opinion, I believe that the implementation of new technologies in our educational systems would perhaps be beneficial and advantageous to students.",
+      "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
+      "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
+      "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
+      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers."
+    ],
+
+    "wordy_twist": [
+      "The quick brown fox jumped over the lazy sleeping dog in the meadow.",
+      "She walked through the dark forest and found a shining light at the end.",
+      "He spoke softly to himself while standing alone in the crowded room.",
+      "The old book told a story about young people discovering ancient mysteries.",
+      "They waited patiently for a moment that never came but always returned."
+    ],
+
+    "gap_sentences": [
+      "The best part of waking up is ____.",
+      "If I could only eat one food for the rest of my life, it would be ____.",
+      "The thing I wish more people understood about me is ____.",
+      "When I'm ____, I always want to ____.",
+      "The most surprising thing I learned this year was that ____."
+    ],
+
+    "paragraphs_to_order": [
+      {
+        "shuffled": [
+          "Yet something in his manner suggested he expected this outcome.",
+          "The old scientist had spent forty years preparing for this moment.",
+          "When the results appeared on the screen, everyone gasped.",
+          "No one spoke for a long time.",
+          "Then, slowly, he began to smile."
+        ],
+        "original": "The old scientist had spent forty years preparing for this moment. When the results appeared on the screen, everyone gasped. Yet something in his manner suggested he expected this outcome. No one spoke for a long time. Then, slowly, he began to smile."
+      },
+      {
+        "shuffled": [
+          "She turned the key and heard it click.",
+          "The house had been empty for three years.",
+          "Light poured through the dusty windows.",
+          "Everything was exactly as she remembered.",
+          "Nothing had changed, yet everything felt different."
+        ],
+        "original": "The house had been empty for three years. She turned the key and heard it click. Light poured through the dusty windows. Everything was exactly as she remembered. Nothing had changed, yet everything felt different."
+      },
+      {
+        "shuffled": [
+          "His grandfather had warned him about this.",
+          "Now he understood what that meant.",
+          "The path forked in two directions.",
+          "He had always wondered which way to go.",
+          "But there was no going back now."
+        ],
+        "original": "His grandfather had warned him about this. The path forked in two directions. He had always wondered which way to go. But there was no going back now. Now he understood what that meant."
+      },
+      {
+        "shuffled": [
+          "It was not what anyone expected.",
+          "The letter arrived on a Tuesday morning.",
+          "Her hands trembled as she opened it.",
+          "Inside were words she had waited ten years to read.",
+          "Everything changed in that moment."
+        ],
+        "original": "The letter arrived on a Tuesday morning. Her hands trembled as she opened it. Inside were words she had waited ten years to read. It was not what anyone expected. Everything changed in that moment."
+      },
+      {
+        "shuffled": [
+          "By then, it was too late to change anything.",
+          "She realized the truth only after she had spoken.",
+          "The room fell silent.",
+          "Everyone stared at her.",
+          "What she had said could not be unsaid."
+        ],
+        "original": "She realized the truth only after she had spoken. The room fell silent. Everyone stared at her. By then, it was too late to change anything. What she had said could not be unsaid."
+      }
     ]
   }
 }
