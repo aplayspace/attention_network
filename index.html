@@ -121,6 +121,12 @@ textarea{flex:1;min-height:220px}
 .elision .word{cursor:pointer;padding:2px 4px;border-radius:3px;transition:all .2s}
 .elision .word:hover{background:rgba(255,255,255,.08)}
 .elision .word.whited{color:#fff;background:#fff;text-decoration:none}
+.elision-lines{display:grid;gap:16px}
+.elision-line{display:grid;gap:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.elision-line .word{cursor:pointer;padding:2px 4px;border-radius:3px;transition:all .2s;display:inline-block}
+.elision-line .word:hover{background:rgba(255,255,255,.08)}
+.elision-line .word.whited{color:#fff;background:#fff;text-decoration:none}
+.carved-result{font:17px/1.6 Newsreader,Georgia,serif;color:var(--red);font-style:italic;margin-top:8px;min-height:20px;padding:8px;background:color-mix(in srgb,var(--red) 10%,transparent);border-radius:4px}
 .drag-source{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .drag-item{font:19px/1.4 Newsreader,Georgia,serif;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:move;user-select:none;transition:opacity .2s}
 .drag-item:hover{opacity:.8}
@@ -469,6 +475,13 @@ function renderElision(z,x){
  z.innerHTML='<div class="elision" id="elisionText">'+words.map((w,i)=>`<span class="word" data-i="${i}">${esc(w)}</span>`).join(' ')+'</div><div class="carved"><b>Your carved sentence</b><p id="carved"></p></div>';
  z.querySelectorAll('.word').forEach(el=>el.onclick=()=>toggle(+el.dataset.i));upd();
 }
+function renderElisionLines(z,x){
+ const v=S.data[x.id]||{};
+ let html='<div class="elision-lines">';
+ (x.items||[]).forEach((sent,idx)=>{const words=sent.split(/\s+/).filter(Boolean);const whited=v[idx]||{whited:[]};html+='<div class="elision-line">'+words.map((w,wi)=>`<span class="word" data-idx="${idx}" data-wi="${wi}" ${whited.whited&&whited.whited.includes(wi)?'data-whited="1"':''}>${esc(w)}</span>`).join(' ')+'<div class="carved-result" data-idx="'+idx+'"></div></div>'});
+ html+='</div>';z.innerHTML=html;
+ z.querySelectorAll('.word').forEach(el=>{const toggle=()=>{const idx=+el.dataset.idx,wi=+el.dataset.wi;if(!v[idx])v[idx]={whited:[]};const w=v[idx].whited||[];const pidx=w.indexOf(wi);if(pidx>=0)w.splice(pidx,1);else w.push(wi);v[idx].whited=w;S.data[x.id]=v;save();el.classList.toggle('whited');const sent=x.items[idx].split(/\s+/).filter(Boolean);const carved=sent.filter((_,i)=>!w.includes(i)).join(' ');z.querySelector(`[data-idx="${idx}"]`).textContent=carved};el.onclick=toggle;if(el.dataset.whited)el.classList.add('whited')});
+}
 function renderDrag(z,x){
  const v=arr(x);
  let draggedIdx=null;
@@ -493,6 +506,7 @@ function renderEx(x){
  else if(x.ui==='poem')renderPoem(z,x);
  else if(x.ui==='stream')renderStream(z,x);
  else if(x.ui==='elision')renderElision(z,x);
+ else if(x.ui==='elision-lines')renderElisionLines(z,x);
  else if(x.ui==='drag')renderDrag(z,x);
  else{z.innerHTML=`<textarea id="pad" aria-label="Your writing" placeholder="${x.k==='pair'?'Your next step, or notes from the conversation':'Start writing…'}"></textarea>`;
   const p=$('pad');p.value=typeof S.data[x.id]==='string'?S.data[x.id]:'';p.oninput=()=>{S.data[x.id]=p.value;save();counts()};if(!opts.venue)setTimeout(()=>p.focus({preventScroll:true}),50)}

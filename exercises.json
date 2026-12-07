@@ -74,8 +74,8 @@
     },
     "micro": {
       "name": "Micro Writing Session",
-      "warmup": ["intention-micro", "feeling-checkin", "freewrite-5"],
-      "craft": ["elision-clarity", "elision-carve", "addition-gaps", "poem-completion", "break-cliche", "paragraph-builder", "feeling-checkout"],
+      "warmup": ["intention-micro", "mood-checkin", "freewrite-5"],
+      "craft": ["elision-clarity", "elision-carve", "break-cliche", "poem-completion", "mood-checkout"],
       "gratitudes": "gratitudes-micro"
     }
   },
@@ -87,8 +87,8 @@
     },
     "micro": {
       "warmup": { "minutes": [1, 1, 5], "interludes": false },
-      "craft": { "minutes": [5, 5, 5, 5, 5, 5, 1], "interludes": false },
-      "gratitudes": { "minutes": [3] }
+      "craft": { "minutes": [3, 5, 5, 5, 1], "interludes": false },
+      "gratitudes": { "minutes": [2] }
     }
   },
 
@@ -366,8 +366,8 @@
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
       "mode": "inline",
-      "pick": { "cliches": "cliche_starts:5" },
-      "instruction": "<p>Finish each cliché in a way nobody would expect. The first half is given; surprise us with the ending.</p>",
+      "pick": { "cliches": "cliche_break_starts" },
+      "instruction": "<p>Complete each cliché opening with something unexpected and fresh. The first half is given; complete it in a surprising way.</p>",
       "show": "list:cliches",
       "items": "cliches"
     },
@@ -407,26 +407,26 @@
     },
 
     {
-      "id": "feeling-checkin",
+      "id": "mood-checkin",
       "block": "warmup",
-      "title": "How do you feel?",
+      "title": "Pick your mood",
       "ui": "words",
       "tags": ["emotional", "structured", "generative"],
-      "pick": { "feelings": "feelings_words:12" },
-      "instruction": "<p>Click a word to turn it green, or click your own feeling in the box below. The word you pick becomes your anchor for this session.</p>",
-      "show": "chips:feelings",
-      "words": "feelings"
+      "pick": { "moods": "panas_words" },
+      "instruction": "<p>Click a word below to turn it green and anchor your mood. Or type your own mood in the input box. What describes how you feel right now?</p>",
+      "show": "chips:moods",
+      "words": "moods"
     },
 
     {
       "id": "elision-clarity",
       "block": "craft",
       "title": "Remove words to clarify",
-      "ui": "elision",
+      "ui": "elision-lines",
       "tags": ["editorial", "structured", "precision"],
-      "pick": { "para": "elision_paragraphs" },
-      "instruction": "<p>Click on words to white them out. Carve away everything unnecessary, leaving only the core meaning as tight and clear as possible.</p>",
-      "show": "elision:para.original"
+      "pick": { "sentences": "elision_7_sentences" },
+      "instruction": "<p>Click words to remove them. Carve away everything unnecessary from each sentence, leaving only the core meaning as tight and clear as possible.</p>",
+      "show": "elision-lines:sentences"
     },
 
     {
@@ -436,8 +436,8 @@
       "ui": "elision",
       "tags": ["editorial", "structured", "creative"],
       "pick": { "para": "carve_paragraphs" },
-      "instruction": "<p>Click on words to white them out. Carve away words to discover or create a surprising new meaning hidden inside the original text.</p>",
-      "show": "elision:para.original"
+      "instruction": "<p>Click on words to white them out. Carve away words to discover or create a surprising new meaning hidden inside the text.</p>",
+      "show": ""
     },
 
     {
@@ -466,15 +466,15 @@
     },
 
     {
-      "id": "feeling-checkout",
+      "id": "mood-checkout",
       "block": "craft",
-      "title": "How do you feel now?",
+      "title": "Pick your mood now",
       "ui": "words",
       "tags": ["emotional", "structured", "generative"],
-      "pick": { "feelings": "feelings_words:12" },
-      "instruction": "<p>Click a word to turn it green. How do you feel now, after this writing? Notice if it's different from how you felt at the start.</p>",
-      "show": "chips:feelings",
-      "words": "feelings"
+      "pick": { "moods": "panas_words" },
+      "instruction": "<p>Click a word below to turn it green. What mood describes how you feel now? Notice if it's different from when you started.</p>",
+      "show": "chips:moods",
+      "words": "moods"
     }
   ],
 
@@ -692,6 +692,29 @@
         ],
         "original": "She realized the truth only after she had spoken. The room fell silent. Everyone stared at her. By then, it was too late to change anything. What she had said could not be unsaid."
       }
+    ],
+
+    "panas_words": [
+      "interested", "distressed", "excited", "upset", "strong", "guilty", "scared", "hostile", "enthusiastic", "proud",
+      "irritable", "alert", "ashamed", "inspired", "nervous", "determined", "attentive", "jittery", "active", "afraid"
+    ],
+
+    "elision_7_sentences": [
+      "In my own personal opinion, I believe that the implementation of new technologies would perhaps be beneficial and advantageous to students.",
+      "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
+      "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
+      "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
+      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say.",
+      "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead.",
+      "In the modern digital age of today, it has become increasingly apparent and clear that the widespread adoption of social media has fundamentally transformed human communication."
+    ],
+
+    "cliche_break_starts": [
+      "There's no place like _______",
+      "There's no such thing as _______",
+      "There's no time like _______",
+      "There's no way to _______",
+      "There's no better feeling than _______"
     ]
   }
 }
