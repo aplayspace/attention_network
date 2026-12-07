@@ -120,7 +120,15 @@ textarea{flex:1;min-height:220px}
 .elision{font:400 19px/1.8 Newsreader,Georgia,serif;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);user-select:none}
 .elision .word{cursor:pointer;padding:2px 4px;border-radius:3px;transition:all .2s}
 .elision .word:hover{background:rgba(255,255,255,.08)}
-.elision .word.whited{opacity:.18;text-decoration:line-through;color:var(--mut)}
+.elision .word.whited{color:#fff;background:#fff;text-decoration:none}
+.drag-source{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.drag-item{font:19px/1.4 Newsreader,Georgia,serif;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:move;user-select:none;transition:opacity .2s}
+.drag-item:hover{opacity:.8}
+.drag-item[dragging]{opacity:.5}
+.drag-canvas{border:2px dashed var(--line);border-radius:10px;padding:20px;min-height:200px;background:color-mix(in srgb,var(--soft) 50%,transparent)}
+.drag-target{display:flex;flex-direction:column;gap:12px;min-height:60px}
+.drag-target .drag-item{cursor:grab;width:100%;margin:0}
+.drag-hint{color:var(--mut);font-size:15px;text-align:center;margin:0;padding-top:40px}
 .carved{margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--red)}
 .carved b{font:600 14px Archivo,sans-serif;display:block;color:var(--red);margin-bottom:6px}
 .carved p{font:400 19px/1.5 Newsreader,Georgia,serif;margin:0;font-style:italic}
@@ -461,6 +469,16 @@ function renderElision(z,x){
  z.innerHTML='<div class="elision" id="elisionText">'+words.map((w,i)=>`<span class="word" data-i="${i}">${esc(w)}</span>`).join(' ')+'</div><div class="carved"><b>Your carved sentence</b><p id="carved"></p></div>';
  z.querySelectorAll('.word').forEach(el=>el.onclick=()=>toggle(+el.dataset.i));upd();
 }
+function renderDrag(z,x){
+ const v=arr(x);
+ let draggedIdx=null;
+ z.innerHTML='<div class="drag-source">'+x.items.map((item,i)=>`<div class="drag-item" data-idx="${i}" draggable="true">${esc(item)}</div>`).join('')+'</div><div class="drag-canvas"><div class="drag-target"></div><p class="drag-hint">Drag sentences here to arrange them</p></div>';
+ const source=z.querySelector('.drag-source'),canvas=z.querySelector('.drag-target'),hint=z.querySelector('.drag-hint'),items=z.querySelectorAll('.drag-item');
+ const updateOrder=()=>{const ordered=[...canvas.querySelectorAll('.drag-item')].map(el=>+el.dataset.idx);v.length=0;v.push(...ordered);save();counts();hint.style.display=ordered.length===x.items.length?'none':'block'};
+ items.forEach(item=>{item.ondragstart=e=>{draggedIdx=+item.dataset.idx;e.dataTransfer.effectAllowed='move'};item.ondragover=e=>e.preventDefault();item.ondrop=e=>{e.preventDefault();if(draggedIdx===null||draggedIdx===+item.dataset.idx)return;const temp=x.items[draggedIdx];x.items[draggedIdx]=x.items[+item.dataset.idx];x.items[+item.dataset.idx]=temp;draggedIdx=null;renderDrag(z,x)};});
+ canvas.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move'};
+ canvas.ondrop=e=>{e.preventDefault();if(draggedIdx===null)return;const clone=source.querySelector(`[data-idx="${draggedIdx}"]`).cloneNode(true);canvas.append(clone);clone.ondragstart=items[draggedIdx].ondragstart;clone.ondragover=items[draggedIdx].ondragover;clone.ondrop=items[draggedIdx].ondrop;updateOrder()};
+}
 function renderEx(x){
  $('where').textContent=BLOCKS.find(b=>b.k===x.k).n;
  const inter=x.ui&&!opts.hand&&!opts.venue;
@@ -475,6 +493,7 @@ function renderEx(x){
  else if(x.ui==='poem')renderPoem(z,x);
  else if(x.ui==='stream')renderStream(z,x);
  else if(x.ui==='elision')renderElision(z,x);
+ else if(x.ui==='drag')renderDrag(z,x);
  else{z.innerHTML=`<textarea id="pad" aria-label="Your writing" placeholder="${x.k==='pair'?'Your next step, or notes from the conversation':'Start writing…'}"></textarea>`;
   const p=$('pad');p.value=typeof S.data[x.id]==='string'?S.data[x.id]:'';p.oninput=()=>{S.data[x.id]=p.value;save();counts()};if(!opts.venue)setTimeout(()=>p.focus({preventScroll:true}),50)}
  counts();

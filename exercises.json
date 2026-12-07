@@ -75,7 +75,7 @@
     "micro": {
       "name": "Micro Writing Session",
       "warmup": ["intention-micro", "feeling-checkin", "freewrite-5"],
-      "craft": ["elision-clarity", "elision-meaning", "addition-gaps", "poem-completion", "break-cliche", "paragraph-builder", "feeling-checkout"],
+      "craft": ["elision-clarity", "elision-carve", "addition-gaps", "poem-completion", "break-cliche", "paragraph-builder", "feeling-checkout"],
       "gratitudes": "gratitudes-micro"
     }
   },
@@ -366,8 +366,8 @@
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
       "mode": "inline",
-      "pick": { "cliches": "micro_cliches:3" },
-      "instruction": "<p>Finish each cliché in a way nobody would expect. Go for surprise.</p>",
+      "pick": { "cliches": "cliche_starts:5" },
+      "instruction": "<p>Finish each cliché in a way nobody would expect. The first half is given; surprise us with the ending.</p>",
       "show": "list:cliches",
       "items": "cliches"
     },
@@ -410,38 +410,34 @@
       "id": "feeling-checkin",
       "block": "warmup",
       "title": "How do you feel?",
-      "ui": "stream",
+      "ui": "words",
       "tags": ["emotional", "structured", "generative"],
-      "pick": { "feelings": "feelings_words" },
-      "instruction": "<p>Pick one word or adverb from the list below (or write your own) that describes how you feel right now. Then start writing.</p>",
+      "pick": { "feelings": "feelings_words:12" },
+      "instruction": "<p>Click a word to turn it green, or click your own feeling in the box below. The word you pick becomes your anchor for this session.</p>",
       "show": "chips:feelings",
-      "placeholder": "Or type your own feeling…"
+      "words": "feelings"
     },
 
     {
       "id": "elision-clarity",
       "block": "craft",
       "title": "Remove words to clarify",
-      "ui": "lines",
+      "ui": "elision",
       "tags": ["editorial", "structured", "precision"],
-      "mode": "above",
-      "pick": { "wordy": "wordy_clarity:5" },
-      "instruction": "<p>Remove every unnecessary word from each sentence. Keep the exact meaning. Make it as tight and clear as possible.</p>",
-      "show": "list:wordy",
-      "items": "wordy"
+      "pick": { "para": "elision_paragraphs" },
+      "instruction": "<p>Click on words to white them out. Carve away everything unnecessary, leaving only the core meaning as tight and clear as possible.</p>",
+      "show": "elision:para.original"
     },
 
     {
-      "id": "elision-meaning",
+      "id": "elision-carve",
       "block": "craft",
-      "title": "Remove words to create new meaning",
-      "ui": "lines",
+      "title": "Carve new meaning",
+      "ui": "elision",
       "tags": ["editorial", "structured", "creative"],
-      "mode": "above",
-      "pick": { "sentences": "wordy_twist:5" },
-      "instruction": "<p>Remove words from each sentence to create a completely new, unexpected meaning. Keep what surprises you.</p>",
-      "show": "list:sentences",
-      "items": "sentences"
+      "pick": { "para": "carve_paragraphs" },
+      "instruction": "<p>Click on words to white them out. Carve away words to discover or create a surprising new meaning hidden inside the original text.</p>",
+      "show": "elision:para.original"
     },
 
     {
@@ -461,12 +457,10 @@
       "id": "paragraph-builder",
       "block": "craft",
       "title": "Reorder the paragraph",
-      "ui": "lines",
+      "ui": "drag",
       "tags": ["analytical", "structured", "transformative"],
-      "mode": "inline",
       "pick": { "para": "paragraphs_to_order" },
-      "instruction": "<p>These 4-5 sentences are from a famous book or article, but they're in the wrong order. Rewrite them in the order you think they should go. Then you'll see the original.</p>",
-      "show": "list:para.shuffled",
+      "instruction": "<p>These 4-5 sentences are from a famous book or article, but they're shuffled. Drag them in the order you think they should go. Then you'll see the original.</p>",
       "items": "para.shuffled",
       "reveal": "para.original"
     },
@@ -475,12 +469,12 @@
       "id": "feeling-checkout",
       "block": "craft",
       "title": "How do you feel now?",
-      "ui": "stream",
+      "ui": "words",
       "tags": ["emotional", "structured", "generative"],
-      "pick": { "feelings": "feelings_words" },
-      "instruction": "<p>Pick one word or adverb from the list below (or write your own) that describes how you feel right now, after this session.</p>",
+      "pick": { "feelings": "feelings_words:12" },
+      "instruction": "<p>Click a word to turn it green. How do you feel now, after this writing? Notice if it's different from how you felt at the start.</p>",
       "show": "chips:feelings",
-      "placeholder": "Or type your own feeling…"
+      "words": "feelings"
     }
   ],
 
@@ -535,6 +529,14 @@
       {"original":"In the modern digital age of today, it has become increasingly apparent and clear to many observers and commentators that the proliferation and widespread adoption of social media platforms and technologies has fundamentally and profoundly transformed the basic nature and character of human communication and interpersonal interaction in ways that are both significant and meaningful, though the long-term implications and consequences of these changes remain uncertain and unclear."},
       {"original":"The purpose of this study was to investigate and examine whether there exists a relationship or connection between sleep quality and academic performance among college students. Previous research has suggested and indicated that students who get adequate amounts of sleep tend to perform better on tests and exams. Our findings seem to support and confirm this hypothesis."},
       {"original":"It is important to note and remember that writing is not simply or merely about putting words on a page or screen. Rather, it is about communicating ideas and thoughts in a clear and precise manner that your readers and audience can easily understand and comprehend without confusion or ambiguity."}
+    ],
+
+    "carve_paragraphs": [
+      {"original":"She stood at the edge of the platform watching the trains arrive and depart with their inevitable precision, each one carrying away someone else's future while hers remained suspended in the grey afternoon light of endless waiting."},
+      {"original":"The old house held its secrets behind locked doors and boarded windows, its stories trapped in the creaking floorboards and faded wallpaper, waiting for someone brave enough to listen to what the silence had been keeping."},
+      {"original":"He had spent so many years building walls that he forgot the difference between protection and prison, between safety and sorrow, between keeping people out and keeping himself in."},
+      {"original":"The book sat unopened on the shelf gathering dust like so many other abandoned promises, its pages filled with possibilities that would never become memories because she had chosen fear over curiosity."},
+      {"original":"Time moved differently in the garden where nothing changed but everything grew, where the seasons arrived quietly without fanfare and left the same way, teaching patience to anyone willing to pay attention."}
     ],
 
     "micro_poems": [
