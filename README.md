@@ -1,8 +1,27 @@
-# The Writing Circuit
+# Mini-Micro Writing Sessions
 
 A timetabled writing class that runs in the browser. Sessions depart on a fixed schedule in Irish time. Everyone on the same departure gets the same prompts at the same moment. Writing is saved only in the browser on the device (localStorage). There is no server, no accounts and nothing is sent anywhere.
 
 ## Session Classes & Schedules
+
+### Mini-Micro Writing Session (25 minutes) ⭐ Primary
+Departures: **Every hour** (00:00–23:00 Irish time)
+
+**Warmup** (5 minutes):
+1. **Set intention** (1 min) - What do you want from this session? Simple text input.
+2. **Pick your mood** (1 min) - Click words to describe how you feel right now. PANAS mood words.
+3. **Free write** (3 min) - Write continuously without stopping or editing.
+
+**Craft exercises** (16 minutes):
+4. **Remove words to clarify** (3 min) - Click words to whiteout them. Remove unnecessary words while preserving meaning.
+5. **Carve new meaning** (3 min) - Click words to whiteout them. Discover or create unexpected meanings hidden in text.
+6. **Break the cliché** (3 min) - Finish 5 cliché sentences in surprising ways.
+7. **Mad Libs** (3 min) - Fill in blanks in a paragraph to complete it.
+8. **Complete the poem** (5 min) - Fill blanks in poetic text.
+
+**Closing** (4 minutes):
+9. **Pick your mood now** (1 min) - Click words to describe how you feel now. Notice if it changed.
+10. **Three gratitudes** (3 min) - Things you're grateful for today, this week, and this year.
 
 ### The Writing Circuit (60 minutes)
 Departures: **10:00** and **14:00** Irish time
@@ -13,26 +32,6 @@ Departures: **10:00** and **14:00** Irish time
 4. **Part 2: Unstructured writing** (25 min) - Free writing, follow your project
 5. **Break** (2 min) - Quick pause
 6. **Close with gratitudes** (3 min) - Three things you're grateful for
-
-### Micro Writing Session (32-33 minutes)
-Departures: **Every hour** (00:00–23:00 Irish time)
-
-**Warmup** (7 minutes):
-1. **Set intention** (1 min) - What do you want from this session?
-2. **How do you feel?** (1 min) - Click words to turn them green. Pick the one that describes you now.
-3. **5-minute freewrite** (5 min) - Write continuously without stopping
-
-**Craft exercises** (22 minutes):
-4. **Remove words to clarify** (5 min) - Click words to whiteout them. Carve away everything unnecessary, leaving only the core meaning.
-5. **Carve new meaning** (5 min) - Click words to whiteout them. Discover or create unexpected meanings hidden in the text.
-6. **Fill in the gaps** (5 min) - Complete sentences with your own words
-7. **Complete the poem** (5 min) - Fill blanks in poetic text
-8. **Break the cliché** (5 min) - Finish the first half of a cliché in a way nobody would expect
-9. **Reorder the paragraph** (5 min) - Drag shuffled sentences to arrange them in order, then see the original
-
-**Closing** (4 minutes):
-10. **How do you feel now?** (1 min) - Click words to turn them green. Notice if it's different from the start.
-11. **Three gratitudes** (3 min) - Things you're grateful for
 
 ### Other Specialized Classes
 

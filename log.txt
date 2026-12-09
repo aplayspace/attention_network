@@ -53,7 +53,48 @@ All content banks populated with:
 - 7 mad libs paragraphs
 - 20 poems with blanks
 
+### Mood Exercise Simplification (2026-12-09)
+- Created new `renderMood()` function for simplified word chip selection
+- Mood exercises now show **only clickable word chips** (no sentence requirements)
+- Users click chips to select/deselect mood words (can pick multiple)
+- Updated mood UI type from "words" to "mood" for mood-checkin and mood-checkout
+- Updated prompts: "Please select the words that describe how you feel right now."
+
+### Exercise Sequencing & Order Fix (2026-12-09)
+- **Fixed critical bug**: Exercises were appearing in wrong order and duplicating
+- Root cause: `choose()` function applied random filtering even with specific exercise lists
+- Solution: Modified `poolFor()` and `choose()` to preserve class-defined exercise order
+- Result: Guaranteed exercise sequence for mini-micro:
+  - Warmup: intention-micro → mood-checkin → freewrite-5 ✓
+  - Craft: elision-clarity → elision-carve → break-cliche → madlibs → poem-completion → mood-checkout ✓
+  - No more duplicate mood exercises
+
+### Elision-Clarity Redesign (2026-12-09)
+- Changed from multi-line elision-lines UI to single paragraph elision UI
+- Displays **5 wordy sentences as large (24px), centered paragraph**
+- No bullets or carved result display (focus on interaction only)
+- Interaction: Click words to remove them (white-on-white disappearing effect)
+- CSS improvements: Increased font size (19px→24px), padding (16px→32px), centered layout
+
+### Elision Exercise Bugs Fixed (2026-12-09)
+**Bug 1**: elision-clarity showing only 'g' character
+- Root cause: Content stored as string instead of array; pick system treats strings as char arrays
+- Fix: Wrapped elision_clarity_sentences in array
+
+**Bug 2**: elision-carve paragraph displaying twice
+- Root cause: Content appearing in both exBody and renderElision
+- Fix: Updated `makeEx()` to detect elision UIs and add show refs to canvasRefs
+- Result: Content excluded from exBody, only displayed in writezone
+
 ---
 
-Status: ✅ Ready for testing
-Next: Monitor session performance, gather user feedback
+Commits:
+- `aeef621` - Refactor UI for mini-micro writing sessions and clear content for fresh start
+- `dd08c7e` - Simplify mood exercises and fix exercise ordering
+- `b81659a` - Redesign elision-clarity exercise for simplified word removal interaction
+- `bdaeaeb` - Fix exercise sequencing to prevent mood duplication in mini-micro sessions
+- `70e537c` - Fix elision exercises: content loading and duplicate display
+
+Status: ✅ Production Ready
+Features: All exercises tested, full mini-micro session workflow operational
+Next: User testing and feedback collection
