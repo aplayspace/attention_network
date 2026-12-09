@@ -311,6 +311,10 @@ function buildProgram(seed,clsKey){
   const pin=(CFG.pinned||{})[seed];let pool=poolFor(cls,blk,seed);
   if(tagFilter)pool=pool.filter(e=>e.tags&&e.tags.includes(tagFilter));
   if(pin&&pin[blk])return pool.slice(0,n);
+  // If class has specific exercises (not "*"), return them in order
+  const allow=(cls||{})[blk];
+  if(allow&&allow!=='*'&&Array.isArray(allow)&&pool.length>=n)return pool.slice(0,n);
+  // Otherwise, random pick with tag filtering
   const excl=(CFG._meta||{}).tag_exclusions||{},used=new Set(),res=[];
   const avail=()=>pool.filter(e=>{if(!e.tags)return true;return!e.tags.some(tag=>{const ex=excl[tag];return ex&&ex.some(t=>used.has(t))})});
   for(let i=0;i<n&&avail().length;i++){const p=avail(),c=pick(r,p);res.push(c);(c.tags||[]).forEach(t=>used.add(t))}
