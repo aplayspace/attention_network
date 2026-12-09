@@ -43,7 +43,31 @@
     { "time": "20:00", "class": "micro" },
     { "time": "21:00", "class": "micro" },
     { "time": "22:00", "class": "micro" },
-    { "time": "23:00", "class": "micro" }
+    { "time": "23:00", "class": "micro" },
+    { "time": "00:00", "class": "mini-micro" },
+    { "time": "01:00", "class": "mini-micro" },
+    { "time": "02:00", "class": "mini-micro" },
+    { "time": "03:00", "class": "mini-micro" },
+    { "time": "04:00", "class": "mini-micro" },
+    { "time": "05:00", "class": "mini-micro" },
+    { "time": "06:00", "class": "mini-micro" },
+    { "time": "07:00", "class": "mini-micro" },
+    { "time": "08:00", "class": "mini-micro" },
+    { "time": "09:00", "class": "mini-micro" },
+    { "time": "10:00", "class": "mini-micro" },
+    { "time": "11:00", "class": "mini-micro" },
+    { "time": "12:00", "class": "mini-micro" },
+    { "time": "13:00", "class": "mini-micro" },
+    { "time": "14:00", "class": "mini-micro" },
+    { "time": "15:00", "class": "mini-micro" },
+    { "time": "16:00", "class": "mini-micro" },
+    { "time": "17:00", "class": "mini-micro" },
+    { "time": "18:00", "class": "mini-micro" },
+    { "time": "19:00", "class": "mini-micro" },
+    { "time": "20:00", "class": "mini-micro" },
+    { "time": "21:00", "class": "mini-micro" },
+    { "time": "22:00", "class": "mini-micro" },
+    { "time": "23:00", "class": "mini-micro" }
   ],
 
   "classes": {
@@ -77,6 +101,12 @@
       "warmup": ["intention-micro", "mood-checkin", "freewrite-5"],
       "craft": ["elision-clarity", "elision-carve", "break-cliche", "poem-completion", "mood-checkout"],
       "gratitudes": "gratitudes-micro"
+    },
+    "mini-micro": {
+      "name": "Mini-Micro Writing Session",
+      "warmup": ["intention-micro", "mood-checkin", "freewrite-5"],
+      "craft": ["elision-clarity", "elision-carve", "break-cliche", "madlibs", "poem-completion", "mood-checkout"],
+      "gratitudes": "gratitudes-micro"
     }
   },
 
@@ -88,6 +118,11 @@
     "micro": {
       "warmup": { "minutes": [1, 1, 5], "interludes": false },
       "craft": { "minutes": [3, 5, 5, 5, 1], "interludes": false },
+      "gratitudes": { "minutes": [2] }
+    },
+    "mini-micro": {
+      "warmup": { "minutes": [1, 1, 3], "interludes": false },
+      "craft": { "minutes": [3, 3, 3, 3, 5, 1], "interludes": false },
       "gratitudes": { "minutes": [2] }
     }
   },
@@ -105,11 +140,7 @@
       "block": "warmup",
       "title": "Word association",
       "ui": "stream",
-      "tags": ["generative", "unstructured", "freewriting"],
-      "pick": { "seed": "seeds" },
-      "instruction": "<p>Your seed word is below. Type every word, image or memory it sets off, and press Enter after each one. Don't stop to choose.</p>",
-      "show": "chips:seed",
-      "placeholder": "Next association…"
+      "tags": ["generative", "unstructured", "freewriting"]
     },
     {
       "id": "finish-cliche",
@@ -117,11 +148,7 @@
       "title": "Finish the cliché",
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
-      "mode": "inline",
-      "pick": { "starts": "cliche_starts:4" },
-      "instruction": "<p>Finish each one in a way nobody would expect.</p>",
-      "show": "list:starts",
-      "items": "starts"
+      "mode": "inline"
     },
     {
       "id": "change-cliche",
@@ -129,11 +156,7 @@
       "title": "Change the cliché",
       "ui": "lines",
       "tags": ["transformative", "structured", "creative"],
-      "mode": "above",
-      "pick": { "cliches": "cliches:3" },
-      "instruction": "<p>Twist each cliché into something fresh. Keep the shape, change the picture.</p>",
-      "show": "list:cliches",
-      "items": "cliches"
+      "mode": "above"
     },
     {
       "id": "unexpected-endings",
@@ -141,22 +164,14 @@
       "title": "Unexpected endings",
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
-      "mode": "inline",
-      "pick": { "stems": "stems:4" },
-      "instruction": "<p>Finish these sentences in surprising ways. Go for the third idea, not the first.</p>",
-      "show": "list:stems",
-      "items": "stems"
+      "mode": "inline"
     },
     {
       "id": "words-in-sentences",
       "block": "warmup",
       "title": "Put these words in sentences",
       "ui": "words",
-      "tags": ["generative", "structured", "constrained"],
-      "pick": { "words": "word_sets" },
-      "instruction": "<p>Write a sentence for each word. The word lights up when you've used it. Then try all of them in one sentence.</p>",
-      "show": "chips:words",
-      "words": "words"
+      "tags": ["generative", "structured", "constrained"]
     },
     {
       "id": "change-verb",
@@ -164,11 +179,7 @@
       "title": "Change the verb",
       "ui": "lines",
       "tags": ["transformative", "structured", "precision"],
-      "mode": "above",
-      "pick": { "sentences": "flat_sentences:3" },
-      "instruction": "<p>Rewrite each sentence with a stronger, stranger or more exact verb.</p>",
-      "show": "list:sentences",
-      "items": "sentences"
+      "mode": "above"
     },
 
     {
@@ -176,21 +187,14 @@
       "block": "craft",
       "title": "Fill the gaps",
       "ui": "poem",
-      "tags": ["generative", "structured", "creative", "constrained"],
-      "pick": { "poem": "poems" },
-      "instruction": "<p>Write straight into the blanks. Then read it back and change one word so it surprises you.</p>",
-      "show": "pre:poem",
-      "frame": "poem"
+      "tags": ["generative", "structured", "creative", "constrained"]
     },
     {
       "id": "ways-to-say",
       "block": "craft",
       "title": "Ways to say I like you",
       "ui": "stream",
-      "tags": ["generative", "unstructured", "emotional", "freewriting"],
-      "pick": { "person": "people" },
-      "instruction": "<p>Write as many ways as you can to tell {person} that you like them. Choose warm, specific words. Notice how it feels to write them.</p>",
-      "placeholder": "Another way to say it…"
+      "tags": ["generative", "unstructured", "emotional", "freewriting"]
     },
     {
       "id": "rebuild-sentence",
@@ -198,40 +202,28 @@
       "title": "Rebuild the sentence",
       "ui": "lines",
       "tags": ["transformative", "structured", "precision"],
-      "mode": "above",
-      "pick": { "pair": "reverse_pairs" },
-      "instruction": "<p>These bullets came from one well-made sentence. Write the sentence back, three different ways.</p>",
-      "show": "list:pair.bullets",
-      "items": ["Version 1", "Version 2", "Version 3"],
-      "reveal": "pair.original"
+      "mode": "above"
     },
     {
       "id": "bullets-to-prose",
       "block": "craft",
       "title": "Bullets to prose",
       "ui": "text",
-      "tags": ["transformative", "structured", "precision"],
-      "pick": { "notes": "bullet_sets" },
-      "instruction": "<p>Turn these notes into one clear, warm paragraph that a curious friend would enjoy reading.</p>",
-      "show": "list:notes"
+      "tags": ["transformative", "structured", "precision"]
     },
     {
       "id": "voice",
       "block": "craft",
       "title": "Where does voice come from?",
       "ui": "text",
-      "tags": ["analytical", "structured", "transformative"],
-      "pick": { "pair": "style_pairs" },
-      "instruction": "<p>Same content, two voices.</p><pre>A: {pair.a}\n\nB: {pair.b}</pre><p>What makes B sound like a person? Name three things. Then rewrite something of yours in that voice.</p>"
+      "tags": ["analytical", "structured", "transformative"]
     },
     {
       "id": "scientific-voice",
       "block": "craft",
       "title": "Scientific voice",
       "ui": "text",
-      "tags": ["transformative", "structured", "precision"],
-      "pick": { "stiff": "stiff_sentences" },
-      "instruction": "<p>Rewrite this the way Feynman might say it: plain words, exact meaning, no false objectivity, a little warmth.</p><pre>{stiff}</pre><p>Then do the same for one sentence from your own work.</p>"
+      "tags": ["transformative", "structured", "precision"]
     },
 
     {
@@ -239,14 +231,7 @@
       "block": "craft",
       "title": "Restore the poem",
       "ui": "poem",
-      "tags": ["generative", "structured", "creative", "constrained"],
-      "pick": { "poem_data": "real_poems" },
-      "instruction": "<p>Fill in the blanks with your own words. When you're done, you'll see what the poet originally wrote.</p>",
-      "show": "pre:poem_data.blanked",
-      "frame": "poem_data.blanked",
-      "reveal": "poem_data.original",
-      "attribution": "poem_data.attribution",
-      "shareable": true
+      "tags": ["generative", "structured", "creative", "constrained"]
     },
     {
       "id": "opening-lines",
@@ -254,14 +239,7 @@
       "title": "Opening lines",
       "ui": "lines",
       "tags": ["transformative", "structured", "creative"],
-      "mode": "above",
-      "pick": { "opening": "novel_openings" },
-      "instruction": "<p>These words came from a famous opening line. Write your version, then see the original.</p>",
-      "show": "chips:opening.bullets",
-      "items": ["Your opening line"],
-      "reveal": "opening.original",
-      "attribution": "opening.attribution",
-      "shareable": true
+      "mode": "above"
     },
     {
       "id": "elision-sentence",
@@ -269,21 +247,17 @@
       "title": "Cut to the bone",
       "ui": "lines",
       "tags": ["editorial", "structured", "precision"],
-      "mode": "above",
-      "pick": { "wordy": "elision_sentences" },
-      "instruction": "<p>Remove every unnecessary word. Keep the meaning, lose the padding.</p>",
-      "show": "pre:wordy.original",
-      "items": ["Your lean version"]
+      "mode": "above"
     },
     {
       "id": "elision-carve",
       "block": "craft",
-      "title": "Carve a new sentence",
+      "title": "Carve new meaning",
       "ui": "elision",
       "tags": ["editorial", "structured", "creative"],
-      "pick": { "paragraph": "elision_paragraphs" },
-      "instruction": "<p>Click words to white them out. Carve a new sentence or unexpected meaning from what remains.</p>",
-      "show": "elision:paragraph.original",
+      "instruction": "<p>Click on words in the paragraph below to remove words and create new meaning.</p>",
+      "pick": { "para": "elision_carve_paragraphs" },
+      "show": "elision:para",
       "shareable": true
     },
 
@@ -293,8 +267,8 @@
       "title": "Set your intention",
       "ui": "text",
       "tags": ["generative", "unstructured", "emotional"],
-      "instruction": "<p>What do you want from these 30 minutes? Write one sentence that captures it.</p>",
-      "placeholder": "My intention is…"
+      "instruction": "<p>Write a brief sentence about what you hope to get out of this session.</p>",
+      "placeholder": "My intention..."
     },
 
     {
@@ -303,8 +277,6 @@
       "title": "5-minute freewrite",
       "ui": "text",
       "tags": ["unstructured", "freewriting", "generative"],
-      "instruction": "<p><strong>5 minutes:</strong> Write continuously. Don't stop, don't edit, don't go back. What wants to come out?</p>",
-      "placeholder": "Keep going…",
       "timeLimit": 300
     },
 
@@ -314,8 +286,6 @@
       "title": "720-word outdraft",
       "ui": "text",
       "tags": ["unstructured", "freewriting", "generative"],
-      "instruction": "<p>Write continuously for up to 12 minutes. 720 words to the page, or whichever comes first. Don't stop, don't edit, don't go back. What wants to come out?</p>",
-      "placeholder": "Keep going…",
       "wordLimit": 720,
       "timeLimit": 300
     },
@@ -326,10 +296,11 @@
       "title": "Complete the poem",
       "ui": "poem",
       "tags": ["generative", "structured", "creative", "constrained"],
-      "pick": { "poem": "micro_poems" },
-      "instruction": "<p>Fill in the blanks with your own words. Work fast, trust your instincts.</p>",
+      "instruction": "<p>Please fill in the blanks to complete the poem.</p>",
+      "pick": { "poem": "poems_to_complete" },
       "show": "pre:poem",
-      "frame": "poem"
+      "frame": "poem",
+      "shareable": true
     },
 
     {
@@ -338,12 +309,7 @@
       "title": "Paraphrase the opening",
       "ui": "lines",
       "tags": ["transformative", "structured", "precision"],
-      "mode": "inline",
-      "pick": { "openings": "micro_openings:2" },
-      "instruction": "<p>Here are two strong opening sentences. Rewrite each one in your own words, keeping the core idea but changing everything else. Then you'll see the original.</p>",
-      "show": "list:openings",
-      "items": "openings",
-      "reveal": "openings"
+      "mode": "inline"
     },
 
     {
@@ -352,11 +318,7 @@
       "title": "Remove words, keep meaning",
       "ui": "lines",
       "tags": ["editorial", "structured", "precision"],
-      "mode": "above",
-      "pick": { "wordy": "micro_wordy:3" },
-      "instruction": "<p>Remove every unnecessary word from each sentence. Keep the exact meaning. Make it as tight as possible.</p>",
-      "show": "list:wordy",
-      "items": "wordy"
+      "mode": "above"
     },
 
     {
@@ -366,8 +328,8 @@
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
       "mode": "inline",
-      "pick": { "cliches": "cliche_break_starts" },
-      "instruction": "<p>Complete each cliché opening with something unexpected and fresh. The first half is given; complete it in a surprising way.</p>",
+      "instruction": "<p>Please finish the clichés in surprising ways.</p>",
+      "pick": { "cliches": "cliche_break_starts:5" },
       "show": "list:cliches",
       "items": "cliches"
     },
@@ -378,11 +340,7 @@
       "title": "Write the punchline",
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
-      "mode": "inline",
-      "pick": { "setups": "joke_setups:4" },
-      "instruction": "<p>Write a punchline for each setup. Aim for surprise, wit, or absurdity.</p>",
-      "show": "list:setups",
-      "items": "setups"
+      "mode": "inline"
     },
 
     {
@@ -390,9 +348,7 @@
       "block": "craft",
       "title": "If your worry could speak",
       "ui": "text",
-      "tags": ["emotional", "analytical", "generative"],
-      "instruction": "<p>If your worry could speak right now, what would it say? Let it speak in its own voice.</p>",
-      "placeholder": "My worry says…"
+      "tags": ["emotional", "analytical", "generative"]
     },
 
     {
@@ -402,8 +358,8 @@
       "ui": "lines",
       "tags": ["emotional", "structured", "generative"],
       "mode": "inline",
-      "instruction": "<p>Three things you're grateful for:</p>",
-      "items": ["For today", "For this year", "For your life"]
+      "instruction": "<p>Please complete the 3 gratitudes to finish the session.</p>",
+      "items": ["Grateful for today", "Grateful for this week", "Grateful for this year"]
     },
 
     {
@@ -412,8 +368,8 @@
       "title": "Pick your mood",
       "ui": "words",
       "tags": ["emotional", "structured", "generative"],
+      "instruction": "<p>Please select or enter words that describe how you feel.</p>",
       "pick": { "moods": "panas_words:12" },
-      "instruction": "<p>Click a word below to turn it green and anchor your mood. Or type your own mood in the input box. What describes how you feel right now?</p>",
       "show": "chips:moods",
       "words": "moods"
     },
@@ -424,20 +380,9 @@
       "title": "Remove words to clarify",
       "ui": "elision-lines",
       "tags": ["editorial", "structured", "precision"],
-      "pick": { "sentences": "elision_7_sentences" },
-      "instruction": "<p>Click words to remove them. Carve away everything unnecessary from each sentence, leaving only the core meaning as tight and clear as possible.</p>",
+      "instruction": "<p>Remove as many words as you can from the 5 sentences below without losing the meaning.</p>",
+      "pick": { "sentences": "elision_clarity_sentences:5" },
       "show": "elision-lines:sentences"
-    },
-
-    {
-      "id": "elision-carve",
-      "block": "craft",
-      "title": "Carve new meaning",
-      "ui": "elision",
-      "tags": ["editorial", "structured", "creative"],
-      "pick": { "para": "carve_paragraphs" },
-      "instruction": "<p>Click on words to white them out. Carve away words to discover or create a surprising new meaning hidden inside the text.</p>",
-      "show": "elision:para.original"
     },
 
     {
@@ -446,11 +391,7 @@
       "title": "Fill in the gaps",
       "ui": "lines",
       "tags": ["generative", "structured", "creative"],
-      "mode": "above",
-      "pick": { "sentences": "gap_sentences:5" },
-      "instruction": "<p>Complete each sentence by filling in the blanks. Work fast and trust your instincts.</p>",
-      "show": "list:sentences",
-      "items": "sentences"
+      "mode": "above"
     },
 
     {
@@ -458,11 +399,7 @@
       "block": "craft",
       "title": "Reorder the paragraph",
       "ui": "drag",
-      "tags": ["analytical", "structured", "transformative"],
-      "pick": { "para": "paragraphs_to_order" },
-      "instruction": "<p>These 4-5 sentences are from a famous book or article, but they're shuffled. Drag them in the order you think they should go. Then you'll see the original.</p>",
-      "items": "para.shuffled",
-      "reveal": "para.original"
+      "tags": ["analytical", "structured", "transformative"]
     },
 
     {
@@ -471,250 +408,92 @@
       "title": "Pick your mood now",
       "ui": "words",
       "tags": ["emotional", "structured", "generative"],
+      "instruction": "<p>Please select or enter words that describe how you feel.</p>",
       "pick": { "moods": "panas_words:12" },
-      "instruction": "<p>Click a word below to turn it green. What mood describes how you feel now? Notice if it's different from when you started.</p>",
       "show": "chips:moods",
       "words": "moods"
+    },
+
+    {
+      "id": "madlibs",
+      "block": "craft",
+      "title": "Mad Libs",
+      "ui": "poem",
+      "tags": ["generative", "structured", "creative", "constrained"],
+      "instruction": "<p>Please fill in the blanks to complete the paragraph.</p>",
+      "pick": { "paragraph": "madlibs_paragraphs" },
+      "show": "pre:paragraph",
+      "frame": "paragraph",
+      "shareable": true
     }
   ],
 
   "banks": {
-    "seeds": ["harbour","lantern","threshold","salt","orbit","signal","moss","ledger","echo","kite","furnace","tide","compass","static","honey","glacier","needle","archive","fever","meadow","engine","window","pulse","orchard"],
-    "angles": ["Start with what excites you about it.","Start with the problem it solves.","Start with one person who will use it, read it or hear it.","Start with the moment you first thought of it.","Start with the part you are avoiding.","Start with what you would say if a child asked what it is."],
-    "cliche_starts": ["Every cloud has a…","The early bird…","Don’t count your chickens…","A picture is worth…","When in Rome…","Actions speak…","The grass is always…","Curiosity killed…","You can’t judge a book…","Better late than…","It’s not rocket…","Time flies when…","Too many cooks…","Where there’s smoke…"],
-    "cliches": ["Every cloud has a silver lining","The early bird catches the worm","Don’t put all your eggs in one basket","Barking up the wrong tree","The calm before the storm","Light at the end of the tunnel","A needle in a haystack","Break the ice","Burn the midnight oil","Back to the drawing board","Let the cat out of the bag","Bite off more than you can chew"],
-    "stems": ["The data was clean until…","She opened the drawer and found…","Nobody in the lab expected…","On Tuesdays, the river…","The best idea I had this year arrived…","If the experiment fails,…","The coffee machine knows…","Someone once told me…","The map was wrong about…","By the time the bus came,…","The last line of the email said…","Under the floorboards there was…"],
-    "word_sets": [["copper","whisper","algorithm"],["bridge","forgive","decimal"],["velvet","deadline","owl"],["spreadsheet","thunder","grandmother"],["lighthouse","error","marmalade"],["protein","ballroom","apology"],["satellite","moth","receipt"],["glacier","gossip","variable"]],
-    "flat_sentences": ["The results showed a clear pattern.","The wind went through the trees.","She said she would come back.","The model got better over time.","He put the cup on the table.","The team made a decision.","The crowd moved toward the gate.","The light came into the room."],
-    "poems": ["In the morning I am ____,\nby noon a ____ of ____.\nWhat I carry is ____;\nwhat I leave behind is ____.","This city is a ____\nthat ____ when it rains.\nIts people ____ like ____,\nand nobody ____.","I keep a ____ in my pocket\nfor days when ____.\nIt smells of ____\nand sounds like ____.","The question was ____.\nThe answer was ____.\nBetween them, a ____\nwhere I ____."],
-    "people": ["a colleague who helped you this year","a friend you haven’t seen in years","a stranger who was kind to you","your younger self","someone who taught you something","a neighbour"],
-    "reverse_pairs": [
-      {"bullets":["sleep is not idle time","the brain works differently","it sorts the day","keeps what matters","quietly drops the rest"],"original":"Sleep is not the absence of work but a different kind of work: the brain sorts the day, keeps what matters and quietly lets the rest go."},
-      {"bullets":["a good experiment","a carefully asked question","nature can answer only one way"],"original":"A good experiment is a question asked so carefully that nature has only one way to answer."},
-      {"bullets":["the city wakes in stages","bakers first","then buses","then everyone else","who pretend they were up already"],"original":"The city wakes in layers: first the bakers, then the buses, then everyone pretending they were up all along."},
-      {"bullets":["money is a shared story","it only works","while people keep telling it"],"original":"Money is a story we agree to tell together, and it works only for as long as we keep telling it."},
-      {"bullets":["most bugs","are not mysteries","they are assumptions","we forgot making"],"original":"Most bugs are not mysteries; they are assumptions we forgot we made."}
-    ],
-    "bullet_sets": [
-      ["40 participants","phones logged movement for six weeks","people moved less on low-mood days","the effect was strongest in the evening","small sample, so it needs replicating"],
-      ["new café opened on the corner","owner is a retired engineer","built the espresso machine himself","queue every morning by 8","closes when the milk runs out"],
-      ["bees navigate using the sun","they correct for its movement across the day","even on cloudy days","by reading polarised light","a built-in compass and clock"]
-    ],
-    "style_pairs": [
-      {"a":"The meeting was long. Several issues were discussed. A decision was postponed.","b":"We talked for two hours, circled the same three problems, and agreed to decide next week. Nobody looked surprised."},
-      {"a":"The results indicate that the intervention was effective for some participants.","b":"It worked, but not for everyone. For about a third of people, nothing changed at all, and that is the interesting part."}
-    ],
-    "stiff_sentences": ["It has been demonstrated in prior work that a statistically significant association exists between sleep duration and self-reported mood.","The utilisation of mobile sensing methodologies has been increasingly observed across the literature.","It was found that participants exhibited a reduction in engagement over the course of the intervention period.","A paucity of research exists with regard to the longitudinal effects of financial stress on wellbeing."],
-    "real_poems": [
-      {"blanked":"I ____ at the ____ diverged in a ____,\nAnd ____ I could not ____ both\nAnd be one ____,","original":"I looked at the roads diverged in a wood,\nAnd sorry I could not travel both\nAnd be one traveler,","attribution":"Robert Frost, 'The Road Not Taken' (1916)"},
-      {"blanked":"I ____ nobody! Who are ____?\nAre you ____ too?\nThen there's a ____ of us!","original":"I'm nobody! Who are you?\nAre you nobody too?\nThen there's a pair of us!","attribution":"Emily Dickinson, 'I'm Nobody! Who are you?' (c. 1861)"},
-      {"blanked":"The fog ____\non ____ cat ____.\n\nIt ____ looking over ____\nand ____ on ____ ____,","original":"The fog comes\non little cat feet.\n\nIt sits looking over\nharbour and city\non silent haunches,","attribution":"Carl Sandburg, 'Fog' (1916)"},
-      {"blanked":"Do not go ____ into that ____ ____,\n____ age should ____ and ____ at close of ____;","original":"Do not go gentle into that good night,\nOld age should burn and rave at close of day;","attribution":"Dylan Thomas, 'Do not go gentle into that good night' (1951)"},
-      {"blanked":"I ____ a ____ of ____:\nTen ____ ____ in a ____.","original":"I wandered lonely as a cloud\nThat floats on high o'er vales and hills,","attribution":"William Wordsworth, 'I Wandered Lonely as a Cloud' (1807)"}
-    ],
-    "novel_openings": [
-      {"bullets":["woman","understood","single man","in possession","good fortune","must be","in want","of a wife"],"original":"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.","attribution":"Jane Austen, Pride and Prejudice (1813)"},
-      {"bullets":["happy families","all alike","every unhappy family","unhappy","in its own way"],"original":"All happy families are alike; each unhappy family is unhappy in its own way.","attribution":"Leo Tolstoy, Anna Karenina (1878)"},
-      {"bullets":["best of times","worst of times","age of wisdom","age of foolishness"],"original":"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.","attribution":"Charles Dickens, A Tale of Two Cities (1859)"},
-      {"bullets":["older man","loved","before","everything else"],"original":"He was an old man who fished alone in a skiff in the Gulf Stream and he had gone eighty-four days now without taking a fish.","attribution":"Ernest Hemingway, The Old Man and the Sea (1952)"},
-      {"bullets":["call me","by a name"],"original":"Call me Ishmael.","attribution":"Herman Melville, Moby-Dick (1851)"}
-    ],
-    "elision_sentences": [
-      {"original":"It is my personal belief and opinion that we should probably consider the possibility of potentially implementing this new feature at some point in the relatively near future, depending on available resources and stakeholder buy-in."},
-      {"original":"The data, which was collected over a period of approximately six months from various different sources, clearly demonstrates and shows that there is a strong correlation between the two variables that we have been examining and studying."},
-      {"original":"In order to be able to successfully complete this project in a timely manner, it will be absolutely necessary and essential for all team members to actively participate and contribute their fair share of effort and work."},
-      {"original":"What I'm trying to say is that the main point that I want to make here is that good writing requires you to cut out all the extra unnecessary words that don't add value or meaning to what you're trying to communicate to your readers."}
-    ],
-    "elision_paragraphs": [
-      {"original":"In the modern digital age of today, it has become increasingly apparent and clear to many observers and commentators that the proliferation and widespread adoption of social media platforms and technologies has fundamentally and profoundly transformed the basic nature and character of human communication and interpersonal interaction in ways that are both significant and meaningful, though the long-term implications and consequences of these changes remain uncertain and unclear."},
-      {"original":"The purpose of this study was to investigate and examine whether there exists a relationship or connection between sleep quality and academic performance among college students. Previous research has suggested and indicated that students who get adequate amounts of sleep tend to perform better on tests and exams. Our findings seem to support and confirm this hypothesis."},
-      {"original":"It is important to note and remember that writing is not simply or merely about putting words on a page or screen. Rather, it is about communicating ideas and thoughts in a clear and precise manner that your readers and audience can easily understand and comprehend without confusion or ambiguity."}
-    ],
-
-    "carve_paragraphs": [
-      {"original":"She stood at the edge of the platform watching the trains arrive and depart with their inevitable precision, each one carrying away someone else's future while hers remained suspended in the grey afternoon light of endless waiting."},
-      {"original":"The old house held its secrets behind locked doors and boarded windows, its stories trapped in the creaking floorboards and faded wallpaper, waiting for someone brave enough to listen to what the silence had been keeping."},
-      {"original":"He had spent so many years building walls that he forgot the difference between protection and prison, between safety and sorrow, between keeping people out and keeping himself in."},
-      {"original":"The book sat unopened on the shelf gathering dust like so many other abandoned promises, its pages filled with possibilities that would never become memories because she had chosen fear over curiosity."},
-      {"original":"Time moved differently in the garden where nothing changed but everything grew, where the seasons arrived quietly without fanfare and left the same way, teaching patience to anyone willing to pay attention."}
-    ],
-
-    "micro_poems": [
-      "The day began ____,\nturned ____ by noon,\nand ended ____.\nI kept ____ the whole time.",
-      "If I had one word\nto describe this moment,\nit would be ____.\nBut what I really mean is ____.",
-      "The thing nobody tells you\nabout ____ is that it's also ____.\nI learned this when ____.",
-      "____ is what happens\nwhen you stop looking for ____\nand start paying attention to ____."
-    ],
-
-    "micro_openings": [
-      "The only way to do great work is to love what you do.",
-      "We are what we repeatedly do; excellence is not an act but a habit.",
-      "The secret to getting ahead is getting started.",
-      "You don't have to see the whole staircase, just take the first step.",
-      "The best time to plant a tree was 20 years ago; the second best time is now.",
-      "Everything you want is on the other side of fear.",
-      "The mind is everything; what you think, you become.",
-      "Do not wait to strike till the iron is hot, but make it hot by striking."
-    ],
-
-    "micro_wordy": [
-      "In my own personal opinion, I believe that the implementation of new technologies in our educational systems would perhaps be beneficial and advantageous to students who are trying to improve their learning outcomes.",
-      "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
-      "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
-      "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
-      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
-      "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead of us."
-    ],
-
-    "micro_wordy_pairs": [
-      {
-        "original": "In my own personal opinion, I believe that the implementation of new technologies in our educational systems would perhaps be beneficial and advantageous to students who are trying to improve their learning outcomes.",
-        "streamlined": "New technologies in education improve student learning outcomes."
-      },
-      {
-        "original": "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
-        "streamlined": "Regular exercise improves mental health."
-      },
-      {
-        "original": "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
-        "streamlined": "Consistent routines help us reach our potential."
-      },
-      {
-        "original": "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
-        "streamlined": "Unexpected circumstances delayed the project."
-      },
-      {
-        "original": "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
-        "streamlined": "Good writing cuts unnecessary words."
-      }
-    ],
-
-    "micro_cliches": [
-      "Silence is golden, but only when…",
-      "The calm before the storm always…",
-      "When all is said and done, what actually…",
-      "No pain, no gain, unless…",
-      "What doesn't kill you makes you…",
-      "The light at the end of the tunnel turns out to be…",
-      "Better late than never, but sometimes…",
-      "What goes up must come down, though occasionally…"
-    ],
-
-    "joke_setups": [
-      "A writer walks into a coffee shop and orders a latte. The barista asks, 'What's the story with that order?' The writer says,",
-      "A person gets into an Uber and the driver asks, 'Where are you headed?' They answer,",
-      "An alarm goes off at 6 AM and the person who set it thinks,",
-      "Someone opens their email and sees 47 unread messages. They turn to their screen and say,",
-      "A book falls off a shelf in the library. The librarian looks at it and sighs,",
-      "A stranger sits down next to you on the train. You look at them and think,",
-      "The doctor says, 'I have good news and bad news.' The patient says,",
-      "Someone asks, 'What's the secret to happiness?' You laugh and say,"
-    ],
-
-    "feelings_words": [
-      "curious", "energized", "calm", "overwhelmed", "focused", "scattered", "hopeful", "anxious",
-      "clear", "confused", "open", "guarded", "brave", "tentative", "quiet", "buzzing",
-      "grounded", "floating", "sharp", "soft", "restless", "settled", "wild", "steady"
-    ],
-
-    "wordy_clarity": [
-      "In my own personal opinion, I believe that the implementation of new technologies in our educational systems would perhaps be beneficial and advantageous to students.",
-      "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
-      "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
-      "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
-      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers."
-    ],
-
-    "wordy_twist": [
-      "The quick brown fox jumped over the lazy sleeping dog in the meadow.",
-      "She walked through the dark forest and found a shining light at the end.",
-      "He spoke softly to himself while standing alone in the crowded room.",
-      "The old book told a story about young people discovering ancient mysteries.",
-      "They waited patiently for a moment that never came but always returned."
-    ],
-
-    "gap_sentences": [
-      "The best part of waking up is ____.",
-      "If I could only eat one food for the rest of my life, it would be ____.",
-      "The thing I wish more people understood about me is ____.",
-      "When I'm ____, I always want to ____.",
-      "The most surprising thing I learned this year was that ____."
-    ],
-
-    "paragraphs_to_order": [
-      {
-        "shuffled": [
-          "Yet something in his manner suggested he expected this outcome.",
-          "The old scientist had spent forty years preparing for this moment.",
-          "When the results appeared on the screen, everyone gasped.",
-          "No one spoke for a long time.",
-          "Then, slowly, he began to smile."
-        ],
-        "original": "The old scientist had spent forty years preparing for this moment. When the results appeared on the screen, everyone gasped. Yet something in his manner suggested he expected this outcome. No one spoke for a long time. Then, slowly, he began to smile."
-      },
-      {
-        "shuffled": [
-          "She turned the key and heard it click.",
-          "The house had been empty for three years.",
-          "Light poured through the dusty windows.",
-          "Everything was exactly as she remembered.",
-          "Nothing had changed, yet everything felt different."
-        ],
-        "original": "The house had been empty for three years. She turned the key and heard it click. Light poured through the dusty windows. Everything was exactly as she remembered. Nothing had changed, yet everything felt different."
-      },
-      {
-        "shuffled": [
-          "His grandfather had warned him about this.",
-          "Now he understood what that meant.",
-          "The path forked in two directions.",
-          "He had always wondered which way to go.",
-          "But there was no going back now."
-        ],
-        "original": "His grandfather had warned him about this. The path forked in two directions. He had always wondered which way to go. But there was no going back now. Now he understood what that meant."
-      },
-      {
-        "shuffled": [
-          "It was not what anyone expected.",
-          "The letter arrived on a Tuesday morning.",
-          "Her hands trembled as she opened it.",
-          "Inside were words she had waited ten years to read.",
-          "Everything changed in that moment."
-        ],
-        "original": "The letter arrived on a Tuesday morning. Her hands trembled as she opened it. Inside were words she had waited ten years to read. It was not what anyone expected. Everything changed in that moment."
-      },
-      {
-        "shuffled": [
-          "By then, it was too late to change anything.",
-          "She realized the truth only after she had spoken.",
-          "The room fell silent.",
-          "Everyone stared at her.",
-          "What she had said could not be unsaid."
-        ],
-        "original": "She realized the truth only after she had spoken. The room fell silent. Everyone stared at her. By then, it was too late to change anything. What she had said could not be unsaid."
-      }
-    ],
-
     "panas_words": [
       "interested", "distressed", "excited", "upset", "strong", "guilty", "scared", "hostile", "enthusiastic", "proud",
       "irritable", "alert", "ashamed", "inspired", "nervous", "determined", "attentive", "jittery", "active", "afraid"
     ],
-
-    "elision_7_sentences": [
+    "elision_clarity_sentences": [
       "In my own personal opinion, I believe that the implementation of new technologies would perhaps be beneficial and advantageous to students.",
       "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
       "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
       "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
-      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say.",
+      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
       "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead.",
-      "In the modern digital age of today, it has become increasingly apparent and clear that the widespread adoption of social media has fundamentally transformed human communication."
+      "In the modern digital age of today, it has become increasingly apparent and clear that the widespread adoption of social media has fundamentally transformed human communication.",
+      "It is important to note and remember that writing is not simply or merely about putting words on a page or screen but about communicating ideas clearly.",
+      "By and large, it can be said that most people who are successful have the common trait of persistence and dedication to their chosen pursuits and goals.",
+      "The fact of the matter is that in the vast majority of cases, the simplest and most direct solution is often the one that works the very best and most effectively."
     ],
-
+    "elision_carve_paragraphs": [
+      "She stood at the edge of the platform watching the trains arrive and depart with their inevitable precision, each one carrying away someone else's future while hers remained suspended in the grey afternoon light of endless waiting.",
+      "The old house held its secrets behind locked doors and boarded windows, its stories trapped in the creaking floorboards and faded wallpaper, waiting for someone brave enough to listen to what the silence had been keeping.",
+      "He had spent so many years building walls that he forgot the difference between protection and prison, between safety and sorrow, between keeping people out and keeping himself in.",
+      "The book sat unopened on the shelf gathering dust like so many other abandoned promises, its pages filled with possibilities that would never become memories because she had chosen fear over curiosity.",
+      "Time moved differently in the garden where nothing changed but everything grew, where the seasons arrived quietly without fanfare and left the same way, teaching patience to anyone willing to pay attention."
+    ],
     "cliche_break_starts": [
-      "There's no place like _______",
-      "There's no such thing as _______",
-      "There's no time like _______",
-      "There's no way to _______",
-      "There's no better feeling than _______"
+      "There's no place like",
+      "There's no such thing as",
+      "There's no time like",
+      "There's no way to",
+      "There's no better feeling than",
+      "There's no such word as",
+      "There's no use crying over",
+      "There's no business like",
+      "There's no question that",
+      "There's no doubt in my mind"
+    ],
+    "madlibs_paragraphs": [
+      "The ____ morning light filtered through the ____ windows as she sat with her ____ cup of ____. Outside, the ____ trees swayed in the ____ breeze, and somewhere in the distance, a ____ bird sang its ____ song.",
+      "He walked into the ____ room carrying a ____ package. His ____ expression suggested something unexpected lay inside. The others gathered around, their ____ eyes fixed on his ____. What could be so ____ that he looked both ____ and afraid?",
+      "The old library smelled of ____ and ____. Dust particles danced in the ____ from the tall ____. She ran her ____ fingers along the spines of countless ____ books, each one holding ____ stories waiting to be discovered.",
+      "If I could choose any ____ to visit, I would go somewhere ____. Maybe a ____ beach with ____ sand, or a ____ mountain covered in ____. I'd bring my ____ and spend the days writing about everything I saw.",
+      "The ____ table was set for dinner with ____ plates and ____ napkins. Everyone sat down ____, waiting for the ____ course to arrive. When it finally came, the ____ aroma filled the entire ____, and the conversation became ____ for a moment.",
+      "She had always dreamed of becoming a ____. Even as a ____ child, she would ____ for hours, imagining herself doing ____. Years of ____ and ____ finally paid off when she landed her ____ role in that ____ film.",
+      "The ____ conference room fell silent as the CEO walked in with a ____ expression. Everyone knew something ____ was about to happen. She cleared her ____ and began to speak about the company's ____ future and their ____ goals for the next year."
+    ],
+    "poems_to_complete": [
+      "\"Hope\" is the ____ with feathers\nPerched in the ____ and sings\nThe tune without the ____\nAnd never stops at all.",
+      "Because I could not ____ for Death,\nHe kindly stopped for ____.\nThe Carriage held but just ____ and me,\nAnd ____ of Eternity.",
+      "Two roads diverged in a ____ wood,\nAnd sorry I could not travel ____,\nI took the one less traveled ____,\nAnd that has made all the ____.",
+      "O Captain! my Captain! our fearful ____ is done,\nThe ship has weather'd every ____,\nThe prize we sought is ____ ,\nThe port is near, the bells I ____.",
+      "The world is ____ with the glory of God,\nIt will flame out like shining from ____.\nBut though the last lights off the ____ go,\nOh, the ____ will never burn out in me.",
+      "In the ____ garden where nothing changed,\nBut everything grew and time moved ____,\nThe seasons arrived without ____ ,\nAnd left the same ____, teaching patience to those who waited.",
+      "She walks through the ____ with ancient eyes,\nCarrying stories the world will never ____,\nHer hands have touched ____ things,\nHer heart has loved and ____ in silence.",
+      "The morning comes on ____ feet,\nBringing light to places dark and ____,\nIt asks no ____ for its arrival,\nJust ____ on, as mornings always do.",
+      "I have counted all the ____ I might have said,\nStored them like pressed ____ between the pages,\nEach one holds a ____ I could not speak,\nA ____ I might have chosen differently.",
+      "The river ____ no memory of yesterday,\nIt carries only what flows ____ it,\nSo ____ me learn to let go,\nAnd move forward like ____ finding the sea.",
+      "In the ____ of a sleeping city,\nStars keep their ancient ____,\nWhispering ____ only the wind understands,\nAbout ____ that happen when no one is watching.",
+      "She planted ____ that would bloom someday,\nIn soil she might never see ____,\nTrusting that someone would ____ their beauty,\nAnd ____ her name among the flowers.",
+      "The pages of old books hold the ____ of a thousand voices,\nWhispering ____ from ages long past,\nIf you listen ____ enough, you might hear them,\nTelling ____ their own hearts could not forget.",
+      "Love is ____ like morning coffee,\nWarm and ____ on a cold day,\nIt asks nothing but ____ presence beside it,\nAnd ____ to wake you gently each dawn.",
+      "What we ____ is what we become,\nEach ____ we choose shapes tomorrow,\nSo choose with ____ and choose with care,\nFor choices bloom into the ____ we inhabit.",
+      "The silence between us speaks ____ than words,\nIt holds the ____ we could not say,\nIt carries the ____ of thousand unfinished sentences,\nAnd ____ we will never fully understand.",
+      "I am a ____ of this moment,\nA ____ passing through eternity,\nBut in this instant, I am ____ ,\nAnd that is enough to ____ my soul.",
+      "The mirror shows me ____ I have become,\nBut it cannot show me what I ____ ,\nIt reflects only what is ____,\nNot all the ____ that live inside.",
+      "Time moves in ____ circles here,\nWhere yesterday meets ____ in a dance,\nAnd what was lost might be ____ again,\nIn some forgotten ____ of memory.",
+      "To be human is to ____ endlessly,\nTo reach for ____ just beyond our grasp,\nTo fail and try and fail ____,\nAnd find beauty in the ____ itself."
     ]
   }
 }

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Writing Circuit</title>
-<meta name="description" content="A 90-minute writing class that departs at 10:00 and 14:00, Irish time. Step on wherever it is. Your writing never leaves your device.">
-<meta property="og:title" content="The Writing Circuit">
-<meta property="og:description" content="A timetabled writing class. Departs 10:00 and 14:00, Irish time. Your writing never leaves your device.">
+<title>Mini-Micro Writing Sessions</title>
+<meta name="description" content="A 25-minute writing session that departs every hour, Irish time. Step on whenever you're ready. Your writing never leaves your device.">
+<meta property="og:title" content="Mini-Micro Writing Sessions">
+<meta property="og:description" content="25-minute hourly writing sessions, Irish time. Your writing never leaves your device.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 20v13l8 5' stroke='%23e0362c' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,20 +180,14 @@ textarea{flex:1;min-height:220px}
 
 <div id="lobby">
   <section class="band"><div class="wrap">
-    <h1>The Writing Circuit</h1>
-    <p class="lede">A 60-minute writing class that departs at 10:00 and 14:00, Irish time. Step on wherever it is. Everyone on the same departure gets the same prompts at the same moment, wherever they are sitting.</p>
+    <h1>Mini-Micro Writing Sessions</h1>
+    <p class="lede">A 25-minute writing session that departs every hour (00:00–23:00 Irish time). Step on whenever you're ready. Everyone on the same departure gets the same prompts at the same moment.</p>
     <div class="board" id="board" aria-live="polite"></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap grid3">
     <div class="panel">
-      <h2>How are you writing?</h2>
-      <label class="tg"><input type="checkbox" id="optHand"><span>By hand<small>The screen keeps time and shows prompts. You log your counts at the end.</small></span></label>
-      <label class="tg"><input type="checkbox" id="optVenue"><span>Venue screen<small>Big prompts and clock for a projector or TV in a café, library or classroom.</small></span></label>
-    </div>
-    <div class="panel">
       <h2>Practice run</h2>
       <p>Start a full session now, on its own private clock. Speed it up to walk the whole route quickly.</p>
-      <select id="pclass" aria-label="Class"></select>
       <select id="speed" aria-label="Practice speed"><option value="1" selected>Real time</option><option value="10">10× faster</option><option value="30">30× faster</option></select>
       <button class="btn" id="practice">Start practice</button>
     </div>
@@ -261,10 +255,8 @@ textarea{flex:1;min-height:220px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const BLOCKS=[{k:'arrive',n:'Set intention',m:5},{k:'p1',n:'Part 1: structured exercises',m:20},{k:'i1',n:'Break',m:5,i:1},{k:'p2',n:'Part 2: unstructured writing',m:25},{k:'i2',n:'Break',m:2,i:1},{k:'close',n:'Close with gratitudes',m:3}];
-const TOTAL=3600;
-const MICRO_BLOCKS=[{k:'arrive',n:'Set intention',m:1},{k:'p1',n:'Warmup: freewrite',m:6},{k:'p2',n:'Craft: elision & carving',m:18},{k:'close',n:'Close with gratitudes',m:2}];
-const MICRO_TOTAL=1680;
+const BLOCKS=[{k:'arrive',n:'Set intention',m:1},{k:'p1',n:'Warmup exercises',m:5},{k:'p2',n:'Craft exercises',m:16},{k:'close',n:'Close with gratitudes',m:3}];
+const TOTAL=1500;
 
 /* storage, kept on this device only */
 const mem={};
@@ -321,7 +313,7 @@ function buildProgram(seed,clsKey){
   for(let i=0;i<n&&avail().length;i++){const p=avail(),c=pick(r,p);res.push(c);(c.tags||[]).forEach(t=>used.add(t))}
   return res;
  };
- const isMicro=clsKey==='micro';
+ const isMicro=clsKey==='micro'||clsKey==='mini-micro';
  if(!isMicro){
   add('arrive',{t:'Set an intention',b:'<p>Settle in. Get your coffee. In one or two lines: what are you bringing today? A project, a question, a feeling.</p>'},5);
  }
@@ -359,9 +351,6 @@ function blockAt(t){let a=0;for(const b of BLOCKS){if(t<a+b.m*60)return{b,start:
 
 let S=null,lastEx=null,ac=null,anim=null;
 const opts=store.get('wc:opts')||{hand:false,venue:false};
-$('optHand').checked=opts.hand;$('optVenue').checked=opts.venue;
-$('optHand').onchange=e=>{opts.hand=e.target.checked;store.set('wc:opts',opts)};
-$('optVenue').onchange=e=>{opts.venue=e.target.checked;store.set('wc:opts',opts)};
 
 /* lobby */
 {let a=0;$('route').innerHTML=BLOCKS.map(b=>{const t=a;a+=b.m*60;return`<li><span class="t">${mmss(t).replace(/:00$/,'')}′</span><span>${b.n}</span><span class="m">${b.m} min</span></li>`}).join('')}
@@ -377,20 +366,20 @@ let lastBoard='';
 function renderBoard(){
  const allRows=boardRows();
  // Filter to show only upcoming and current sessions (hide departed ones)
- // Then show next 3-4 sessions
+ // Then show next 3 sessions
  const upcomingRows=allRows.filter(r=>r.t<TOTAL);
- const displayRows=upcomingRows.slice(0,4);
+ const displayRows=upcomingRows.slice(0,3);
  const html=displayRows.map(r=>{
   let cls='',st,act='';
   if(r.t>=TOTAL){cls='gone';st='Departed · arrived '+(r.label==='10:00'?'11:00':'15:00')}
   else if(r.t>=0){const k=blockAt(r.t);cls='live';st=`Running now · ${k.b.n} · ${mmss(k.start+k.b.m*60-r.t)} left in block`;act=`<button class="btn red" data-join="${r.id}" data-dep="${r.label}">Step on</button>`}
   else if(r.t>-900){st='Boarding · departs in '+mmss(-r.t);act=`<button class="btn" data-join="${r.id}" data-dep="${r.label}">Wait on platform</button>`}
   else st='Departs in '+hm(-r.t);
-  return`<div class="row ${cls}"><div class="time">${r.label}</div><div class="dest"><b>${r.day} · ${esc(r.name)}</b><span>${st}</span></div><div class="act">${act||'<span class="tag">60 min</span>'}</div></div>`}).join('');
+  return`<div class="row ${cls}"><div class="time">${r.label}</div><div class="dest"><b>${r.day} · ${esc(r.name)}</b><span>${st}</span></div><div class="act">${act||'<span class="tag">25 min</span>'}</div></div>`}).join('');
  if(html!==lastBoard){lastBoard=html;$('board').innerHTML=html}
 }
 $('board').onclick=e=>{const b=e.target.closest('[data-join]');if(!b)return;const dep=deps().find(x=>x.label===b.dataset.dep);start({id:b.dataset.join,live:true,depSec:dep.sec,label:b.dataset.dep,cls:dep.cls})};
-$('practice').onclick=()=>{const sp=+$('speed').value;if(!CFG)return;start({id:'practice-'+Date.now(),live:false,t0:Date.now(),speed:sp,cls:$('pclass').value,label:'Practice'+(sp>1?` (${sp}×)`:'')})};
+$('practice').onclick=()=>{const sp=+$('speed').value;if(!CFG)return;start({id:'practice-'+Date.now(),live:false,t0:Date.now(),speed:sp,cls:'mini-micro',label:'Practice'+(sp>1?` (${sp}×)`:'')})};
 function renderGallery(){
  const gallery=store.get('wc:gallery')||[];
  if(!gallery.length){$('galleryPanel').hidden=true;return}
@@ -501,8 +490,8 @@ function renderEx(x){
  $('shareBtn').hidden=!x.shareable;$('shareBtn').onclick=()=>shareToGallery(x.id);
  const z=$('writezone');z.className='writezone'+(x.ui?' canvas':'');
  if(opts.hand){z.innerHTML='<div class="hand">Write on paper for this one. The clock keeps time; you’ll log your counts at the end.</div>';return}
- if(x.kind==='grat'){z.innerHTML='<div class="gr">'+['Today','Last week','This year'].map((l,i)=>`<div><label for="g${i}">${l}</label><input class="gin" id="g${i}" autocomplete="off"></div>`).join('')+'</div>';
-  [0,1,2].forEach(i=>{const el=$('g'+i);el.value=S.data[x.id+'-'+i]||'';el.oninput=()=>{S.data[x.id+'-'+i]=el.value;save();counts()}});chain(z)}
+ if(x.kind==='grat'){const labels=x.items||['Today','Last week','This year'];z.innerHTML='<div class="gr">'+labels.map((l,i)=>`<div><label for="g${i}">${l}</label><input class="gin" id="g${i}" autocomplete="off"></div>`).join('')+'</div>';
+  labels.forEach((_,i)=>{const el=$('g'+i);el.value=S.data[x.id+'-'+i]||'';el.oninput=()=>{S.data[x.id+'-'+i]=el.value;save();counts()}});chain(z)}
  else if(x.ui==='lines')renderLines(z,x);
  else if(x.ui==='words')renderWords(z,x);
  else if(x.ui==='poem')renderPoem(z,x);
@@ -529,8 +518,7 @@ function shareToGallery(x){
  store.set('wc:gallery',gallery);
  alert('Added to your gallery!');
 }
-function modeBtn(){const b=$('modeBtn');b.hidden=!(opts.venue||opts.hand);b.textContent=opts.venue?'Venue screen is on · switch to writing':'Writing by hand · switch to typing'}
-$('modeBtn').onclick=()=>{opts.venue=false;opts.hand=false;store.set('wc:opts',opts);$('optHand').checked=$('optVenue').checked=false;document.body.classList.remove('venue');lastEx=null;tick()};
+function modeBtn(){const b=$('modeBtn');b.hidden=true}
 function counts(){if(!S)return;modeBtn();let w=0;for(const k in S.data)if(!/-\d$/.test(k))w+=words(S.data[k]);$('wc').textContent=opts.hand?'Writing by hand':`${w} words this session · saved on this device`}
 let lastPing=0;
 function tick(){
@@ -551,8 +539,8 @@ function tick(){
  $('exLeft').textContent=mmss(left);$('exLeft').classList.toggle('soon',left<30);
  const inBlock=S.ex.filter(e=>e.k===x.k);
  $('exOf').textContent=inBlock.length>1?`exercise ${inBlock.indexOf(x)+1} of ${inBlock.length} · ${x.dur/60} min`:`${x.dur/60} min`;
- // For micro sessions, hide the block timer to avoid distraction
- $('blockLeft').textContent=S.cls==='micro'?'':`${mmss(k.start+k.b.m*60-t)} left in ${k.b.n.toLowerCase()}`;
+ // For micro and mini-micro sessions, hide the block timer to avoid distraction
+ $('blockLeft').textContent=S.cls==='micro'||S.cls==='mini-micro'?'':`${mmss(k.start+k.b.m*60-t)} left in ${k.b.n.toLowerCase()}`;
  $('railNow').textContent=k.b.n;
  if(S.live){const pc=getParticipants();$('railCount').textContent=pc===1?'1 active session':''+pc+' active sessions'}else{$('railCount').textContent=''}
  if(x.rv&&left<120&&$('reveal').hidden){$('reveal').innerHTML='<b>The original</b><pre>'+esc(x.rv)+'</pre>'+(x.attr?'<p class="attribution">— '+esc(x.attr)+'</p>':'');$('reveal').hidden=false}
@@ -603,12 +591,12 @@ function finish(){
  const total=per.reduce((a,b)=>a+b.w,0);
  const done=s.ex.filter(e=>e.kind==='write'&&words(s.data[e.id])>0).length;
  const gx=s.ex.find(e=>e.kind==='grat'),grat=[0,1,2].filter(i=>(s.data[gx.id+'-'+i]||'').trim()).length;
- const draw=(w,g)=>{$('stats').innerHTML=[[w,'words written'],[opts.hand?'—':done,'exercises with writing'],[g,'gratitudes'],['90','minutes on the clock']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')};
+ const draw=(w,g)=>{$('stats').innerHTML=[[w,'words written'],[opts.hand?'—':done,'exercises with writing'],[g,'gratitudes'],[Math.round(TOTAL/60),'minutes on the clock']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')};
  $('handin').hidden=!opts.hand;
  if(opts.hand){const upd=()=>draw(+$('hWords').value||0,Math.min(3,+$('hGrat').value||0));$('hWords').oninput=$('hGrat').oninput=upd;$('hWords').value='';$('hGrat').value='';upd();$('bars').innerHTML=''}
  else{draw(total,grat);const mx=Math.max(1,...per.map(p=>p.w));$('bars').innerHTML=per.map(p=>`<div class="bar"><span>${p.n}</span><span class="tr"><i style="width:${p.w/mx*100}%"></i></span><span class="v">${p.w}</span></div>`).join('')}
- const md=[`# The Writing Circuit · ${s.label}`,`Session ${s.id}`,''];
- s.ex.forEach(e=>{if(e.kind==='interlude')return;const txt=e.kind==='grat'?['Today','Last week','This year'].map((l,i)=>`- ${l}: ${s.data[e.id+'-'+i]||''}`).join('\n'):exText(e,s.data[e.id]);const has=e.kind==='grat'?[0,1,2].some(i=>(s.data[e.id+'-'+i]||'').trim()):words(s.data[e.id])>0;if(has)md.push(`## ${e.t}`,'',txt,'')});
+ const md=[`# Your Writing Session · ${s.label}`,`Session ${s.id}`,''];
+ s.ex.forEach(e=>{if(e.kind==='interlude')return;const txt=e.kind==='grat'?((e.items||['Today','Last week','This year']).map((l,i)=>`- ${l}: ${s.data[e.id+'-'+i]||''}`).join('\n')):exText(e,s.data[e.id]);const has=e.kind==='grat'?[0,1,2].some(i=>(s.data[e.id+'-'+i]||'').trim()):words(s.data[e.id])>0;if(has)md.push(`## ${e.t}`,'',txt,'')});
  const text=md.join('\n');
  $('copyBox').hidden=true;$('copyNote').textContent='';
  $('copyMd').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('copyNote').textContent='Copied as Markdown.'}catch(e){$('copyBox').value=text;$('copyBox').hidden=false;$('copyBox').select();$('copyNote').textContent='Select all and copy from the box below.'}};
@@ -618,10 +606,7 @@ function finish(){
 }
 $('toLobby').onclick=()=>{show('lobby');renderBoard();renderGallery()};
 
-fetch('exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(c=>{CFG=c;
- $('pclass').innerHTML=Object.entries(CFG.classes||{}).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name||k)}</option>`).join('');
- $('pclass').value='micro';
- renderBoard();renderGallery()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn\'t load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
+fetch('exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(c=>{CFG=c;renderBoard();renderGallery()}).catch(e=>{$('board').innerHTML='<div class="row"><div class="dest"><b>Couldn\'t load exercises.json</b><span>Check the file is next to index.html and is valid JSON. If you opened index.html straight from your computer, run a local server instead (see the README).</span></div></div>'});
 setInterval(tick,250);
 }
 </script>
