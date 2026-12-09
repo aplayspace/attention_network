@@ -377,11 +377,11 @@
       "id": "elision-clarity",
       "block": "craft",
       "title": "Remove words to clarify",
-      "ui": "elision-lines",
+      "ui": "elision",
       "tags": ["editorial", "structured", "precision"],
-      "instruction": "<p>Remove as many words as you can from the 5 sentences below without losing the meaning.</p>",
-      "pick": { "sentences": "elision_clarity_sentences:5" },
-      "show": "elision-lines:sentences"
+      "instruction": "<p>Remove as many words as you can from the sentences below without losing the meaning. Click words to remove them.</p>",
+      "pick": { "para": "elision_clarity_sentences" },
+      "show": "elision:para"
     },
 
     {
@@ -431,18 +431,7 @@
       "interested", "distressed", "excited", "upset", "strong", "guilty", "scared", "hostile", "enthusiastic", "proud",
       "irritable", "alert", "ashamed", "inspired", "nervous", "determined", "attentive", "jittery", "active", "afraid"
     ],
-    "elision_clarity_sentences": [
-      "In my own personal opinion, I believe that the implementation of new technologies would perhaps be beneficial and advantageous to students.",
-      "The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health.",
-      "It is my considered view that one should strive to maintain a consistent and regular routine in order to achieve optimal results and reach one's fullest potential.",
-      "Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
-      "What I'm trying to communicate is that good writing requires you to cut out all the unnecessary extra words that add nothing of value to what you're trying to say to your readers.",
-      "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead.",
-      "In the modern digital age of today, it has become increasingly apparent and clear that the widespread adoption of social media has fundamentally transformed human communication.",
-      "It is important to note and remember that writing is not simply or merely about putting words on a page or screen but about communicating ideas clearly.",
-      "By and large, it can be said that most people who are successful have the common trait of persistence and dedication to their chosen pursuits and goals.",
-      "The fact of the matter is that in the vast majority of cases, the simplest and most direct solution is often the one that works the very best and most effectively."
-    ],
+    "elision_clarity_sentences": "The question that we must ask ourselves at this point in time is whether or not we have done enough to properly prepare for the challenges that lie ahead. The fact of the matter is that in the vast majority of cases, the simplest and most direct solution is often the one that works the very best and most effectively. The research data that was collected from multiple sources over a long period of time clearly indicates and demonstrates that there is a strong relationship between regular exercise and improved mental health. By and large, it can be said that most people who are successful have the common trait of persistence and dedication to their chosen pursuits and goals. Due to the fact that unexpected circumstances arose, we found ourselves in a situation where we were unable to complete the project on schedule as originally planned.",
     "elision_carve_paragraphs": [
       "She stood at the edge of the platform watching the trains arrive and depart with their inevitable precision, each one carrying away someone else's future while hers remained suspended in the grey afternoon light of endless waiting.",
       "The old house held its secrets behind locked doors and boarded windows, its stories trapped in the creaking floorboards and faded wallpaper, waiting for someone brave enough to listen to what the silence had been keeping.",

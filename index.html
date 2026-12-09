@@ -117,7 +117,7 @@ textarea{flex:1;min-height:220px}
 .sin input{flex:1;font:19px Newsreader,Georgia,serif;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .sin input:focus{outline:none;border-color:var(--ink)}
 .scount{color:var(--mut);font-size:14px;margin-top:6px;min-height:1.4em}
-.elision{font:400 19px/1.8 Newsreader,Georgia,serif;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);user-select:none}
+.elision{font:400 24px/1.8 Newsreader,Georgia,serif;padding:32px;border:1px solid var(--line);border-radius:10px;background:var(--soft);user-select:none;text-align:center;max-width:600px;margin:0 auto}
 .elision .word{cursor:pointer;padding:2px 4px;border-radius:3px;transition:all .2s}
 .elision .word:hover{background:rgba(255,255,255,.08)}
 .elision .word.whited{color:#fff;background:#fff;text-decoration:none}
@@ -478,9 +478,9 @@ function renderStream(z,x){
 function renderElision(z,x){
  const text=x.elisionText||'';const words=text.split(/\s+/).filter(Boolean);const v=S.data[x.id]||{whited:[]};
  const toggle=i=>{const w=v.whited||[];const idx=w.indexOf(i);if(idx>=0)w.splice(idx,1);else w.push(i);v.whited=w;S.data[x.id]=v;save();upd()};
- const upd=()=>{z.querySelectorAll('.word').forEach((el,i)=>el.classList.toggle('whited',(v.whited||[]).includes(i)));
-  const carved=words.filter((_,i)=>!(v.whited||[]).includes(i)).join(' ');$('carved').textContent=carved};
- z.innerHTML='<div class="elision" id="elisionText">'+words.map((w,i)=>`<span class="word" data-i="${i}">${esc(w)}</span>`).join(' ')+'</div><div class="carved"><b>Your carved sentence</b><p id="carved"></p></div>';
+ const upd=()=>{z.querySelectorAll('.word').forEach((el,i)=>el.classList.toggle('whited',(v.whited||[]).includes(i)));if(x.id==='elision-carve'){const carved=words.filter((_,i)=>!(v.whited||[]).includes(i)).join(' ');const carvedEl=$('carved');if(carvedEl)carvedEl.textContent=carved}};
+ const html='<div class="elision" id="elisionText">'+words.map((w,i)=>`<span class="word" data-i="${i}">${esc(w)}</span>`).join(' ')+'</div>'+(x.id==='elision-carve'?'<div class="carved"><b>Your carved paragraph</b><p id="carved"></p></div>':'');
+ z.innerHTML=html;
  z.querySelectorAll('.word').forEach(el=>el.onclick=()=>toggle(+el.dataset.i));upd();
 }
 function renderElisionLines(z,x){
