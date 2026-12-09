@@ -280,6 +280,8 @@ function makeEx(d,r){
  const fill=str=>String(str||'').replace(/\{([\w.]+)\}/g,(m,p)=>{const v=getp(vals,p);return v==null?m:esc(Array.isArray(v)?v.join(', '):v)});
  const instr=fill(d.instruction);
  const canvasRefs=[d.items,d.words,d.frame].filter(x=>typeof x==='string');
+ // For elision exercises, add show refs to canvasRefs to prevent duplication
+ if(d.ui&&['elision','elision-lines'].includes(d.ui)&&d.show){[].concat(d.show).forEach(sp=>{const ref=sp.split(':')[1];if(ref)canvasRefs.push(ref)})}
  const shows=[].concat(d.show||[]).map(sp=>{const[type,ref]=sp.split(':'),v=getp(vals,ref);if(v==null)return{ref,html:''};const a=Array.isArray(v)?v:[v];
   return{ref,html:type==='chips'?chips(a.map(esc)):type==='pre'?'<pre>'+esc(v)+'</pre>':type==='elision'?v:UL(a)}});
  const ui=d.ui&&d.ui!=='text'?d.ui:undefined;
