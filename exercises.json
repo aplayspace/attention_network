@@ -366,11 +366,10 @@
       "id": "mood-checkin",
       "block": "warmup",
       "title": "Pick your mood",
-      "ui": "words",
+      "ui": "mood",
       "tags": ["emotional", "structured", "generative"],
-      "instruction": "<p>Please select or enter words that describe how you feel.</p>",
+      "instruction": "<p>Please select the words that describe how you feel right now.</p>",
       "pick": { "moods": "panas_words:12" },
-      "show": "chips:moods",
       "words": "moods"
     },
 
@@ -406,11 +405,10 @@
       "id": "mood-checkout",
       "block": "craft",
       "title": "Pick your mood now",
-      "ui": "words",
+      "ui": "mood",
       "tags": ["emotional", "structured", "generative"],
-      "instruction": "<p>Please select or enter words that describe how you feel.</p>",
+      "instruction": "<p>Please select the words that describe how you feel right now.</p>",
       "pick": { "moods": "panas_words:12" },
-      "show": "chips:moods",
       "words": "moods"
     },
 

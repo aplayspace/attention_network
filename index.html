@@ -297,7 +297,10 @@ function poolFor(cls,blk,seed){
  const all=(CFG.exercises||[]).filter(e=>e.block===blk);
  if(pin&&pin[blk])return pin[blk].map(id=>all.find(e=>e.id===id)).filter(Boolean);
  const allow=(cls||{})[blk];
- return allow&&allow!=='*'?all.filter(e=>allow.includes(e.id)):all;
+ if(allow&&allow!=='*'){
+  return allow.map(id=>all.find(e=>e.id===id)).filter(Boolean);
+ }
+ return all;
 }
 function buildProgram(seed,clsKey){
  const r=rng(hash(seed)),ex=[],banks=CFG.banks||{},prog=CFG.program||{};let t=0;
@@ -435,9 +438,23 @@ function renderLines(z,x){
  x.items.forEach((_,i)=>{const el=$('l'+i),row=el.parentNode;el.value=v[i]||'';row.classList.toggle('done',!!el.value.trim());el.oninput=()=>{setv(x,i,el.value);row.classList.toggle('done',!!el.value.trim())}});
  chain(z);
 }
+function renderMood(z,x){
+ const v=arr(x);
+ z.innerHTML='<div class="wchips">'+x.words.map((w,i)=>`<span class="wchip" id="wc${i}">${esc(w)}</span>`).join('')+'</div>';
+ x.words.forEach((w,i)=>{
+  const chip=$('wc'+i);
+  const isSelected=v.includes(w);
+  if(isSelected)chip.classList.add('hit');
+  chip.onclick=()=>{
+   const idx=v.indexOf(w);
+   if(idx>=0){v.splice(idx,1);chip.classList.remove('hit')}else{v.push(w);chip.classList.add('hit')}
+   save();counts()
+  }
+ });
+}
 function renderWords(z,x){
  const v=arr(x),n=x.words.length;
- z.innerHTML='<div class="wchips">'+x.words.map((w,i)=>`<span class="wchip" id="wc${i}">${esc(w)}</span>`).join('')+'</div><div class="lines">'+x.words.map((w,i)=>`<div class="ln above"><label class="pre" for="l${i}">A sentence with “${esc(w)}”</label><input class="lin" id="l${i}" autocomplete="off"></div>`).join('')+`<div class="ln above all"><label class="pre" for="l${n}">All ${n} in one sentence</label><input class="lin" id="l${n}" autocomplete="off"></div></div>`;
+ z.innerHTML='<div class="wchips">'+x.words.map((w,i)=>`<span class="wchip" id="wc${i}">${esc(w)}</span>`).join('')+'</div><div class="lines">'+x.words.map((w,i)=>`<div class="ln above"><label class="pre" for="l${i}">A sentence with "${esc(w)}"</label><input class="lin" id="l${i}" autocomplete="off"></div>`).join('')+`<div class="ln above all"><label class="pre" for="l${n}">All ${n} in one sentence</label><input class="lin" id="l${n}" autocomplete="off"></div></div>`;
  const check=()=>{const all=[...Array(n+1).keys()].map(i=>$('l'+i).value).join(' ');
   x.words.forEach((w,i)=>{const c=$('wc'+i),hit=used(w,all);if(hit&&!c.classList.contains('hit'))c.classList.add('hit');else if(!hit)c.classList.remove('hit');$('l'+i).parentNode.classList.toggle('hit',used(w,$('l'+i).value))});
   $('l'+n).parentNode.classList.toggle('hit',x.words.every(w=>used(w,$('l'+n).value)))};
@@ -493,6 +510,7 @@ function renderEx(x){
  if(x.kind==='grat'){const labels=x.items||['Today','Last week','This year'];z.innerHTML='<div class="gr">'+labels.map((l,i)=>`<div><label for="g${i}">${l}</label><input class="gin" id="g${i}" autocomplete="off"></div>`).join('')+'</div>';
   labels.forEach((_,i)=>{const el=$('g'+i);el.value=S.data[x.id+'-'+i]||'';el.oninput=()=>{S.data[x.id+'-'+i]=el.value;save();counts()}});chain(z)}
  else if(x.ui==='lines')renderLines(z,x);
+ else if(x.ui==='mood')renderMood(z,x);
  else if(x.ui==='words')renderWords(z,x);
  else if(x.ui==='poem')renderPoem(z,x);
  else if(x.ui==='stream')renderStream(z,x);
@@ -504,6 +522,7 @@ function renderEx(x){
  counts();
 }
 function exText(e,v){
+ if(e.ui==='mood')return Array.isArray(v)?v.join(', '):'';
  if(e.ui==='lines'||e.ui==='words'){const lab=e.ui==='words'?[...e.words.map(w=>'With "'+w+'"'),'All in one']:e.items;return lab.map((l,i)=>(v||[])[i]?`- ${l} ${e.mode==='inline'?'':'→ '}${v[i]}`:'').filter(Boolean).join('\n')}
  if(e.ui==='poem'){let k=0;return e.frame.split('____').map((seg,j,a)=>seg+(j<a.length-1?((v||[])[k++]||'____'):'')).join('')}
  if(e.ui==='stream')return(v||[]).map(t=>'- '+t).join('\n');
